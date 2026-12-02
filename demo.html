@@ -539,10 +539,10 @@ function renderPhone(){
   }
   const m=by("maya"), chk=S.ph==="check"||S.ph==="checkdone";
   $("#aside").innerHTML=chk
-   ?`<div><div class="eyebrow">Step 1 · In class</div><h2>The 10–15 minute risk check</h2></div><p style="font-size:15px;color:var(--ink2)">Every student in the grade takes it, so nobody is singled out. Maya never sees a score or the word "dyslexia." Her teacher gets the skill profile.</p>
+   ?`<div><div class="eyebrow">Step 1 · In class</div><h2>The 10–15 minute risk check</h2></div><p style="font-size:15px;color:var(--ink2)">Every student in the grade takes it, so nobody is singled out. Maya doesn't see her score. Her teacher gets the skill profile.</p>
      ${S.ph==="checkdone"?'<div class="sent" id="sent"><span class="spin"></span>Sending results to Ms. Lee…</div>':""}
      <div class="row"><button class="btn" data-act="qskip">${S.ph==="checkdone"?"Open Maya's result as Ms. Lee →":"Skip to the end"}</button>${S.ph==="check"?"":'<button class="btn ghost" data-act="qrestart">Take it again</button>'}</div>`
-   :`<div><div class="eyebrow">Maya's phone · Grade 8</div><h2>Ten private minutes a day</h2></div><p style="font-size:15px;color:var(--ink2)">It looks like any study app. The word "dyslexia" never appears on a student's screen.</p>
+   :`<div><div class="eyebrow">Maya's phone · Grade 8</div><h2>Ten private minutes a day</h2></div><p style="font-size:15px;color:var(--ink2)">It looks like any study app. No one in class can tell who is practicing.</p>
      <div class="card"><div class="ct">What Ms. Lee and Maya's parent see</div><div class="line ${S.flash?"flash":""}"><span>Practice this week</span><b>${wk(m)} min${S.practiced?" · updated just now":""}</b></div><div class="line"><span>Day streak</span><b>${S.streak} days</b></div><div class="line"><span>Skills improving</span><b>${improving(m)} of 4</b></div></div>
      <div class="row"><button class="btn ghost" data-act="qrestart">Take the risk check</button></div>`;
   S.flash=false;
