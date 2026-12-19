@@ -949,6 +949,110 @@ body:has(.st-ft) .tour,body:has(.lfoot) .tour{bottom:122px}
 .node.cur{margin-top:54px;margin-bottom:8px}
 .chart path[stroke-width="2.25"]{stroke-width:3.5}
 
+
+
+.btn{background:#58cc02;box-shadow:0 4px 0 #58a700}
+.btn:hover{background:#61d80a;filter:none}
+.btn:active{box-shadow:0 0 0 #58a700}
+.btn.sm{box-shadow:0 3px 0 #58a700}
+.btn.blue{background:#1cb0f6;box-shadow:0 4px 0 #1899d6}
+.btn.sec,.btn.sec.sm{background:#fff;color:#1cb0f6}
+.btn.gh.redt{color:#ff4b4b}
+.tour .tb.pri{background:#58cc02;box-shadow:0 3px 0 #58a700}
+
+body{color:#4b4b4b}
+p,.sub,.small,.dp,.dsub{color:#777}
+.stat .l{text-transform:none;letter-spacing:0;font-size:14px;color:#777;font-weight:700}
+.t th,.ptable th{text-transform:none;letter-spacing:0;font-size:13px;color:#afafaf;font-weight:800}
+.tabs button{text-transform:none;letter-spacing:0;font-size:15px}
+.badge{text-transform:none;letter-spacing:0;font-size:12px}
+.ph h1{color:#4b4b4b}
+.card .hd h3{color:#4b4b4b}
+.nv svg{width:24px;height:24px}
+.nv[aria-current="true"] svg{color:inherit}
+.passage .by{text-transform:none;letter-spacing:0}
+
+
+.dex{display:block;flex:none;overflow:visible}
+.dex .dx-eyes{transform-origin:63px 55px;animation:blink 5s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.dex.bob{animation:bob2 3.2s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-5px)}}
+.dex.jump{animation:jump 1s cubic-bezier(.3,.7,.4,1) 2}
+@keyframes jump{0%,100%{transform:translateY(0)}35%{transform:translateY(-22px) scale(1.03)}60%{transform:translateY(0) scaleY(.94)}}
+.dx-happy .dx-head{animation:wig 1.2s ease-in-out infinite;transform-origin:64px 90px}
+@keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+
+
+.sayrow{display:flex;align-items:center;gap:6px;margin:10px 0 24px}
+.sayrow .dex{margin-bottom:-4px}
+.bubble{position:relative;background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:14px 18px;font-size:18px;font-weight:700;color:#4b4b4b;line-height:1.45;text-align:left;margin-left:14px;max-width:520px}
+.bubble::before{content:"";position:absolute;left:-11px;top:50%;width:18px;height:18px;background:#fff;border-left:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;transform:translateY(-50%) rotate(45deg);border-radius:0 0 0 4px}
+.bubble b{color:#4b4b4b}
+.bubble.sm{font-size:15px;padding:10px 14px;border-radius:14px}
+.sayrow.big .bubble{font-size:19px;font-weight:600;color:#777}
+.bubble.speak{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:22px;font-weight:800;padding:16px 20px;box-shadow:0 3px 0 #e5e5e5}
+.bubble.speak:hover{background:#f7f7f7}.bubble.speak:hover::before{background:#f7f7f7}
+.bubble.speak:active{transform:translateY(2px);box-shadow:0 1px 0 #e5e5e5}
+.bubble.speak > svg,.bubble.speak .spk svg{color:#1cb0f6;stroke-width:2.6}
+.bubble.speak .spk{width:46px;height:46px;border-radius:14px;background:#1cb0f6;display:grid;place-items:center;box-shadow:0 4px 0 #1899d6;flex:none}
+.bubble.speak .spk svg{color:#fff}
+.bubble.speak .lb{display:block;font-size:19px;color:#1cb0f6;font-weight:900;line-height:1.2}
+.bubble.speak .lb small{display:block;font-size:13px;color:#afafaf;font-weight:700}
+.bubble.speak .wv{width:70px;flex:none;height:26px}
+.bubble.speak .wv i{background:#bbe6fb}.bubble.speak .wv.on i{background:#1cb0f6}
+.bubble u{text-decoration:none;border-bottom:3px solid #afafaf;display:inline-block;min-width:70px;margin:0 2px}
+
+
+.path{position:relative}
+.pdex{position:absolute;right:20px;top:130px;pointer-events:none}
+.pdex2{position:absolute;left:-10px;top:440px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+.pdex2 .bubble{margin-left:0;max-width:200px}
+.pdex2 .bubble::before{left:40px;top:100%;transform:translateY(-9px) rotate(-45deg)}
+.node.cur2 .nb{background:#e5e5e5;box-shadow:0 7px 0 #b7b7b7;color:#afafaf}
+.node.done .nb{background:#ffc800;box-shadow:0 7px 0 #e5a400}
+.nring circle:nth-child(2){transition:stroke-dasharray .8s}
+.pop{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:290px;background:#58cc02;border-radius:16px;padding:16px;color:#fff;z-index:6;box-shadow:0 4px 0 #58a700;animation:popin .18s ease-out}
+.pop::before{content:"";position:absolute;left:50%;top:-8px;width:18px;height:18px;background:#58cc02;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+@keyframes popin{from{opacity:0;transform:translateX(-50%) translateY(-6px)}}
+.pop b{display:block;font-size:18px;font-weight:900;position:relative}
+.pop span{display:block;font-size:14px;opacity:.9;margin:2px 0 14px;font-weight:700;position:relative}
+.pop .popb{width:100%;background:#fff;color:#58cc02;box-shadow:0 4px 0 #e5e5e5;position:relative}
+.pop .popb:hover{background:#fff}
+.node.open{z-index:7}
+
+
+.lq{margin-bottom:4px}
+.lesson .sayrow{margin:14px 0 26px}
+.lbody.done .dex{margin:0 auto 8px}
+.lbody.done{padding-top:40px}
+.qm{text-align:center;padding:28px 26px 24px}
+.qm .dex{margin:0 auto 6px}
+.qm h2{font-size:24px;font-weight:900;color:#4b4b4b}
+.qm p{margin:6px 0 22px;font-size:16px}
+.modal:has(.qm){width:min(420px,100%)}
+.done-hero .dex{margin:0 auto 4px}
+
+
+.hb{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#ddf4ff;border-radius:20px;padding:26px 30px 0 32px;overflow:hidden;min-height:180px}
+.hbt{padding-bottom:26px;max-width:620px}
+.hb h1{font-size:28px;font-weight:900;color:#4b4b4b;letter-spacing:-.01em}
+.hb p{font-size:16px;margin:6px 0 18px;color:#5b6b78}
+.hb .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hbd{align-self:flex-end;margin-right:20px}
+.hbd .dex{margin-bottom:-14px}
+.pban{margin:0;background:#f7f7f7;border-radius:20px;padding:18px 22px 10px}
+.pban .bubble{max-width:none;flex:1;font-weight:600;color:#777;font-size:16px}
+.pban .bubble b{font-weight:800}
+
+
+.st-hd .sayrow.big{margin-top:16px}
+.st-bd .sayrow{margin:0 0 8px}
+.st-bd .sayrow .bubble{flex:1}
+@media (max-width:1180px){.pdex,.pdex2{display:none}}
+.btn:disabled,.btn:disabled:hover{background:#e5e5e5!important;color:#afafaf!important;box-shadow:0 4px 0 #cecece!important;opacity:1!important;transform:none!important}
+.dgoal{display:flex;align-items:center;gap:12px}.dgoal .gbar{flex:1}.dgoal b{font-weight:900;color:#afafaf;font-size:15px}
+
 </style>
 </head>
 <body>
@@ -1076,7 +1180,7 @@ const ITEMS=[
 ];
 const RANL="oasdpsdopaapsodpdaospaosd".split("");
 const RW=PASSAGE.split(" "), RERR={3:1,30:1,46:1};
-const P=[{q:"Which word completes the sentence? “The ___ was full of students.”",o:["libary","library","liberry"],a:1},{q:"Which word is spelled correctly?",o:["beleive","believe","beleve"],a:1},{q:"Which word has the same vowel sound as “boat”?",o:["coach","cot","bought"],a:0}];
+const P=[{t:"Fill in the blank",b:"The ____ was full of students.",say:"The library was full of students.",o:["libary","library","liberry"],a:1},{t:"Pick the right spelling",b:"I ____ you!",say:"I believe you!",o:["beleive","believe","beleve"],a:1},{t:"Which word has the same vowel sound?",b:"boat",say:"boat",o:["coach","cot","bought"],a:0}];
 const TUTORS=[
  {n:"Elena Ruiz",ini:"ER",col:"#2f8a7a",cred:"Certified Academic Language Therapist",loc:"Round Rock · 2.1 mi",d:"Decoding and spelling, grades 6–10",slots:["Tue 5:00 PM","Thu 6:30 PM","Sat 10:00 AM"],why:["Focuses on decoding and spelling, Sam's two weakest skills","Works with grades 6–10","2.1 miles away, or online"],match:96},
  {n:"Marcus Bell",ini:"MB",col:"#7c5cbf",cred:"Licensed Dyslexia Therapist",loc:"Austin · 6.4 mi",d:"Structured literacy for teens, evenings",slots:["Mon 6:00 PM","Wed 7:00 PM"],why:["Structured literacy for teens","Evening sessions fit a school schedule","6.4 miles away"],match:91},
@@ -1101,7 +1205,7 @@ const tSave=a=>{try{localStorage.setItem(TKEY,JSON.stringify(a));}catch(e){}};
 const S={view:"teacher",tv:"overview",tid:"maya",stab:"active",pv:"overview",child:"maya",sv:"home",art:"esports",
   cp:0,ci:0,ans:null,typed:"",ran:-1,rd:-1,cd:0,t0:0,t1:0,speed:1,snd:false,micOk:false,micReal:false,played:"",
   mins:6,streak:7,practiced:false,pr:0,spaced:false,focus:false,big:false,line:0,flash:false,checkDone:false,seenCheck:false,
-  step:0,tour:true,lastKey:"",xp:1240,gems:385,pick:null,chk:null,right:0};
+  step:0,tour:true,lastKey:"",xp:1240,gems:385,pick:null,chk:null,right:0,pop:false};
 const wk=s=>s.min[s.min.length-1]+(s.id==="maya"&&S.practiced?4:0);
 const CHECK=["checkintro","check","checkdone","testlogin","testfb","testthanks"];
 
@@ -1198,7 +1302,7 @@ function weekChart(s,h){const w=s.min.slice();w[w.length-1]=wk(s);return lineCha
 function shell(o){
   return `<div class="app"><aside class="sb">
     <div class="brand">${MARK()}<span class="wm">dyslective</span></div>${o.org}
-    <nav>${o.nav.map(n=>`<button class="nv" data-act="${o.act}" data-t="${n[0]}" aria-current="${n[0]===o.active}">${ic(n[2])}${n[1]}${n[3]!=null?`<span class="ct ${n[4]||""}">${n[3]}</span>`:""}</button>`).join("")}</nav>
+    <nav>${o.nav.map(n=>`<button class="nv" data-act="${o.act}" data-t="${n[0]}" aria-current="${n[0]===o.active}">${DI["n_"+n[2]]?di("n_"+n[2],24):ic(n[2])}${n[1]}${n[3]!=null?`<span class="ct ${n[4]||""}">${n[3]}</span>`:""}</button>`).join("")}</nav>
     ${o.extra||""}
     <div class="foot">${av(o.me[0],o.me[1])}<div style="min-width:0;flex:1"><b>${o.me[2]}</b><span>${o.me[3]}</span></div><button class="ib" data-act="noop" aria-label="Account menu">${ic("updown","s14")}</button></div>
    </aside><div class="mw"><header class="top"><div class="crumbs">${o.crumbs}</div>
@@ -1218,8 +1322,8 @@ function renderTeacher(){
   const s=by(S.tid);
   if(S.tv==="overview"){
     crumbs=cr([["Overview"]]);
-    m=`<div class="ph"><div><h1>Good morning, Ms. Lee</h1><div class="sub">Fall reading check · Oak Hollow Middle School · grades 6–8</div></div>
-      <div class="acts"><button class="btn sec" data-act="say" data-msg="Campus summary exported as PDF">${ic("dl")}Export</button><button class="btn" data-act="launch">${ic("plus")}Start a risk check</button></div></div>
+    m=`<div class="hb"><div class="hbt"><h1>Good morning, Ms. Lee!</h1><p>Three students need you today. Sam has been stuck for two weeks, so his report is ready for the dyslexia coordinator.</p>
+      <div class="acts"><button class="btn" data-act="launch">Start a risk check</button><button class="btn sec" data-act="tstu" data-id="sam">See Sam’s progress</button></div></div><div class="hbd">${dex("wave",170)}</div></div>
      <div class="grid g4">
       ${stat("Students screened",`900<small>/ 900</small>`,`<span class="up">100%</span> of grades 6–8`,`<div class="bar" style="margin-top:12px"><i style="width:100%"></i></div>`)}
       ${stat("Flagged for follow-up","72",`8.0% of students`,`<div class="bar" style="margin-top:12px"><i style="width:8%;background:var(--red-bar)"></i></div>`)}
@@ -1352,6 +1456,7 @@ function renderParent(){
   if(S.pv==="overview"){
     m=`<div class="ph"><div><h1 style="display:flex;align-items:center;gap:10px">${f}’s reading ${stPill(s)}</h1><div class="sub">Week ${s.week} of 8 · updated today at 4:12 PM · the same data ${f}’s teacher sees</div></div>
       <div class="acts"><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button></div></div>
+     <div class="sayrow pban">${dex(bad?"think":"happy",130)}${bubble(bad?`<b>${f} has practiced almost every day for 8 weeks,</b> but his scores haven’t moved. That’s a sign he needs a different kind of help, not more of the same. Here’s what you can do next.`:`<b>${f} practiced 5 days this week!</b> Her decoding is up 24 points since October. Nothing you need to do right now.`)}</div>
      <div class="grid g3">
       <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu>${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal is 50 minutes"}</div></div>
       ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">Scores have not moved</span>':'<span class="up">Up since the October check</span>')}
@@ -1359,8 +1464,7 @@ function renderParent(){
      </div>
      <div class="grid g-73"><div class="card"><div class="hd"><h3>Minutes per week</h3><span class="meta">Goal 50</span></div><div class="bd">${weekChart(s,190)}</div></div>
       <div class="card"><div class="hd"><h3>How each skill is moving</h3></div><div class="bd">${skillRows(s,true)}</div></div></div>`;
-    m+=bad?`<div class="callout red">${ic("warn","s18")}<div><b>Practice alone hasn’t been enough for ${f}.</b> After 8 weeks of steady practice, his scores did not change. That’s a signal to get more support, not a sign he isn’t trying.</div></div>
-      <div class="ph" style="margin-top:6px"><div><h1 style="font-size:17px">Certified tutors matched to ${f}</h1><div class="sub">Matched on his progress data: decoding and spelling</div></div></div>
+    m+=bad?`<div class="ph" style="margin-top:6px"><div><h1 style="font-size:17px">Certified tutors matched to ${f}</h1><div class="sub">Matched on his progress data: decoding and spelling</div></div></div>
       <div class="grid g3" id="tutors">${TUTORS.map((t,i)=>`<div class="card" style="display:flex;flex-direction:column"><div class="bd" style="display:flex;flex-direction:column;gap:12px;flex:1">
         <div class="who" style="gap:12px">${av(t.ini,t.col,"lg")}<div><b style="font-size:15px;font-weight:600">${t.n}</b><div class="small">${t.cred}</div></div></div>
         <div class="small" style="display:flex;align-items:center;gap:6px">${ic("pin","s14")}${t.loc}</div><div style="font-size:13.5px">${t.d}</div>
@@ -1387,11 +1491,54 @@ function renderParent(){
   return {html:shell({org,nav:PNAV(),act:"pv",active:S.pv,me:[par[1],"#5d6878",par[0],"Family plan"],crumbs:cr([[s.name,"pv","overview"],[title]]),main:m}),key:"p"+S.pv+S.child};
 }
 
+/* ---------- mascot ---------- */
+function dex(mood,size,cls){
+  mood=mood||"idle"; const P="#ce82ff",SH="#a568e0",DK="#4b4b4b";
+  const eyes = mood==="happy"
+    ? `<path d="M41 55q8-9 16 0M69 55q8-9 16 0" fill="none" stroke="${DK}" stroke-width="4.5" stroke-linecap="round"/>`
+    : `<g class="dx-eyes"><circle cx="49" cy="54" r="11.5" fill="#fff"/><circle cx="77" cy="54" r="11.5" fill="#fff"/>
+       <circle cx="${mood==="think"?52:mood==="read"?49:mood==="oops"?48:50.5}" cy="${mood==="think"?50:mood==="read"?59:mood==="oops"?57:55}" r="6" fill="${DK}"/>
+       <circle cx="${mood==="think"?80:mood==="read"?77:mood==="oops"?76:78.5}" cy="${mood==="think"?50:mood==="read"?59:mood==="oops"?57:55}" r="6" fill="${DK}"/>
+       <circle cx="${mood==="think"?54:52.5}" cy="${mood==="think"?48:mood==="read"?57:53}" r="2" fill="#fff"/><circle cx="${mood==="think"?82:80.5}" cy="${mood==="think"?48:mood==="read"?57:53}" r="2" fill="#fff"/></g>`;
+  const brows = mood==="oops"?`<path d="M39 39l14 4M87 39l-14 4" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:mood==="think"?`<path d="M40 38q8-5 16-1" fill="none" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:"";
+  const mouth = mood==="happy"?`<path d="M53 70q10 16 20 0z" fill="${DK}" stroke="${DK}" stroke-width="3" stroke-linejoin="round"/><path d="M57 76q6 5 12 0" fill="#ff7878"/>`
+    : mood==="oops"?`<path d="M56 77q7-6 14 0" fill="none" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`
+    : mood==="think"?`<circle cx="66" cy="75" r="3.5" fill="${DK}"/>`
+    : `<path d="M55 72q8 8 16 0" fill="none" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`;
+  const arms = mood==="happy"?`<path d="M44 92 30 72M90 92l14-20" stroke="#bb75f4" stroke-width="10" stroke-linecap="round"/>`
+    : mood==="wave"?`<path d="M44 96l-8 12M90 92l14-20" stroke="#bb75f4" stroke-width="10" stroke-linecap="round"/>`
+    : mood==="read"?"":`<path d="M46 96l-8 12M88 96l8 12" stroke="#bb75f4" stroke-width="10" stroke-linecap="round"/>`;
+  const book = mood==="read"?`<g><path d="M40 96q13-6 27 2q14-8 27-2v20q-13-6-27 2q-14-8-27-2z" fill="#1cb0f6"/><path d="M44 97q11-4 23 3v16q-12-6-23-2zM90 97q-11-4-23 3v16q12-6 23-2z" fill="#fff"/><path d="M41 104q-4 0-4 4M93 104q4 0 4 4" stroke="${P}" stroke-width="9" stroke-linecap="round"/></g>`:"";
+  return `<svg class="dex dx-${mood} ${cls||""}" viewBox="0 0 130 130" width="${size||120}" height="${size||120}" aria-hidden="true">
+   <ellipse cx="66" cy="124" rx="40" ry="5" fill="#000" opacity=".06"/>
+   <circle cx="28" cy="110" r="12" fill="${SH}"/><circle cx="28" cy="108" r="11" fill="${P}"/>
+   <circle cx="45" cy="113" r="14" fill="${SH}"/><circle cx="45" cy="111" r="13" fill="${P}"/>
+   <rect x="44" y="82" width="46" height="40" rx="20" fill="${SH}"/><rect x="44" y="80" width="44" height="38" rx="19" fill="${P}"/>
+   ${arms}
+   <g class="dx-head">
+    <path d="M52 24 45 8M76 24l7-15" stroke="${SH}" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="8" r="6" fill="#ffc800"/><circle cx="83" cy="9" r="6" fill="#ffc800"/>
+    <circle cx="64" cy="58" r="38" fill="${SH}"/><circle cx="62" cy="55" r="36" fill="${P}"/>
+    <ellipse cx="38" cy="70" rx="6" ry="4" fill="#ffaade"/><ellipse cx="88" cy="70" rx="6" ry="4" fill="#ffaade"/>
+    ${eyes}${brows}
+    <path d="M60.5 54h5" stroke="${DK}" stroke-width="3.5" stroke-linecap="round"/>
+    ${mood==="happy"?"":`<circle cx="49" cy="54" r="14" fill="none" stroke="${DK}" stroke-width="3.5"/><circle cx="77" cy="54" r="14" fill="none" stroke="${DK}" stroke-width="3.5"/>`}
+    ${mouth}
+   </g>${book}</svg>`;
+}
+
+const bubble=(inner,cls)=>`<div class="bubble ${cls||""}">${inner}</div>`;
 /* ---------- student app ---------- */
 const DI={
  learn:'<rect x="4" y="10" width="16" height="11" rx="2.5" fill="#ffc800"/><path d="M2.5 11.5 12 3.5l9.5 8" fill="none" stroke="#ff4b4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="7" rx="1.2" fill="#ff9600"/>',
  library:'<rect x="3" y="4" width="5" height="17" rx="1.5" fill="#1cb0f6"/><rect x="9.5" y="6.5" width="5" height="14.5" rx="1.5" fill="#ce82ff"/><rect x="15.2" y="4.5" width="5" height="16" rx="1.5" fill="#58cc02" transform="rotate(10 17.7 12.5)"/>',
  progress:'<rect x="3" y="12" width="5" height="9" rx="1.5" fill="#ff9600"/><rect x="9.5" y="7" width="5" height="14" rx="1.5" fill="#1cb0f6"/><rect x="16" y="3" width="5" height="18" rx="1.5" fill="#58cc02"/>',
+ n_grid:'<rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1cb0f6"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#58cc02"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#ffc800"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ff4b4b"/>',
+ n_clip:'<rect x="4" y="3.5" width="16" height="18.5" rx="3" fill="#ff9600"/><rect x="6.5" y="7" width="11" height="12.5" rx="1.5" fill="#fff"/><rect x="8.5" y="2" width="7" height="4" rx="2" fill="#cd7900"/><path d="m9 13.5 2 2 4-4" fill="none" stroke="#58cc02" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ n_users:'<circle cx="16.5" cy="8" r="3.5" fill="#1cb0f6"/><rect x="11.5" y="12.5" width="10.5" height="8.5" rx="4" fill="#1cb0f6"/><circle cx="8.5" cy="7.5" r="4" fill="#ce82ff"/><rect x="2" y="12.5" width="13" height="9" rx="4.5" fill="#ce82ff"/>',
+ n_target:'<circle cx="12" cy="12" r="9.5" fill="#ff4b4b"/><circle cx="12" cy="12" r="6.5" fill="#fff"/><circle cx="12" cy="12" r="3.5" fill="#ff4b4b"/>',
+ n_file:'<rect x="4.5" y="2.5" width="15" height="19" rx="3" fill="#1cb0f6"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ n_cal:'<rect x="3" y="4.5" width="18" height="17" rx="3.5" fill="#e5e5e5"/><path d="M3 8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v2H3z" fill="#ff4b4b"/><rect x="7" y="2" width="2.5" height="5" rx="1.2" fill="#ea2b2b"/><rect x="14.5" y="2" width="2.5" height="5" rx="1.2" fill="#ea2b2b"/><rect x="6.5" y="13" width="4" height="4" rx="1.2" fill="#58cc02"/>',
+ n_msg:'<path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v7a3.5 3.5 0 0 1-3.5 3.5H10l-5 4v-4.3A3.5 3.5 0 0 1 3 13.5z" fill="#58cc02"/><circle cx="8" cy="10" r="1.6" fill="#fff"/><circle cx="12" cy="10" r="1.6" fill="#fff"/><circle cx="16" cy="10" r="1.6" fill="#fff"/>',
  tools:'<path d="M4 6h16M4 12h16M4 18h16" stroke="#e5e5e5" stroke-width="3" stroke-linecap="round"/><circle cx="9" cy="6" r="3" fill="#1cb0f6"/><circle cx="15.5" cy="12" r="3" fill="#ff4b4b"/><circle cx="7" cy="18" r="3" fill="#58cc02"/>',
  flame:'<path d="M12 2c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.4 1.1-4 2.3-5.2.1 1.8.9 3 2.2 3.2C10.4 8 11 5 12 2z" fill="#ff9600"/><path d="M12 12.5c.6 1.6 2.4 2.4 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.5 1.2-2.6 2.4-4.6z" fill="#ffc800"/>',
  gem:'<path d="M6 3h12l4 6-10 12L2 9z" fill="#1cb0f6"/><path d="M6 3l3 6h6l3-6M2 9h20M9 9l3 12 3-12" fill="none" stroke="#84d8ff" stroke-width="1.4" stroke-linejoin="round"/>',
@@ -1414,7 +1561,7 @@ function statsRow(){return `<div class="dstats"><span class="ds" title="Day stre
 function dright(){
   const d=S.practiced, days=["M","T","W","T","F"], did=d?[1,1,1,1,0]:[1,1,1,0,0];
   return `<aside class="dright">${statsRow()}
-   <div class="dcard"><div class="dh"><h3>Daily goal</h3>${di("target",22)}</div><div class="dgoal"><div class="gbar"><i style="width:${S.mins*10}%"></i><span>${S.mins} / 10 min</span></div></div><p class="dsub">${d?"Goal met. See you tomorrow!":`${10-S.mins} more minutes to keep your streak.`}</p></div>
+   <div class="dcard"><div class="dh"><h3>Daily goal</h3>${di("target",22)}</div><div class="dgoal"><div class="gbar"><i style="width:${S.mins*10}%"></i></div><b>${S.mins}/10</b></div><p class="dsub">${d?"Goal met. See you tomorrow!":`${10-S.mins} more minutes to keep your streak.`}</p></div>
    <div class="dcard"><div class="dh"><h3>${S.streak} day streak</h3>${di("flame",24)}</div><div class="dweek">${days.map((x,i)=>`<div><span class="${did[i]?"y":i===(d?4:3)?"t":""} ${d&&i===3?"just":""}">${did[i]?di("check",14):""}</span>${x}</div>`).join("")}</div></div>
    <div class="dcard"><div class="dh"><h3>Your skills</h3><button class="lnk" data-act="sv" data-t="progress">View all</button></div>
     ${[["Spelling patterns",d?52:46,"#ff9600"],["Decoding",58,"#1cb0f6"],["Reading fluency",68,"#58cc02"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span>${x[1]}%</span></div><div class="gbar sm"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("")}</div>
@@ -1423,18 +1570,21 @@ function dright(){
 }
 function cover(a,size){return `<span class="cv" style="background:${a.bg};${size?`width:${size}px;height:${size}px`:""}"><svg viewBox="0 0 64 64" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round">${a.g}</svg></span>`;}
 function artBtn(a){return `<button class="article" data-act="open" data-id="${a.id}">${cover(a)}<div><span class="tg">${a.tag}</span><b>${a.title}</b><span>${a.min} min read · read-aloud</span></div></button>`;}
-const NODES=[["done","check"],["done","check"],["done","book","esports"],["cur","star"],["lock","star"],["lock","chest"],["lock","star"],["lock","trophy"]];
-const OFF=[0,-52,-78,-52,0,52,78,52];
+const NODES=[["done","check","Sound it out"],["done","check","Vowel teams"],["done","book","Story: Esports practice","esports"],["cur","star","Spelling patterns"],["lock","star","Silent letters"],["lock","chest","Reward chest"],["lock","star","Prefixes"],["lock","trophy","Week 8 check-in"]];
+const OFF=[0,-48,-72,-48,0,48,72,48];
 function pathHtml(){
   const d=S.practiced;
   return `<div class="unit"><div><div class="uk">Unit 2 · Week 6 of 8</div><div class="ut">Spelling patterns</div></div><button class="ubtn" data-act="sv" data-t="tools">${ic("book","s18")}Guidebook</button></div>
-   <div class="path">${NODES.map((n,i)=>{let st=n[0]; if(d&&i===3)st="done"; if(d&&i===4)st="next";
+   <div class="path">${NODES.map((n,i)=>{let st=n[0]; if(d&&i===3)st="done"; if(d&&i===4)st="cur2";
+     const cur=st==="cur";
      const icn=st==="done"&&n[1]==="star"?"check":n[1];
-     const act=st==="cur"?"pstart":n[2]?"open":st==="done"?"replay":"locked";
-     return `<div class="node ${st}" style="transform:translateX(${OFF[i]}px)">${st==="cur"?`<div class="start">${S.mins>0?"Continue":"Start"}</div><svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="7"/><circle cx="50" cy="50" r="46" fill="none" stroke="#1cb0f6" stroke-width="7" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
-      <button class="nb" data-act="${act}" data-id="${n[2]||""}" aria-label="${st==="lock"?"Locked":"Lesson "+(i+1)}">${di(icn,34)}</button></div>`;}).join("")}</div>
+     const act=cur?"npop":n[3]?"open":st==="done"?"replay":"locked";
+     return `<div class="node ${st} ${cur&&S.pop?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!S.pop?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#58cc02" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
+      <button class="nb" data-act="${act}" data-id="${n[3]||""}" aria-label="${n[2]}">${di(icn,34)}</button>
+      ${cur&&S.pop?`<div class="pop"><b>${n[2]}</b><span>Lesson 4 of 8 · ${10-S.mins} minutes left today</span><button class="btn popb" data-act="pstart">Continue +15 XP</button></div>`:""}</div>`;}).join("")}
+    <div class="pdex">${dex("read",150,"bob")}</div></div>
    <div class="usep"><span>Unit 3 · Reading fluency</span></div>
-   <div class="path dim">${[["lock","star"],["lock","book"],["lock","star"]].map((n,i)=>`<div class="node lock" style="transform:translateX(${[0,-52,-78][i]}px)"><button class="nb" data-act="locked">${di(n[1],34)}</button></div>`).join("")}</div>`;
+   <div class="path dim">${[["lock","star"],["lock","book"],["lock","star"]].map((n,i)=>`<div class="node lock" style="transform:translateX(${[0,-48,-72][i]}px)"><button class="nb" data-act="locked">${di(n[1],34)}</button></div>`).join("")}</div>`;
 }
 function renderStudentApp(){
   const d=S.practiced; let m="", right=true;
@@ -1468,15 +1618,16 @@ function chime(ok){try{const ac=window.__ac||(window.__ac=new (window.AudioConte
 function lessonHtml(){
   if(S.sv==="lessondone"){
     const acc=Math.round(S.right/P.length*100);
-    return `<div class="lesson"><div class="lbody done"><div class="burst">${di("star",64)}</div><h1 class="lc">Lesson complete!</h1><p class="dp">Spelling patterns · ${S.right} of ${P.length} right</p>
-     <div class="lstats"><div class="ls y"><span>Total XP</span><b>${di("bolt",22)}${15+S.right*2}</b></div><div class="ls b"><span>Today</span><b>${ic("clock","s18")}10 min</b></div><div class="ls g"><span>${acc===100?"Amazing":"Accuracy"}</span><b>${di("target",22)}${acc}%</b></div></div></div>
-     <div class="lfoot"><div class="lfi"><span></span><button class="btn lg grn" data-act="ldone">Continue</button></div></div></div>`;
+    return `<div class="lesson"><div class="lbody done">${dex("happy",190,"jump")}<h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect lesson, Maya. That spelling is sticking.":`${S.right} of ${P.length} right. Every mistake teaches your brain something.`}</p>
+     <div class="lstats"><div class="ls y"><span>Total XP</span><b>${di("bolt",22)}${15+S.right*2}</b></div><div class="ls b"><span>Today</span><b>${ic("clock","s18")}10 min</b></div><div class="ls g"><span>${acc===100?"Amazing":"Good"}</span><b>${di("target",22)}${acc}%</b></div></div></div>
+     <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" data-act="ldone">Continue</button></div></div></div>`;
   }
   const it=P[S.pr], chk=S.chk;
-  const foot=chk==null?`<div class="lfoot"><div class="lfi"><button class="btn lg sec" data-act="pskip">Skip</button><button class="btn lg grn" id="lcheck" data-act="pcheck" ${S.pick==null?"disabled":""}>Check</button></div></div>`
-    :`<div class="lfoot ${chk?"ok":"bad"}"><div class="lfi"><div class="lres"><span class="lic">${chk?di("check",30):ic("x","s24")}</span><div><b>${chk?["Nice job!","Correct!","You got it!"][S.pr%3]:"Correct answer:"}</b>${chk?"":`<span>${it.o[it.a]}</span>`}</div></div><button class="btn lg ${chk?"grn":"red"}" id="lcont" data-act="pcont">Continue</button></div></div>`;
-  return `<div class="lesson"><div class="ltop"><button class="lx" data-act="sv" data-t="home" aria-label="Quit lesson">${ic("x","s24")}</button><div class="lprog"><i style="width:${(S.pr+(chk!=null?1:0))/P.length*100}%"></i></div><span class="lstreak">${di("flame",24)}<b>${S.streak}</b></span></div>
-   <div class="lbody"><div class="ltag">${di("star",16)}Spelling patterns</div><h1 class="lq">${it.q}</h1>
+  const foot=chk==null?`<div class="lfoot"><div class="lfi"><button class="btn lg sec" data-act="pskip">Skip</button><button class="btn lg" id="lcheck" data-act="pcheck" ${S.pick==null?"disabled":""}>Check</button></div></div>`
+    :`<div class="lfoot ${chk?"ok":"bad"}"><div class="lfi"><div class="lres"><span class="lic">${chk?di("check",30):ic("x","s24")}</span><div><b>${chk?["Nice job!","Correct!","You got it!"][S.pr%3]:"Correct answer:"}</b>${chk?"":`<span>${it.o[it.a]}</span>`}</div></div><button class="btn lg ${chk?"":"red"}" id="lcont" data-act="pcont">Continue</button></div></div>`;
+  return `<div class="lesson"><div class="ltop"><button class="lx" data-act="quit" aria-label="Quit lesson">${ic("x","s24")}</button><div class="lprog"><i style="width:${(S.pr+(chk!=null?1:0))/P.length*100}%"></i></div><span class="lstreak">${di("flame",24)}<b>${S.streak}</b></span></div>
+   <div class="lbody"><div class="ltag">${di("star",16)}Spelling patterns</div><h1 class="lq">${it.t}</h1>
+    <div class="sayrow">${dex(chk==null?"think":chk?"happy":"oops",130)}<button class="bubble speak" data-act="hear" data-t="${esc(it.say)}">${ic("vol","s20")}<span>${it.b.replace("____",'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></button></div>
     <div class="lopts">${it.o.map((t,i)=>{const cls=chk==null?"":i===it.a?"ok":i===S.pick?"no":"";return `<button class="opt ${cls}" data-act="psel" data-i="${i}" aria-pressed="${S.pick===i}" ${chk!=null?"disabled":""}><span class="k">${i+1}</span><span>${t}</span></button>`;}).join("")}</div></div>${foot}</div>`;
 }
 
@@ -1490,7 +1641,7 @@ function asTop(){
    <div class="tl">${inCheck?`${ic("clock","s14")}About ${rcLeft()} min left`:TEST?`Pilot${S.tcode?" · "+esc(S.tcode):""}`:""}</div>
    ${!TEST&&S.sv!=="checkdone"?`<button class="btn gh sm" data-act="sv" data-t="home">Exit</button>`:""}</header>`;
 }
-const listenBtn=(t,label,sub)=>`<button class="listen" data-act="hear" data-t="${esc(t)}"><span class="pb">${ic("play")}</span><span class="lb">${label}<small>${sub||"Tap to hear it again"}</small></span>${wave(30,"tts")}<span class="kbd">Space</span></button>`;
+const listenBtn=(t,label,sub)=>`<div class="sayrow">${dex("idle",120)}<button class="bubble speak" data-act="hear" data-t="${esc(t)}"><span class="spk">${ic("vol","s24")}</span><span class="lb">${label}<small>${sub||"Tap to hear it again"}</small></span>${wave(14,"tts")}</button></div>`;
 function ft(ok,label,hint,act){return `<div class="st-ft"><span class="hint">${hint||""}</span><button class="btn lg" id="qnext" data-act="${act||"rcnext"}" ${ok?"":"disabled"}>${label||"Next"} ${ic("arr")}</button></div>`;}
 function rcView(){
   const it=rcItem(), p=PARTS[S.cp], n=ITEMS[S.cp].length, last=S.cp===PARTS.length-1&&S.ci===n-1;
@@ -1518,18 +1669,19 @@ function rcClock(){const t=((S.t1||performance.now())-S.t0)/1000*(S.speed||1);re
 function renderCheck(){
   let c="";
   if(S.sv==="checkintro"){
-    c=`<div class="st-hd"><div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3 · Class code DYS-4821"}</div><h2>${TEST?"Hi there! This takes about 12 minutes.":"Hi Maya. This takes about 12 minutes."}</h2><p>It shows your teacher the best way to help you read. It isn’t graded, and you won’t see a score.</p></div>
+    c=`<div class="st-hd"><div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3"}</div>
+     <div class="sayrow big">${dex("wave",150)}${bubble(`<b>${TEST?"Hi there!":"Hi Maya!"} I’m Dex.</b> Let’s find out how you read best. It takes about 12 minutes. It isn’t graded, and you won’t get a score.`)}</div></div>
      <div class="st-bd"><div class="parts">${PARTS.map((p,i)=>`<div><i>${i+1}</i><div><b>${p.name}</b><span>${p.sub}</span></div><em>${p.min} min</em></div>`).join("")}</div>
       <div class="devs"><div class="dev"><span class="di">${ic("head","s20")}</span><div><b>Headphones</b><span>Every question is read out loud</span></div>${S.snd?`<span class="ok">${ic("check","s14")}Working</span>`:`<button class="btn sec sm" data-act="testsnd">Test sound</button>`}</div>
        <div class="dev"><span class="di">${ic("mic","s20")}</span><div><b>Microphone</b><span>For the two read-out-loud parts</span></div>${S.micOk?(S.micReal?`<span class="meter mic">${"<i></i>".repeat(8)}</span>`:`<span class="ok">${ic("check","s14")}Ready</span>`):`<button class="btn sec sm" data-act="allowmic">Allow</button>`}</div></div></div>
      <div class="st-ft"><span class="hint">${ic("shield","s14")}Only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
   } else if(S.sv==="check"){ c=rcView(); }
   else if(S.sv==="checkdone"){
-    c=`<div class="done-hero"><div class="ck">${ic("check")}</div><h2>Nice work, Maya</h2><p>That’s everything. Ms. Lee will use this to pick the right practice for you.</p><div class="sending" id="sent"><span class="spin"></span>Sending results to Ms. Lee…</div></div>
+    c=`<div class="done-hero">${dex("happy",180,"jump")}<h2>Nice work, Maya!</h2><p>That’s everything. Ms. Lee will use this to pick the right practice for you.</p><div class="sending" id="sent"><span class="spin"></span>Sending results to Ms. Lee…</div></div>
      <div class="st-ft"><span class="hint"></span><button class="btn sec lg" data-act="sv" data-t="home">Back to home</button></div>`;
   } else if(S.sv==="testlogin"){
     const n=tLoad().length;
-    c=`<div class="st-hd"><div class="ey">Reading check pilot</div><h2>Set up the next tester</h2><p>For the organizer. Use a tester code, never a student’s name.</p></div>
+    c=`<div class="st-hd"><div class="ey">Reading check pilot</div><div class="sayrow">${dex("read",110)}${bubble("Ready for the next reader! Enter their tester code below.","sm")}</div><h2>Set up the next tester</h2><p>For the organizer. Use a tester code, never a student’s name.</p></div>
      <div class="st-bd"><label class="fld"><span>Tester code</span><input type="text" id="tcode" maxlength="8" placeholder="T07" value="${esc(S.tcode||"")}" autocomplete="off"></label>
       <label class="chk"><input type="checkbox" id="tperm" ${S.tperm?"checked":""}><span>A signed parent permission slip is on file for this student.</span></label><div class="err-msg" id="terr"></div></div>
      <div class="st-ft"><span class="hint">${n} student${n===1?"":"s"} tested on this device · <a class="link" href="?results">See results</a></span><button class="btn lg" data-act="tstart">Start ${ic("arr")}</button></div>`;
@@ -1540,7 +1692,7 @@ function renderCheck(){
       <label class="fld"><span>Anything you’d change? <span class="mut" style="font-weight:400">(optional)</span></span><textarea id="tcomment" maxlength="300">${esc(f.comment||"")}</textarea></label></div>
      <div class="st-ft"><span class="hint"></span><button class="btn lg" data-act="tsubmit" ${f.conf&&f.ease?"":"disabled"}>Submit</button></div>`;
   } else if(S.sv==="testthanks"){
-    c=`<div class="done-hero"><div class="ck">${ic("check")}</div><h2>Thank you!</h2><p>You’re all done. Please hand the laptop back to the organizer.</p></div>
+    c=`<div class="done-hero">${dex("happy",180,"jump")}<h2>Thank you!</h2><p>You’re all done. Please hand the laptop back to the organizer.</p></div>
      <div class="st-ft"><span class="hint"><a class="link" href="?results">See results</a></span><button class="btn lg" data-act="tnext">Next student ${ic("arr")}</button></div>`;
   }
   const key=S.sv+S.cp+"."+S.ci;
@@ -1668,7 +1820,7 @@ function tutor(i){
 const STEPS=[
  ["The risk check","Maya, an 8th grader, takes the 5-part check in class. Every question is read out loud. Try a part or two, then skip to the end.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
  ["The skill profile","Ms. Lee gets Maya’s result right away: high risk, 2 of 4 skills below level, with her reading recorded and a practice plan.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
- ["Daily practice","Maya does 10 private minutes a day. Press Continue and answer the 3 questions. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
+ ["Daily practice","Maya does 10 private minutes a day. Tap her glowing lesson, then answer the 3 questions. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
  ["Six weeks later","Ms. Lee’s dashboard shows Maya’s minutes climbing and 3 of 4 skills improving.",()=>{S.view="teacher";S.tv="student";S.tid="maya";}],
  ["When practice isn’t enough","Sam practiced for 8 weeks and stalled. His dad gets certified tutor matches and a letter to request a free school evaluation.",()=>{S.view="parent";S.child="sam";S.pv="overview";}]
 ];
@@ -1692,7 +1844,7 @@ async function autoplay(){
   await wait(700); tap($("#qnext")); mark(); await wait(2600); tap($$('[data-act="rcpick"]')[0]); mark(); await wait(1000);
   tap($('[data-act="qskip"]')); mark(); await wait(3200); if(!live())return;
   gstep(1); mark(); await wait(3500); const rd=$(".player"); if(rd&&live())rd.closest(".card").scrollIntoView({behavior:"smooth",block:"center"}); await wait(4000); if(!live())return;
-  gstep(2); mark(); await wait(2000); tap($('[data-act="pstart"]')); mark(); await wait(1400);
+  gstep(2); mark(); await wait(1800); tap($('[data-act="npop"]')); mark(); await wait(1500); tap($('[data-act="pstart"]')); mark(); await wait(1600);
   for(let i=0;i<P.length;i++){if(!live())return; tap($$('[data-act="psel"]')[P[i].a]); await wait(500); tap($("#lcheck")); mark(); await wait(1300); tap($("#lcont")); mark(); await wait(700);}
   await wait(2200); tap($('[data-act="ldone"]')); mark(); await wait(2400); if(!live())return;
   gstep(3); mark(); await wait(6500); if(!live())return;
@@ -1728,6 +1880,8 @@ function render(){
   $("#tourHost").innerHTML=tourHtml();
   if(autoOn){const b=$("#autoBtn");if(b){b.classList.add("on");b.innerHTML=ic("stop","s14")+"Stop";}}
   if(S.view==="student")rcAfter(); else rcStop();
+  if(S.view==="student"&&S.sv==="practice"&&S.chk==null&&S.saidP!==S.pr){S.saidP=S.pr;const k=S.pr;setTimeout(()=>{if(S.sv==="practice"&&S.pr===k)say(P[k].say);},450);}
+  if(S.sv!=="practice")S.saidP=-1;
   S.flash=false;
 }
 
@@ -1744,7 +1898,7 @@ const A={
  slot:(d,b)=>{$$(".modal .slot").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");},
  copy:()=>{const el=$("#letterText");try{navigator.clipboard.writeText(el.textContent).then(()=>toast("Letter copied"),()=>toast("Select the text and copy it"));}catch(e){toast("Select the text and copy it");}},
  hear:d=>say(d.t), hearRec:()=>say(PASSAGE.split(". ").slice(0,3).join(". ")+".",.72),
- sv:d=>{hush();rcStop();S.view="student";S.sv=d.t;render();},
+ sv:d=>{hush();rcStop();S.pop=false;S.view="student";S.sv=d.t;render();},
  open:d=>{S.art=d.id;S.line=0;S.view="student";S.sv="read";render();},
  tcheckmaya:()=>{S.sv="checkintro";S.cp=0;S.ci=0;rcReset();render();},
  rcbegin:()=>{S.sv="check";S.cp=0;S.ci=0;rcReset();render();},
@@ -1768,7 +1922,10 @@ const A={
  rcsv:()=>{const rows=tRows(),hdr=Object.keys(rows[0]||{code:""});const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
    const csv=[hdr.join(",")].concat(rows.map(r=>hdr.map(h=>q(r[h])).join(","))).join("\n");
    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="dyslective-test-results.csv";a.click();},
- pstart:()=>{S.sv="practice";S.pr=0;S.pick=null;S.chk=null;S.right=0;render();},
+ npop:()=>{S.pop=!S.pop;render();},
+ quit:()=>openModal(`<div class="mb qm">${dex("oops",140)}<h2>Wait, don’t go!</h2><p>You’ll lose your progress in this lesson if you quit now.</p><button class="btn lg" data-act="close" style="width:100%">Keep learning</button><button class="btn gh lg redt" data-act="quitok" style="width:100%;margin-top:8px">End session</button></div>`),
+ quitok:()=>{closeModal();hush();S.sv="home";S.pop=false;render();},
+ pstart:()=>{S.pop=false;S.sv="practice";S.pr=0;S.pick=null;S.chk=null;S.right=0;render();},
  psel:(d,b)=>{if(S.chk!=null)return;S.pick=+d.i;$$('[data-act="psel"]').forEach(x=>x.setAttribute("aria-pressed",x===b));const c=$("#lcheck");if(c)c.disabled=false;},
  pcheck:()=>{if(S.pick==null||S.chk!=null)return;S.chk=S.pick===P[S.pr].a;if(S.chk)S.right++;chime(S.chk);render();},
  pskip:()=>{S.pick=-1;S.chk=false;chime(false);render();},
@@ -1787,6 +1944,7 @@ const A={
 document.addEventListener("click",e=>{
   if(e.isTrusted&&autoOn&&!e.target.closest('[data-act="auto"]'))stopAuto();
   if(e.target.id==="modal"){closeModal();return;}
+  if(S.pop&&!e.target.closest(".node.open")){S.pop=false;render();}
   const cm=$("#childmenu"); if(cm&&!cm.hidden&&!e.target.closest('[data-act="childmenu"]')&&!e.target.closest("#childmenu"))cm.hidden=true;
   const b=e.target.closest("[data-act]"); if(b&&!b.disabled&&A[b.dataset.act]){e.preventDefault();A[b.dataset.act](b.dataset,b,e);}
 });
