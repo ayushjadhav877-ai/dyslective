@@ -581,6 +581,12 @@ body.nobar .as-top{top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.dbar,.tour,.sb,.top{display:none}.app{display:block}}
+.feed{padding:6px 10px}
+.fi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px;border-radius:8px;font-size:13.5px;color:var(--ink-2)}
+.fi:hover{background:#f6f8fa}
+.fi b{font-weight:600;color:var(--ink)}
+.fi > span:nth-child(2){flex:1;min-width:0}
+.fi .av{width:28px;height:28px;font-size:10.5px}
 
 .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #022a45;transition:transform .06s,box-shadow .06s,background .15s}
 .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 #022a45}
@@ -1147,6 +1153,83 @@ body.dkbody{background:#131f24}
 .dk .bubble.speak.quiet .lb{color:#f1f7fb}
 .dk .passage .ln.say{background:#1f3540;box-shadow:0 0 0 4px #1f3540;color:#49c0f8}
 
+
+.dk .lbody.enter{animation:qin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(28px)}}
+.dk .bubble u.fill{border-bottom-color:#49c0f8;color:#49c0f8;padding:0 4px}
+.aline{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 10px;border-bottom:2px solid #37464f;margin:6px 0 26px;background:repeating-linear-gradient(transparent 0 61px,#37464f 61px 63px)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dk .tile{height:52px;padding:0 18px;border-radius:12px;border:2px solid #37464f;box-shadow:0 4px 0 #37464f;background:#131f24;color:#f1f7fb;font:800 20px/1 "Nunito",sans-serif;display:inline-flex;align-items:center;gap:10px;transition:transform .06s,box-shadow .06s,background .1s}
+.dk .tile:hover:not(:disabled){background:#202f36}
+.dk .tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #37464f}
+.dk .tile.in{animation:tilein .18s ease-out}
+@keyframes tilein{from{transform:scale(.85);opacity:.4}}
+.dk .tile.ghost{background:#37464f;border-color:#37464f;box-shadow:none;color:transparent}
+.dk .tile:disabled{cursor:default}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.pairs > div{display:flex;flex-direction:column;gap:12px}
+.dk .tile.pr{width:100%;height:60px;justify-content:center;position:relative;font-size:21px}
+.dk .tile.pr .k{position:absolute;left:12px;width:26px;height:26px;border:2px solid #37464f;border-radius:7px;font-size:13px;color:#52656d;display:grid;place-items:center}
+.dk .tile.pr.sel{background:#1f3540;border-color:#3f85a7;box-shadow:0 4px 0 #3f85a7;color:#49c0f8}
+.dk .tile.pr.sel .k{border-color:#3f85a7;color:#49c0f8}
+.dk .tile.pr.done{background:#131f24;border-color:#2b3a42;box-shadow:0 4px 0 #2b3a42;color:#37464f;animation:pdone .4s}
+.dk .tile.pr.done .k{border-color:#2b3a42;color:#2b3a42}
+@keyframes pdone{0%{background:#1f3a20;border-color:#5f8f2a;color:#93d333;box-shadow:0 4px 0 #5f8f2a}70%{background:#1f3a20;border-color:#5f8f2a;color:#93d333}}
+.dk .tile.pr.bad{background:#3a1f23;border-color:#a33d3d;box-shadow:0 4px 0 #a33d3d;color:#ee5555;animation:shake .35s}
+.phint{color:#52656d;font-weight:800;font-size:15px}
+.combo{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;background:#ff9600;color:#131f24;font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 #cc7800;animation:combo .5s cubic-bezier(.3,1.6,.5,1);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.combo svg path{fill:#131f24}
+@keyframes combo{from{transform:translateX(-50%) scale(.4);opacity:0}}
+.dk .lbody{position:relative}
+
+
+.streakscr{padding-top:40px}
+.bigflame{width:170px;height:170px;margin:0 auto;display:grid;place-items:center;animation:flameup .9s cubic-bezier(.3,1.5,.5,1)}
+.bigflame svg{filter:drop-shadow(0 0 40px rgba(255,150,0,.45));animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes flameup{from{transform:scale(.3);opacity:0}}
+@keyframes flick{50%{transform:scale(1.04,.97)}}
+.snum{position:relative;height:110px;overflow:hidden;font:900 104px/110px "Nunito",sans-serif;color:#ff9600;margin-top:4px}
+.snum span{display:block}
+.snum .old{animation:numout .5s .7s cubic-bezier(.6,0,.4,1) forwards;color:#7f939c}
+.snum .new{position:absolute;left:0;right:0;top:110px;animation:numin .5s .7s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes numout{to{transform:translateY(-110px);opacity:0}}
+@keyframes numin{to{top:0}}
+.lc.orange{color:#ff9600;margin-top:-6px}
+.sweek{display:flex;justify-content:center;gap:14px;margin:26px auto 22px;padding:18px 22px;border:2px solid #37464f;border-radius:16px;width:max-content}
+.sweek > div{display:flex;flex-direction:column;align-items:center;gap:8px;color:#7f939c;font-weight:800;font-size:14px}
+.sweek span{width:40px;height:40px;border-radius:50%;background:#37464f;display:grid;place-items:center}
+.sweek .y span{background:#ff9600}
+.sweek .y span svg path{stroke:#131f24}
+.sweek .just span{animation:popn .6s 1.1s both}
+.sweek .just{color:#ff9600}
+.aline{background:none;border-bottom:2px solid #37464f}
+.dk #lcheck:hover,.dk #lcont:hover,.dk [data-act="ldone"]:hover,.dk [data-act="sdone"]:hover{background:#9edd3c}
+.dk #lcont.red:hover{background:#f26a6a}
+
+
+.dk .pop.gold{background:#ffc800;color:#4b3a00}
+.dk .pop.gold::before{background:#ffc800}
+.dk .pop.gold span{color:rgba(75,58,0,.85)}
+.dk .pop.gold .popb{color:#cd9400}
+.dk .pop.lockd{background:#202f36;border:2px solid #37464f;color:#f1f7fb}
+.dk .pop.lockd::before{background:#202f36;border-left:2px solid #37464f;border-top:2px solid #37464f;top:-10px}
+.dk .pop.lockd span{color:#afafaf}
+.dk .pop.lockd .popb:disabled{background:#37464f!important;color:#7f939c!important;box-shadow:0 4px 0 #2b3a42!important}
+.dk .node.done .nb:active{box-shadow:0 2px 0 #58a700}
+
+
+.pdone{text-align:center;padding:30px 0 10px}
+.pdk{width:96px;height:96px;border-radius:50%;margin:0 auto 22px;background:#58cc02;color:#fff;display:grid;place-items:center;box-shadow:0 8px 0 #58a700;animation:popn .6s}
+.pdk svg{width:46px;height:46px;stroke-width:3.4}
+.as.dk .pdone .ey{color:#93d333}
+.as.dk .pdone h2{font-size:32px;font-weight:800;margin-top:8px}
+.as.dk .pdone p{color:#afafaf;font-size:17px;margin-top:8px}
+.as.dk .pdone p b{color:#f1f7fb}
+.pnext{display:flex;align-items:center;gap:16px;margin:30px auto 0;max-width:440px;text-align:left;border:2px solid #37464f;border-radius:16px;padding:16px 18px}
+.pnext > span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#ce82ff;white-space:nowrap}
+.pnext b{display:block;font-size:18px;font-weight:800;color:#f1f7fb}
+.pnext em{display:block;font-style:normal;color:#7f939c;font-weight:700;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -1274,7 +1357,13 @@ const ITEMS=[
 ];
 const RANL="oasdpsdopaapsodpdaospaosd".split("");
 const RW=PASSAGE.split(" "), RERR={3:1,30:1,46:1};
-const P=[{t:"Fill in the blank",b:"The ____ was full of students.",say:"The library was full of students.",o:["libary","library","liberry"],a:1},{t:"Pick the right spelling",b:"I ____ you!",say:"I believe you!",o:["beleive","believe","beleve"],a:1},{t:"Which word has the same vowel sound?",b:"boat",say:"boat",o:["coach","cot","bought"],a:0}];
+const P=[
+ {k:"mc",t:"Fill in the blank",b:"The ____ was full of students.",say:"The library was full of students.",o:["libary","library","liberry"],a:1},
+ {k:"build",t:"Build the missing word",b:"I ____ you!",say:"I believe you!",tiles:["lie","be","ve","lei","v"],ans:[1,0,2],word:"believe"},
+ {k:"pairs",t:"Match words with the same vowel sound",pairs:[["boat","coach"],["team","seat"],["rain","paid"],["moon","spoon"]],right:["seat","spoon","coach","paid"]},
+ {k:"mc",t:"Pick the right spelling",b:"Keep your notes ____.",say:"Keep your notes separate.",o:["seperate","separate","seprate"],a:1},
+ {k:"build",t:"Build the missing word",b:"Bring a pencil, it’s ____.",say:"Bring a pencil, it's necessary.",tiles:["sary","ne","ces","nes","sery"],ans:[1,2,0],word:"necessary"}
+];
 const TUTORS=[
  {n:"Elena Ruiz",ini:"ER",col:"#2f8a7a",cred:"Certified Academic Language Therapist",loc:"Round Rock · 2.1 mi",d:"Decoding and spelling, grades 6–10",slots:["Tue 5:00 PM","Thu 6:30 PM","Sat 10:00 AM"],why:["Focuses on decoding and spelling, Sam's two weakest skills","Works with grades 6–10","2.1 miles away, or online"],match:96},
  {n:"Marcus Bell",ini:"MB",col:"#7c5cbf",cred:"Licensed Dyslexia Therapist",loc:"Austin · 6.4 mi",d:"Structured literacy for teens, evenings",slots:["Mon 6:00 PM","Wed 7:00 PM"],why:["Structured literacy for teens","Evening sessions fit a school schedule","6.4 miles away"],match:91},
@@ -1299,9 +1388,9 @@ const tSave=a=>{try{localStorage.setItem(TKEY,JSON.stringify(a));}catch(e){}};
 const S={view:"teacher",tv:"overview",tid:"maya",stab:"active",pv:"overview",child:"maya",sv:"home",art:"esports",
   cp:0,ci:0,ans:null,typed:"",ran:-1,rd:-1,cd:0,t0:0,t1:0,speed:1,snd:false,micOk:false,micReal:false,played:"",
   mins:6,streak:7,practiced:false,pr:0,spaced:false,focus:false,big:false,line:0,flash:false,checkDone:false,seenCheck:false,
-  step:0,tour:true,lastKey:"",xp:1240,gems:385,pick:null,chk:null,right:0,pop:false};
+  step:0,tour:true,lastKey:"",xp:1240,gems:385,pick:null,chk:null,right:0,pop:false,tiles:[],pm:null,pdone:[],pbad:null,combo:0,best:0};
 const wk=s=>s.min[s.min.length-1]+(s.id==="maya"&&S.practiced?4:0);
-const CHECK=["checkintro","check","checkdone","testlogin","testfb","testthanks"];
+const CHECK=["checkintro","check","partdone","checkdone","testlogin","testfb","testthanks"];
 
 /* ---------- voice + microphone ---------- */
 let VOICE=null;
@@ -1440,7 +1529,10 @@ function renderTeacher(){
        <div class="big" data-cu>$8,490<small>per year</small></div>
        <div style="margin-top:14px"><div class="kv"><span>Risk check · 900 students × $8</span><b>$7,200</b></div><div class="kv"><span>Practice seats · 43 × $30</span><b>$1,290</b></div></div>
       </div><div class="ft">Paid from existing instructional or screening budgets.</div></div>
-     </div>`;
+     </div>
+     <div class="card"><div class="hd"><h3>Recent activity</h3><span class="meta">Today</span></div><div class="bd feed">
+      ${[[S.checkDone?"maya":"leo",S.checkDone?"finished the reading check · flagged high risk":"finished week 6 of practice",S.checkDone?"Just now":"9:41 AM",S.checkDone?"red":"grn"],["sam","week 8 report is ready for the dyslexia coordinator","9:12 AM","red"],["noah","practiced 12 minutes · decoding up 3 points","8:55 AM","grn"],["ava","hasn’t practiced in 2 days · reminder sent","8:30 AM","amb"],["priya","started her 8-week plan","Yesterday","blu"]].map(a=>{const s=by(a[0]);return `<button class="fi" data-act="tstu" data-id="${a[0]}">${av(s.ini,s.col)}<span><b>${s.name}</b> ${a[1]}</span><span class="pill ${a[3]} nodot">${a[2]}</span></button>`;}).join("")}
+     </div></div>`;
   } else if(S.tv==="screening"){
     crumbs=cr([["Screening"]]);
     const rows=STU.slice().sort((a,b)=>(a.id==="maya"?-1:b.id==="maya"?1:0)||detail(b).fl-detail(a).fl);
@@ -1641,7 +1733,7 @@ const DI={
  star:'<path d="m12 2.8 2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z" fill="currentColor"/>',
  check:'<path d="M5 12.5 10 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
  book:'<path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z" fill="currentColor"/><path d="M12 6v13.5" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/>',
- chest:'<rect x="3" y="9" width="18" height="11" rx="2" fill="currentColor"/><path d="M3 11V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3z" fill="currentColor" opacity=".75"/><rect x="10" y="10" width="4" height="5" rx="1" fill="#fff" opacity=".85"/>',
+ chest:'<rect x="3" y="9" width="18" height="11" rx="2" fill="currentColor"/><path d="M3 11V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3z" fill="currentColor" opacity=".75"/><rect x="10" y="10" width="4" height="5" rx="1" fill="#131f24" opacity=".4"/>',
  trophy:'<path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="12" width="3" height="5" fill="currentColor"/><rect x="7" y="17" width="10" height="3.5" rx="1.2" fill="currentColor"/>'
 };
 const di=(n,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" aria-hidden="true">${DI[n]}</svg>`;
@@ -1665,25 +1757,27 @@ function dright(){
 }
 function cover(a,size){return `<span class="cv" style="background:${a.bg};${size?`width:${size}px;height:${size}px`:""}"><svg viewBox="0 0 64 64" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round">${a.g}</svg></span>`;}
 function artBtn(a){return `<button class="article" data-act="open" data-id="${a.id}">${cover(a)}<div><span class="tg">${a.tag}</span><b>${a.title}</b><span>${a.min} min read · read-aloud</span></div></button>`;}
+function popHtml(i,n,st){
+  if(st==="cur") return `<div class="pop"><b>${n[2]}</b><span>Lesson 4 of 8 · ${10-S.mins} minutes left today</span><button class="btn popb" data-act="pstart">Continue +15 XP</button></div>`;
+  if(st==="done") return `<div class="pop"><b>${n[2]}</b><span>${n[3]?"You read this story on Tuesday":"Lesson complete · 100% accuracy"}</span><button class="btn popb" data-act="${n[3]?"open":"pstart"}" data-id="${n[3]||""}">${n[3]?"Read again":"Practice +5 XP"}</button></div>`;
+  return `<div class="pop lockd"><b>${n[2]}</b><span>${n[1]==="chest"?"Finish the 2 lessons above to open this reward.":n[1]==="trophy"?"Unlocks after week 8. Your teacher reviews your progress here.":"Complete every lesson above to unlock this."}</span><button class="btn popb" disabled>Locked</button></div>`;
+}
 const NODES=[["done","check","Sound it out"],["done","check","Vowel teams"],["done","book","Story: Esports practice","esports"],["cur","star","Spelling patterns"],["lock","star","Silent letters"],["lock","chest","Reward chest"],["lock","star","Prefixes"],["lock","trophy","Week 8 check-in"]];
 const OFF=[0,-48,-72,-48,0,48,72,48];
 function pathHtml(){
   const d=S.practiced;
   return `<div class="unit"><div><div class="uk">Section 1, Unit 2 · Week 6 of 8</div><div class="ut">Spelling patterns</div></div><button class="ubtn" data-act="sv" data-t="tools">${ic("book","s18")}Guidebook</button></div>
    <div class="path">${NODES.map((n,i)=>{let st=n[0]; if(d&&i===3)st="done"; if(d&&i===4)st="cur2";
-     const cur=st==="cur";
+     const cur=st==="cur", open=S.pop===i, ps=st==="cur2"?"lock":st;
      const icn=st==="done"&&n[1]==="star"?"check":n[1];
-     const act=cur?"npop":n[3]?"open":st==="done"?"replay":"locked";
-     return `<div class="node ${st} ${cur&&S.pop?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!S.pop?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#58cc02" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
-      <button class="nb" data-act="${act}" data-id="${n[3]||""}" aria-label="${n[2]}">${di(icn,34)}</button>
-      ${cur&&S.pop?`<div class="pop"><b>${n[2]}</b><span>Lesson 4 of 8 · ${10-S.mins} minutes left today</span><button class="btn popb" data-act="pstart">Continue +15 XP</button></div>`:""}</div>`;}).join("")}
-    </div>
+     return `<div class="node ${st} ${open?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!open?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#58cc02" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
+      <button class="nb" data-act="npop" data-i="${i}" aria-label="${n[2]}">${di(icn,34)}</button>${open?popHtml(i,n,ps):""}</div>`;}).join("")}</div>
    <div class="usep"><span>Unit 3 · Reading fluency</span></div>
-   <div class="path dim">${[["lock","star"],["lock","book"],["lock","star"]].map((n,i)=>`<div class="node lock" style="transform:translateX(${[0,-48,-72][i]}px)"><button class="nb" data-act="locked">${di(n[1],34)}</button></div>`).join("")}</div>`;
+   <div class="path dim">${[["lock","star","Long vowels"],["lock","book","Story: The science of sleep"],["lock","star","Reading with expression"]].map((n,i)=>`<div class="node lock ${S.pop===10+i?"open":""}" style="transform:translateX(${[0,-48,-72][i]}px)"><button class="nb" data-act="npop" data-i="${10+i}">${di(n[1],34)}</button>${S.pop===10+i?popHtml(10+i,n,"lock"):""}</div>`).join("")}</div>`;
 }
 function renderStudentApp(){
   const d=S.practiced; let m="", right=true;
-  if(S.sv==="practice"||S.sv==="lessondone") return lessonHtml();
+  if(S.sv==="practice"||S.sv==="lessondone"||S.sv==="streak") return lessonHtml();
   if(S.sv==="home"){ m=pathHtml(); }
   else if(S.sv==="library"){
     m=`<h1 class="dh1">Library</h1><p class="dp">Short reads on things you care about. Every one can be read aloud.</p>
@@ -1711,26 +1805,46 @@ function renderStudentApp(){
 function chime(ok){if(SILENT)return;try{const ac=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());ac.resume&&ac.resume();const t=ac.currentTime;
   (ok?[[880,0],[1318.5,.09]]:[[220,0],[185,.12]]).forEach(([f,dt])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"sine":"triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+dt);g.gain.linearRampToValueAtTime(ok?.18:.12,t+dt+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dt+(ok?.35:.3));o.connect(g).connect(ac.destination);o.start(t+dt);o.stop(t+dt+.4);});}catch(e){}}
 function lessonHtml(){
+  if(S.sv==="streak") return streakHtml();
   if(S.sv==="lessondone"){
     const acc=Math.round(S.right/P.length*100);
-    return `<div class="lesson dk"><div class="lbody done"><div class="medal">${di("bolt",64)}</div><h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect run. That spelling pattern is sticking.":`${S.right} of ${P.length} right. Every mistake teaches your brain something.`}</p>
-     <div class="lstats"><div class="ls y"><span>Total XP</span><b>${di("bolt",22)}${15+S.right*2}</b></div><div class="ls b"><span>Today</span><b>${ic("clock","s18")}10 min</b></div><div class="ls g"><span>Accuracy</span><b>${di("target",22)}${acc}%</b></div></div></div>
+    return `<div class="lesson dk"><div class="lbody done"><div class="medal">${di("bolt",64)}</div><h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect run. That spelling pattern is sticking.":`${S.right} of ${P.length} right. The ones you missed come back next lesson.`}</p>
+     <div class="lstats"><div class="ls y"><span>Total XP</span><b>${di("bolt",22)}<span data-cu>${15+S.right*2}</span></b></div><div class="ls b"><span>Today</span><b>${ic("clock","s18")}10 min</b></div><div class="ls g"><span>Accuracy</span><b>${di("target",22)}<span data-cu>${acc}</span>%</b></div></div></div>
      <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" data-act="ldone">Continue</button></div></div></div>`;
   }
   const it=P[S.pr], chk=S.chk;
-  const foot=chk==null?`<div class="lfoot"><div class="lfi"><button class="btn lg sec" data-act="pskip">Skip</button><button class="btn lg" id="lcheck" data-act="pcheck" ${S.pick==null?"disabled":""}>Check</button></div></div>`
-    :`<div class="lfoot ${chk?"ok":"bad"}"><div class="lfi"><div class="lres"><span class="lic">${chk?di("check",30):ic("x","s24")}</span><div><b>${chk?["Nice job!","Correct!","You got it!"][S.pr%3]:"Correct answer:"}</b>${chk?"":`<span>${it.o[it.a]}</span>`}</div></div><button class="btn lg ${chk?"":"red"}" id="lcont" data-act="pcont">Continue</button></div></div>`;
+  const ready=it.k==="mc"?S.pick!=null:it.k==="build"?S.tiles.length>0:false;
+  const good=["Nice job!","Correct!","You got it!","Great work!","Awesome!"][S.pr%5];
+  const foot=chk==null?`<div class="lfoot"><div class="lfi"><button class="btn lg sec" data-act="pskip">Skip</button>${it.k==="pairs"?`<span class="phint">Tap a word on the left, then its match</span>`:`<button class="btn lg" id="lcheck" data-act="pcheck" ${ready?"":"disabled"}>Check</button>`}</div></div>`
+    :`<div class="lfoot ${chk?"ok":"bad"}"><div class="lfi"><div class="lres"><span class="lic">${chk?di("check",30):ic("x","s24")}</span><div><b>${chk?good:"Correct answer:"}</b>${chk?(it.k==="build"?`<span>${it.word}</span>`:""):`<span>${it.k==="mc"?it.o[it.a]:it.word||""}</span>`}</div></div><button class="btn lg ${chk?"":"red"}" id="lcont" data-act="pcont">Continue</button></div></div>`;
+  let body="";
+  const prompt=it.b?`<div class="sayrow"><div class="bubble speak quiet"><span>${it.b.replace("____",it.k==="build"&&S.tiles.length?`<u class="fill">${S.tiles.map(i=>it.tiles[i]).join("")}</u>`:'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></div></div>`:"";
+  if(it.k==="mc"){
+    body=prompt+`<div class="lopts">${it.o.map((t,i)=>{const cls=chk==null?"":i===it.a?"ok":i===S.pick?"no":"";return `<button class="opt ${cls}" data-act="psel" data-i="${i}" aria-pressed="${S.pick===i}" ${chk!=null?"disabled":""}><span class="k">${i+1}</span><span>${t}</span></button>`;}).join("")}</div>`;
+  } else if(it.k==="build"){
+    body=prompt+`<div class="aline">${S.tiles.map((ti,k)=>`<button class="tile in" data-act="tout" data-k="${k}" ${chk!=null?"disabled":""}>${it.tiles[ti]}</button>`).join("")}</div>
+     <div class="bank">${it.tiles.map((t,i)=>S.tiles.includes(i)?`<span class="tile ghost">${t}</span>`:`<button class="tile" data-act="tin" data-i="${i}" ${chk!=null?"disabled":""}>${t}</button>`).join("")}</div>`;
+  } else {
+    const L=it.pairs.map(p=>p[0]);
+    body=`<div class="pairs"><div>${L.map((w,i)=>{const dn=S.pdone.includes(w);return `<button class="tile pr ${dn?"done":""} ${S.pm===w?"sel":""} ${S.pbad&&S.pbad[0]===w?"bad":""}" data-act="pl" data-w="${w}" ${dn?"disabled":""}><span class="k">${i+1}</span>${w}</button>`;}).join("")}</div>
+     <div>${it.right.map((w,i)=>{const owner=it.pairs.find(p=>p[1]===w)[0],dn=S.pdone.includes(owner);return `<button class="tile pr ${dn?"done":""} ${S.pbad&&S.pbad[1]===w?"bad":""}" data-act="prr" data-w="${w}" ${dn?"disabled":""}><span class="k">${i+5}</span>${w}</button>`;}).join("")}</div></div>`;
+  }
   return `<div class="lesson dk"><div class="ltop"><button class="lx" data-act="quit" aria-label="Quit lesson">${ic("x","s24")}</button><div class="lprog"><i style="width:${(S.pr+(chk!=null?1:0))/P.length*100}%"></i></div><span class="lstreak">${di("flame",24)}<b>${S.streak}</b></span></div>
-   <div class="lbody"><div class="ltag">Spelling patterns · ${S.pr+1} of ${P.length}</div><h1 class="lq">${it.t}</h1>
-    <div class="sayrow">${SILENT?`<div class="bubble speak quiet"><span>`:`<button class="bubble speak" data-act="hear" data-t="${esc(it.say)}">${ic("vol","s20")}<span>`}${it.b.replace("____",'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span>${SILENT?"</div>":"</button>"}</div>
-    <div class="lopts">${it.o.map((t,i)=>{const cls=chk==null?"":i===it.a?"ok":i===S.pick?"no":"";return `<button class="opt ${cls}" data-act="psel" data-i="${i}" aria-pressed="${S.pick===i}" ${chk!=null?"disabled":""}><span class="k">${i+1}</span><span>${t}</span></button>`;}).join("")}</div></div>${foot}</div>`;
+   <div class="lbody">${S.combo>=2&&chk?`<div class="combo">${di("flame",18)}${S.combo} in a row!</div>`:""}<div class="ltag">${{mc:"Spelling patterns",build:"Word building",pairs:"Vowel teams"}[it.k]} · ${S.pr+1} of ${P.length}</div><h1 class="lq">${it.t}</h1>${body}</div>${foot}</div>`;
+}
+function streakHtml(){
+  const days=["M","T","W","T","F"];
+  return `<div class="lesson dk"><div class="lbody done streakscr"><div class="bigflame">${di("flame",150)}</div><div class="snum"><span class="old">${S.streak-1}</span><span class="new">${S.streak}</span></div><h1 class="lc orange">day streak!</h1>
+    <div class="sweek">${days.map((x,i)=>`<div class="${i<4?"y":""} ${i===3?"just":""}"><span>${i<4?di("check",16):""}</span>${x}</div>`).join("")}</div>
+    <p class="dp">Practice every school day to build your streak.<br>Your teacher sees your minutes, not your mistakes.</p></div>
+   <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" data-act="sdone">Continue</button></div></div></div>`;
 }
 
 /* ---------- risk check (full-screen) ---------- */
 const rcItem=()=>ITEMS[S.cp][S.ci];
 function rcLeft(){let m=0;for(let i=S.cp;i<PARTS.length;i++)m+=i===S.cp?PARTS[i].min*(1-S.ci/ITEMS[i].length):PARTS[i].min;return Math.max(1,Math.round(m));}
 function asTop(){
-  const inCheck=S.sv==="check", done=S.sv==="checkdone"||S.sv==="testfb"||S.sv==="testthanks";
+  const inCheck=S.sv==="check"||S.sv==="partdone", done=S.sv==="checkdone"||S.sv==="testfb"||S.sv==="testthanks";
   return `<header class="as-top"><div class="brand">${MARK("sm")}<span class="wm">Dyslective</span><span class="bt">Reading check</span></div>
    ${S.sv==="testlogin"?'<div style="flex:1"></div>':`<div class="steps">${PARTS.map((p,i)=>{const st=done||(inCheck&&i<S.cp)?"d":inCheck&&i===S.cp?"o":"";return `<div class="${st}"><i><b style="width:${st==="d"?100:st==="o"?Math.max(6,S.ci/ITEMS[i].length*100):0}%"></b></i><span>${p.name}</span></div>`;}).join("")}</div>`}
    <div class="tl">${inCheck?`${ic("clock","s14")}About ${rcLeft()} min left`:TEST?`Pilot${S.tcode?" · "+esc(S.tcode):""}`:""}</div>
@@ -1771,6 +1885,10 @@ function renderCheck(){
        <div class="dev"><span class="di">${ic("mic","s20")}</span><div><b>Microphone</b><span>For the two read-out-loud parts</span></div>${S.micOk?(S.micReal?`<span class="meter mic">${"<i></i>".repeat(8)}</span>`:`<span class="ok">${ic("check","s14")}Ready</span>`):`<button class="btn sec sm" data-act="allowmic">Allow</button>`}</div></div>`}</div>
      <div class="st-ft"><span class="hint">${ic("shield","s14")}Only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
   } else if(S.sv==="check"){ c=rcView(); }
+  else if(S.sv==="partdone"){const p=PARTS[S.cp-1],q=PARTS[S.cp];
+    c=`<div class="pdone"><div class="pdk">${ic("check")}</div><div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice listening.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
+     <div class="pnext"><span>Up next</span><div><b>${q.name}</b><em>${q.sub} · about ${q.min} min</em></div></div></div>
+     <div class="st-ft"><span class="hint">${ic("kb","s14")}Press Enter to keep going</span><button class="btn lg" id="qnext" data-act="partnext">Keep going ${ic("arr")}</button></div>`;}
   else if(S.sv==="checkdone"){
     c=`<div class="done-hero"><div class="ck">${ic("check")}</div><h2>Nice work, Maya</h2><p>That’s everything. Ms. Lee will use this to pick the right practice for you.</p><div class="sending" id="sent"><span class="spin"></span>Sending results to Ms. Lee…</div></div>
      <div class="st-ft"><span class="hint"></span><button class="btn sec lg" data-act="sv" data-t="home">Back to home</button></div>`;
@@ -1815,7 +1933,8 @@ function tLogItem(){
 function rcNext(){
   tLogItem(); hush(); S.ci++;
   if(S.ci>=ITEMS[S.cp].length){S.ci=0;S.cp++;
-    if(S.cp>=PARTS.length){S.sv=TEST?"testfb":"checkdone";S.checkDone=true;rcStop();render();return;}}
+    if(S.cp>=PARTS.length){S.sv=TEST?"testfb":"checkdone";S.checkDone=true;rcStop();render();return;}
+    S.sv="partdone";rcStop();render();return;}
   rcReset(); render();
 }
 function rcRun(kind){
@@ -1915,7 +2034,7 @@ function tutor(i){
 const STEPS=[
  ["The risk check","Maya, an 8th grader, takes the 5-part check in class. Each question plays in the student’s headphones. Try a part or two, then skip to the end.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
  ["The skill profile","Ms. Lee gets Maya’s result right away: high risk, 2 of 4 skills below level, with her reading recorded and a practice plan.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
- ["Daily practice","Maya does 10 private minutes a day. Tap her glowing lesson, then answer the 3 questions. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
+ ["Daily practice","Maya does 10 private minutes a day. Tap her glowing lesson and work through 5 quick exercises. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
  ["Six weeks later","Ms. Lee’s dashboard shows Maya’s minutes climbing and 3 of 4 skills improving.",()=>{S.view="teacher";S.tv="student";S.tid="maya";}],
  ["When practice isn’t enough","Sam practiced for 8 weeks and stalled. His dad gets certified tutor matches and a letter to request a free school evaluation.",()=>{S.view="parent";S.child="sam";S.pv="overview";}]
 ];
@@ -1923,7 +2042,7 @@ function gstep(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));hush();STEPS[S.s
 function tourHtml(){
   if(!S.tour||TEST||RESULTS)return "";
   const st=STEPS[S.step], on=autoOn;
-  const skip=S.step===0&&(S.sv==="checkintro"||S.sv==="check")?`<div class="x2"><button class="tb" data-act="qskip">Skip to the end ${ic("arr","s14")}</button></div>`:S.step===0&&S.sv==="checkdone"?`<div class="x2"><button class="tb pri" data-act="gnext">Open Maya’s result as Ms. Lee ${ic("arr","s14")}</button></div>`:"";
+  const skip=S.step===0&&(S.sv==="checkintro"||S.sv==="check"||S.sv==="partdone")?`<div class="x2"><button class="tb" data-act="qskip">Skip to the end ${ic("arr","s14")}</button></div>`:S.step===0&&S.sv==="checkdone"?`<div class="x2"><button class="tb pri" data-act="gnext">Open Maya’s result as Ms. Lee ${ic("arr","s14")}</button></div>`:"";
   return `<div class="tour" id="tour"><div class="th">Guided tour · ${S.step+1} of ${STEPS.length}<button data-act="tclose" aria-label="Close tour">${ic("x","s14")}</button></div><h4>${st[0]}</h4><p>${st[1]}</p>${skip}
    <div class="tf"><div class="dots">${STEPS.map((_,i)=>`<button data-act="gstep" data-i="${i}" aria-pressed="${i===S.step}" aria-label="Step ${i+1}"></button>`).join("")}</div>
    <button class="tb play ${on?"on":""}" id="autoBtn" data-act="auto">${on?ic("stop","s14")+"Stop":ic("play","s14")+"Auto-play"}</button><button class="tb" data-act="gprev" aria-label="Previous step">${ic("left","s14")}</button><button class="tb pri" data-act="gnext">Next ${ic("right","s14")}</button></div></div>`;
@@ -1939,9 +2058,13 @@ async function autoplay(){
   await wait(700); tap($("#qnext")); mark(); await wait(2600); tap($$('[data-act="rcpick"]')[0]); mark(); await wait(1000);
   tap($('[data-act="qskip"]')); mark(); await wait(3200); if(!live())return;
   gstep(1); mark(); await wait(3500); const rd=$(".player"); if(rd&&live())rd.closest(".card").scrollIntoView({behavior:"smooth",block:"center"}); await wait(4000); if(!live())return;
-  gstep(2); mark(); await wait(1800); tap($('[data-act="npop"]')); mark(); await wait(1500); tap($('[data-act="pstart"]')); mark(); await wait(1600);
-  for(let i=0;i<P.length;i++){if(!live())return; tap($$('[data-act="psel"]')[P[i].a]); await wait(500); tap($("#lcheck")); mark(); await wait(1300); tap($("#lcont")); mark(); await wait(700);}
-  await wait(2200); tap($('[data-act="ldone"]')); mark(); await wait(2400); if(!live())return;
+  gstep(2); mark(); await wait(1800); tap($('.node.cur [data-act="npop"]')); mark(); await wait(1500); tap($('[data-act="pstart"]')); mark(); await wait(1600);
+  for(let i=0;i<P.length;i++){if(!live())return; const it=P[i];
+    if(it.k==="mc"){tap($$('[data-act="psel"]')[it.a]); await wait(550); tap($("#lcheck"));}
+    else if(it.k==="build"){for(const t of it.ans){tap($(`[data-act="tin"][data-i="${t}"]`)); await wait(380);} await wait(250); tap($("#lcheck"));}
+    else {for(const p of it.pairs){tap($(`[data-act="pl"][data-w="${p[0]}"]`)); await wait(280); tap($(`[data-act="prr"][data-w="${p[1]}"]`)); await wait(380);}}
+    mark(); await wait(1300); tap($("#lcont")); mark(); await wait(650);}
+  await wait(2200); tap($('[data-act="ldone"]')); mark(); await wait(2600); tap($('[data-act="sdone"]')); mark(); await wait(2000); if(!live())return;
   gstep(3); mark(); await wait(6500); if(!live())return;
   gstep(4); mark(); await wait(3200); const tu=$("#tutors"); if(tu&&live())tu.scrollIntoView({behavior:"smooth",block:"center"}); await wait(5200);
   if(live())stopAuto();
@@ -1950,7 +2073,7 @@ async function autoplay(){
 /* ---------- demo bar ---------- */
 function dbarHtml(){
   if(TEST||RESULTS)return "";
-  const inCheck=S.view==="student"&&(S.sv==="checkintro"||S.sv==="check");
+  const inCheck=S.view==="student"&&(S.sv==="checkintro"||S.sv==="check"||S.sv==="partdone");
   return `<div class="dbar" id="dbar"><div class="lg">${MARK("sm")}<span class="wm">Dyslective</span></div><span class="tag">Demo</span><span class="note">Sample data · no real students</span>
    <div class="views" role="tablist" aria-label="View as">${[["teacher","Teacher"],["student","Student"],["parent","Parent"]].map(v=>`<button data-act="view" data-t="${v[0]}" aria-pressed="${S.view===v[0]}">${v[1]}</button>`).join("")}</div>
    <div class="acts">${inCheck?`<button class="db" data-act="qskip">Skip to results ${ic("arr","s14")}</button>`:""}<button class="db" data-act="tcheckmaya" ${S.view==="student"&&!CHECK.includes(S.sv)?"":"hidden"}>${ic("clip","s14")}Take the risk check</button>
@@ -1976,7 +2099,7 @@ function render(){
   $("#tourHost").innerHTML=tourHtml();
   if(autoOn){const b=$("#autoBtn");if(b){b.classList.add("on");b.innerHTML=ic("stop","s14")+"Stop";}}
   if(S.view==="student")rcAfter(); else rcStop();
-  if(S.view==="student"&&S.sv==="practice"&&S.chk==null&&S.saidP!==S.pr){S.saidP=S.pr;const k=S.pr;setTimeout(()=>{if(S.sv==="practice"&&S.pr===k)say(P[k].say);},450);}
+  if(S.view==="student"&&S.sv==="practice"&&S.chk==null&&S.saidP!==S.pr){S.saidP=S.pr;const k=S.pr;setTimeout(()=>{if(S.sv==="practice"&&S.pr===k&&P[k].say)say(P[k].say);},450);}
   if(S.sv!=="practice")S.saidP=-1;
   S.flash=false;
 }
@@ -2003,6 +2126,7 @@ const A={
  rcpick:(d,b)=>{S.ans=+d.i;$$('[data-act="rcpick"]').forEach(x=>x.setAttribute("aria-pressed",x===b));const q=$("#qnext");if(q)q.disabled=false;},
  box:d=>{const i=+d.i;S.ans=i<S.ans?i:i+1;render();},
  rcnext:()=>rcNext(),
+ partnext:()=>{S.sv="check";rcReset();render();},
  ranstart:()=>{let c=3;S.cd=c;render();rcStop();rcTimer=setInterval(()=>{c--;if(S.sv!=="check"){rcStop();return;}if(c>0){S.cd=c;render();}else{S.cd=0;rcStop();rcRun("ran");}},650);},
  randone:()=>{S.ran=RANL.length;S.t1=performance.now();rcStop();render();},
  recstart:()=>rcRun("read"),
@@ -2018,15 +2142,25 @@ const A={
  rcsv:()=>{const rows=tRows(),hdr=Object.keys(rows[0]||{code:""});const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
    const csv=[hdr.join(",")].concat(rows.map(r=>hdr.map(h=>q(r[h])).join(","))).join("\n");
    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="dyslective-test-results.csv";a.click();},
- npop:()=>{S.pop=!S.pop;render();},
+ npop:d=>{const i=+d.i;S.pop=S.pop===i?false:i;render();},
  quit:()=>openModal(`<div class="mb qm"><h2>Quit this lesson?</h2><p>You’ll lose the progress you made in this lesson.</p><button class="btn lg" data-act="close" style="width:100%">Keep going</button><button class="btn gh lg redt" data-act="quitok" style="width:100%;margin-top:8px">Quit</button></div>`),
  quitok:()=>{closeModal();hush();S.sv="home";S.pop=false;render();},
- pstart:()=>{S.pop=false;S.sv="practice";S.pr=0;S.pick=null;S.chk=null;S.right=0;render();},
+ pstart:()=>{S.pop=false;S.sv="practice";S.pr=0;S.pick=null;S.chk=null;S.right=0;S.tiles=[];S.pm=null;S.pdone=[];S.pbad=null;S.combo=0;render();},
  psel:(d,b)=>{if(S.chk!=null)return;S.pick=+d.i;$$('[data-act="psel"]').forEach(x=>x.setAttribute("aria-pressed",x===b));const c=$("#lcheck");if(c)c.disabled=false;},
- pcheck:()=>{if(S.pick==null||S.chk!=null)return;S.chk=S.pick===P[S.pr].a;if(S.chk)S.right++;chime(S.chk);render();},
- pskip:()=>{S.pick=-1;S.chk=false;chime(false);render();},
- pcont:()=>{S.pr++;S.pick=null;S.chk=null;if(S.pr>=P.length){S.sv="lessondone";render();confetti();}else render();},
- ldone:()=>{S.sv="home";S.mins=10;if(!S.practiced){S.streak++;S.practiced=true;S.flash=true;S.xp+=15+S.right*2;}render();toast(`Daily goal met · ${S.streak}-day streak`);},
+ tin:d=>{if(S.chk!=null)return;S.tiles.push(+d.i);render();},
+ tout:d=>{if(S.chk!=null)return;S.tiles.splice(+d.k,1);render();},
+ pl:d=>{if(S.chk!=null)return;S.pbad=null;S.pm=S.pm===d.w?null:d.w;render();},
+ prr:d=>{if(S.chk!=null||!S.pm)return;const it=P[S.pr],ok=it.pairs.some(p=>p[0]===S.pm&&p[1]===d.w);
+   if(ok){S.pdone.push(S.pm);S.pm=null;S.pbad=null;if(S.pdone.length===it.pairs.length){S.chk=true;S.right++;S.combo++;chime(true);} render();}
+   else{S.pbad=[S.pm,d.w];S.pm=null;chime(false);render();setTimeout(()=>{if(S.pbad){S.pbad=null;render();}},600);}},
+ pcheck:()=>{const it=P[S.pr];if(S.chk!=null)return;
+   if(it.k==="mc"){if(S.pick==null)return;S.chk=S.pick===it.a;}
+   else if(it.k==="build"){if(!S.tiles.length)return;S.chk=S.tiles.map(i=>it.tiles[i]).join("")===it.word;}
+   if(S.chk){S.right++;S.combo++;}else S.combo=0; chime(S.chk);render();},
+ pskip:()=>{S.pick=-1;S.chk=false;S.combo=0;chime(false);render();},
+ pcont:()=>{S.pr++;S.pick=null;S.chk=null;S.tiles=[];S.pm=null;S.pdone=[];S.pbad=null;if(S.pr>=P.length){S.sv="lessondone";render();confetti();}else render();},
+ ldone:()=>{if(!S.practiced){S.streak++;S.practiced=true;S.xp+=15+S.right*2;S.mins=10;S.sv="streak";render();}else{S.sv="home";render();}},
+ sdone:()=>{S.sv="home";S.flash=true;render();toast(`Daily goal met · ${S.streak}-day streak`);},
  replay:()=>toast("Lesson complete. Practice it again from the Progress page."),
  locked:()=>toast("Finish the lessons before this one to unlock it"),
  aloud:()=>{const a=ARTS.find(x=>x.id===S.art)||ARTS[0];
@@ -2043,7 +2177,7 @@ const A={
 document.addEventListener("click",e=>{
   if(e.isTrusted&&autoOn&&!e.target.closest('[data-act="auto"]'))stopAuto();
   if(e.target.id==="modal"){closeModal();return;}
-  if(S.pop&&!e.target.closest(".node.open")){S.pop=false;render();}
+  if(S.pop!==false&&S.pop!=null&&!e.target.closest(".node.open")){S.pop=false;render();}
   const cm=$("#childmenu"); if(cm&&!cm.hidden&&!e.target.closest('[data-act="childmenu"]')&&!e.target.closest("#childmenu"))cm.hidden=true;
   const b=e.target.closest("[data-act]"); if(b&&!b.disabled&&A[b.dataset.act]){e.preventDefault();A[b.dataset.act](b.dataset,b,e);}
 });
@@ -2056,6 +2190,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!$("#modal").hidden){closeModal();return;}
   if(!$("#modal").hidden)return;
   const typing=e.target.matches&&e.target.matches("input,textarea");
+  if(S.view==="student"&&S.sv==="partdone"){if(e.key==="Enter"){e.preventDefault();const q=$("#qnext");if(q)q.click();}return;}
   if(S.view==="student"&&S.sv==="check"){
     const it=rcItem();
     if(e.key==="Enter"){const q=$("#qnext");if(q&&!q.disabled){e.preventDefault();q.click();return;}
@@ -2068,8 +2203,13 @@ document.addEventListener("keydown",e=>{
     }
     return;
   }
-  if(S.view==="student"&&(S.sv==="practice"||S.sv==="lessondone")){const n=+e.key;if(n>=1&&n<=3&&S.chk==null){const o=$$('[data-act="psel"]')[n-1];if(o)o.click();}
-    if(e.key==="Enter"){e.preventDefault();const b=$("#lcont")||$("#lcheck:not([disabled])")||$('[data-act="ldone"]');if(b)b.click();}return;}
+  if(S.view==="student"&&["practice","lessondone","streak"].includes(S.sv)){
+    if(e.key==="Enter"){e.preventDefault();const b=$("#lcont")||$("#lcheck:not([disabled])")||$('[data-act="ldone"]')||$('[data-act="sdone"]');if(b)b.click();return;}
+    if(S.sv!=="practice"||S.chk!=null)return; const it=P[S.pr],n=+e.key;
+    if(it.k==="mc"&&n>=1&&n<=it.o.length){const o=$$('[data-act="psel"]')[n-1];if(o)o.click();}
+    if(it.k==="build"){if(e.key==="Backspace"&&S.tiles.length){S.tiles.pop();render();}else if(n>=1&&n<=it.tiles.length&&!S.tiles.includes(n-1)){S.tiles.push(n-1);render();}}
+    if(it.k==="pairs"&&n>=1&&n<=8){const b=n<=4?$$('[data-act="pl"]')[n-1]:$$('[data-act="prr"]')[n-5];if(b&&!b.disabled)b.click();}
+    return;}
   if(typing||TEST||RESULTS)return;
   if(e.key==="ArrowRight"){e.preventDefault();gstep(S.step+1);} if(e.key==="ArrowLeft"){e.preventDefault();gstep(S.step-1);}
 });
