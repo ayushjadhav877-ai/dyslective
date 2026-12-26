@@ -1230,6 +1230,29 @@ body.dkbody{background:#131f24}
 .pnext b{display:block;font-size:18px;font-weight:800;color:#f1f7fb}
 .pnext em{display:block;font-style:normal;color:#7f939c;font-weight:700;font-size:14px}
 
+
+.as.dk .wordcard{margin:6px auto 4px;width:max-content;min-width:180px;text-align:center;font-size:40px;font-weight:800;letter-spacing:.02em;padding:14px 34px;border:2px solid #37464f;border-radius:16px;color:#f1f7fb}
+.as.dk .wordcard.sent{width:auto;text-align:left;font-size:24px;font-weight:700;letter-spacing:0;padding:18px 22px;line-height:1.5}
+.as.dk .wordcard.sent b{color:#49c0f8;font-weight:900}
+.as.dk .wordcard .blank{display:inline-block;width:110px;border-bottom:3px solid #52656d;margin:0 6px 0 1px;vertical-align:-2px}
+.as.dk .wordcard small{display:block;font-size:15px;color:#ce82ff;font-weight:800;margin-top:6px}
+.as.dk .leadpic{width:150px;height:150px;margin:0 auto 6px;border:2px solid #3f85a7;background:#1f3540;border-radius:20px;display:grid;place-items:center}
+.as.dk .leadpic svg{stroke:#49c0f8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.as.dk .leadpic svg [fill="#034774"],.as.dk .pic svg [fill="#034774"]{fill:#49c0f8}
+.as.dk .pic svg{width:84px;height:84px}
+.as.dk .pics{margin-top:18px}
+.hunt{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:560px;margin:8px auto 0}
+.as.dk .hunt button{aspect-ratio:1.35;border-radius:14px;border:2px solid #37464f;box-shadow:0 4px 0 #37464f;background:#131f24;color:#f1f7fb;font:800 34px/1 "Nunito",sans-serif;transition:transform .06s,box-shadow .06s,background .1s}
+.as.dk .hunt button:hover:not(:disabled){background:#202f36}
+.as.dk .hunt button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #37464f}
+.as.dk .hunt button:disabled{cursor:default}
+.as.dk .hunt.wait button{color:#37464f;filter:blur(4px)}
+.as.dk .hunt button.got{background:#1f3a20;border-color:#5f8f2a;box-shadow:0 4px 0 #5f8f2a;color:#93d333;animation:popn .3s}
+.as.dk .hunt button.miss{background:#3a1f23;border-color:#a33d3d;box-shadow:0 4px 0 #a33d3d;color:#ee5555;animation:shake .35s}
+.as.dk .recbar .hb2{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#dce6ec;flex:1}
+.as.dk .rd.silent{font-size:22px;line-height:1.8;transition:filter .3s,color .3s}
+.as.dk .rd.silent.hide{filter:blur(7px);color:#52656d;user-select:none}
+
 </style>
 </head>
 <body>
@@ -1295,6 +1318,10 @@ const I={
 const ic=(n,c)=>`<svg class="i ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const MARK=(c)=>`<svg class="mark ${c||""}" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7.5" fill="#034774"/><path d="M18.6 6.4v15.2" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="12.9" cy="16.1" r="5" fill="none" stroke="#fff" stroke-width="2.7"/><circle cx="12.9" cy="16.1" r="1.75" fill="#6faedd"/></svg>`;
 const PICS={
+ phone:'<rect x="19" y="5" width="26" height="54" rx="7"/><rect x="23.5" y="12" width="17" height="34" rx="2" opacity=".45"/><path d="M29 52h6"/><path d="M28.5 8.5h7" opacity=".6"/>',
+ cat:'<path d="M17 30 15 11l12 9M47 30l2-19-12 9"/><circle cx="32" cy="36" r="17"/><circle cx="25.5" cy="33" r="2.2" fill="#034774" stroke="none"/><circle cx="38.5" cy="33" r="2.2" fill="#034774" stroke="none"/><path d="M29.5 40h5l-2.5 3z"/><path d="M8 37h11M8 43l11-2M56 37H45M56 43l-11-2"/>',
+ hat:'<path d="M21 42V17a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v25"/><path d="M8 44c0-2 2-3 4-3h40c2 0 4 1 4 3s-2 4-4 4H12c-2 0-4-2-4-4z"/><path d="M21 34h22"/>',
+ sun:'<circle cx="32" cy="32" r="11"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/>',
  fish:'<path d="M6 32c8-12 24-16 36-8l14-9v34l-14-9C30 48 14 44 6 32z"/><circle cx="20" cy="29.5" r="2.4" fill="#034774" stroke="none"/><path d="M30 24c2 5 2 11 0 16"/>',
  pan:'<circle cx="25" cy="33" r="17"/><circle cx="25" cy="33" r="10.5" opacity=".35"/><path d="M42 33h18"/>',
  balloon:'<path d="M32 5c-10 0-17.5 8-17.5 17.5C14.5 34 23.5 42 32 45c8.5-3 17.5-11 17.5-22.5C49.5 13 42 5 32 5z"/><path d="M29 45h6l-3 4.5z"/><path d="M32 49.5c0 5-5 6-2.5 11"/><path d="M24 16c1.5-3 4-4.5 7-5" opacity=".5"/>'
@@ -1334,29 +1361,31 @@ const lines=t=>t.match(/[^.]+\./g).map(x=>x.trim());
 
 /* risk check content */
 const PARTS=[
- {k:"pho",name:"Sound play",sub:"Listen for the sounds in words",min:3,meas:"Phonemic awareness"},
- {k:"flu",name:"Quick naming",sub:"Name letters as fast as you can",min:1,meas:"Rapid naming speed"},
- {k:"dec",name:"Made-up words",sub:"Match new sounds to letters",min:2,meas:"Decoding"},
- {k:"spe",name:"Spell it",sub:"Type the word you hear",min:3,meas:"Spelling patterns"},
- {k:"flu",name:"Read aloud",sub:"Read a short passage out loud",min:3,meas:"Reading fluency"}
+ {k:"pho",name:"Picture sounds",sub:"Match pictures by their sounds",min:3,meas:"Phonemic awareness"},
+ {k:"flu",name:"Letter hunt",sub:"Find every “b” as fast as you can",min:1,meas:"Letter recognition speed"},
+ {k:"dec",name:"Sound-alikes",sub:"Spot the made-up word that sounds real",min:2,meas:"Decoding"},
+ {k:"spe",name:"Spell it",sub:"Type the word from a clue",min:3,meas:"Spelling patterns"},
+ {k:"flu",name:"Silent reading",sub:"Read a short passage, then 2 questions",min:3,meas:"Reading fluency"}
 ];
 const ITEMS=[
- [{t:"boxes",a:3,say:"ship",ins:"How many sounds do you hear in “ship”?",sub:"Tap one box for each sound."},
-  {t:"pick",say:"Say stand. Now say stand, without the t sound.",ins:"Say “stand” without the /t/ sound. Which word is left?",o:["sand","stan","tand","and"],a:0},
-  {t:"pics",say:"phone",ins:"Which one starts with the same sound as “phone”?",o:[["fish","fish"],["pan","pan"],["balloon","balloon"]],a:0}],
- [{t:"ran"}],
- [{t:"pick",say:"strimp",ins:"Listen to the made-up word. Which spelling matches it?",o:["stimp","strimp","shrimp","strump"],a:1},
-  {t:"pick",say:"blarnet",ins:"Listen to the made-up word. Which spelling matches it?",o:["blornet","barnlet","blarnet"],a:2},
-  {t:"pick",say:"floke",ins:"Which made-up word did you hear?",o:["flock","floke","flake","fluke"],a:1}],
- [{t:"spell",say:"necessary",sent:"It is necessary to bring a pencil."},
-  {t:"spell",say:"believe",sent:"I believe you."},
-  {t:"spell",say:"separate",sent:"Keep your notes separate."}],
+ [{t:"boxes",a:3,ins:"How many sounds are in the word “ship”?",sub:"Say it in your head. Tap one box for each sound."},
+  {t:"pics",lead:"phone",ins:"Which picture starts with the same sound as this one?",sub:"Say each picture’s name in your head.",o:[["fish","fish"],["pan","pan"],["balloon","balloon"]],a:0},
+  {t:"pick2",ins:"Which two pictures rhyme?",sub:"Tap two pictures.",o:[["cat","cat"],["sun","sun"],["hat","hat"]],a:[0,2]}],
+ [{t:"hunt"}],
+ [{t:"pick",ins:"Which made-up word sounds like a real word?",sub:"Say each one in your head.",o:["brone","bline","brane","brune"],a:2},
+  {t:"pick",ins:"Which made-up word sounds like a real word?",sub:"Say each one in your head.",o:["fome","fone","fune"],a:1},
+  {t:"pick",ins:"Which made-up word sounds like a real word?",sub:"Say each one in your head.",o:["kibe","kame","kote","kolp"],a:2}],
+ [{t:"spell",say:"necessary",sent:"It is n____ to bring a pencil.",clue:"needed"},
+  {t:"spell",say:"believe",sent:"I b____ you!",clue:"think something is true"},
+  {t:"spell",say:"separate",sent:"Keep your notes s____.",clue:"apart from each other"}],
  [{t:"read"},
   {t:"pick",ins:"What do coaches do, according to the passage?",o:["Make players practice for hours","Break practice into short drills","Only review the matches they win"],a:1},
   {t:"pick",ins:"What is the main idea?",o:["Esports is harder than other sports","Short, regular practice works best","Tournaments last a long time"],a:1}]
 ];
-const RANL="oasdpsdopaapsodpdaospaosd".split("");
-const RW=PASSAGE.split(" "), RERR={3:1,30:1,46:1};
+const HUNT="dbpqbdqbpdbqpbdqbdpbqdpbdqbpqd".split("");
+const HUNTN=HUNT.filter(x=>x==="b").length;
+const RW=PASSAGE.split(" ");
+
 const P=[
  {k:"mc",t:"Fill in the blank",b:"The ____ was full of students.",say:"The library was full of students.",o:["libary","library","liberry"],a:1},
  {k:"build",t:"Build the missing word",b:"I ____ you!",say:"I believe you!",tiles:["lie","be","ve","lei","v"],ans:[1,0,2],word:"believe"},
@@ -1370,19 +1399,17 @@ const TUTORS=[
  {n:"Dana Okafor",ini:"DO",col:"#c0634b",cred:"Certified dyslexia tutor",loc:"Online",d:"Decoding and fluency, weekends",slots:["Sat 9:00 AM","Sun 2:00 PM"],why:["Works on decoding","Online, so no driving","Weekend times"],match:88}
 ];
 
-/* screening detail derived from skill scores */
-const HT=[[10,85],[25,109],[50,133],[75,161],[90,185]]; /* Hasbrouck & Tindal 2017, grade 8 fall WCPM */
-function pctOf(w){if(w<=HT[0][1])return Math.max(2,Math.round(10*w/HT[0][1]));for(let i=1;i<HT.length;i++)if(w<=HT[i][1]){const[a,b]=[HT[i-1],HT[i]];return Math.round(a[0]+(w-a[1])/(b[1]-a[1])*(b[0]-a[0]));}return 95;}
+/* screening detail derived from skill scores (sample data) */
 function detail(s){const v=k=>s.sk[k][0];
-  const wcpm=Math.round(133*v("flu")/84), acc=Math.min(99,Math.round(80+v("dec")*.4)), ran=+(18+(100-v("flu"))*.33).toFixed(1);
+  const wpm=Math.round(210*v("flu")/84), hunt=+(18+(100-v("flu"))*.33).toFixed(1), mix=v("flu")<60?2:v("flu")<70?1:0, comp=v("flu")<50?1:2;
   const fl=Object.values(s.sk).filter(x=>x[0]<50).length, risk=fl>=2?["High risk","red"]:fl===1?["Some risk","amb"]:["Low risk","grn"];
   const weak=SKO.slice().sort((a,b)=>s.sk[a][0]-s.sk[b][0]).slice(0,2);
-  const notes=s.id==="maya"?[["w","Misread 3 of 57 words aloud: “tournament,” “reviewing,” and “session.”"],["w","Slows down on words with three or more syllables."],["w","Spells by sound: typed “nesessary” and “beleive.”"],["w","Mixes up vowel teams like oa and ea in made-up words."],["s","Sound play is a strength at 82%, on track for grade 8."]]
-   :weak.map(k=>["w",`${SK[k][0]} is the weakest area at ${s.sk[k][0]}%.`]).concat([["w",`Read ${wcpm} words correct per minute, ${acc}% accurate.`]]).concat(SKO.filter(k=>s.sk[k][0]>=75).slice(0,1).map(k=>["s",`${SK[k][0]} is a strength at ${s.sk[k][0]}%.`]));
-  return {wcpm,acc,ran,risk,fl,weak,pct:pctOf(wcpm),ranSlower:Math.min(95,Math.round(50+(ran-19.6)*3)),notes};}
+  const notes=s.id==="maya"?[["w","Picked “brune” and “brone” before “brane”: vowel teams like ai are still tricky."],["w","Spells by sound: typed “nesessary” and “beleive.”"],["w","Mixed up b and d twice in Letter hunt, then corrected herself."],["w","Read silently at 145 words per minute, slower than most of grade 8, but understood the passage (2 of 2)."],["s","Picture sounds is a strength at 82%, on track for grade 8."]]
+   :weak.map(k=>["w",`${SK[k][0]} is the weakest area at ${s.sk[k][0]}%.`]).concat([["w",`Read silently at ${wpm} words per minute, ${comp} of 2 questions right.`]]).concat(SKO.filter(k=>s.sk[k][0]>=75).slice(0,1).map(k=>["s",`${SK[k][0]} is a strength at ${s.sk[k][0]}%.`]));
+  return {wpm,hunt,mix,comp,risk,fl,weak,huntSlower:Math.min(95,Math.round(50+(hunt-19.6)*3)),wpmSlower:Math.min(95,Math.max(5,Math.round(50+(210-wpm)*.55))),notes};}
 
 /* ---------- state ---------- */
-const QS=new URLSearchParams(location.search), TEST=QS.has("test"), RESULTS=QS.has("results"), TKEY="dyslective_tests_v1", SILENT=!TEST;
+const QS=new URLSearchParams(location.search), TEST=QS.has("test"), RESULTS=QS.has("results"), TKEY="dyslective_tests_v1", SILENT=true;
 const tLoad=()=>{try{return JSON.parse(localStorage.getItem(TKEY)||"[]");}catch(e){return [];}};
 const tSave=a=>{try{localStorage.setItem(TKEY,JSON.stringify(a));}catch(e){}};
 const S={view:"teacher",tv:"overview",tid:"maya",stab:"active",pv:"overview",child:"maya",sv:"home",art:"esports",
@@ -1542,9 +1569,9 @@ function renderTeacher(){
      <div class="card"><div class="tbar"><label class="fsearch">${ic("search","s14")}<input placeholder="Search students" aria-label="Search students" data-filter="1"></label>
        <button class="fbtn on">${ic("filter","s14")}Flagged</button><button class="fbtn">${ic("plus","s14")}Period</button><button class="fbtn">${ic("plus","s14")}Skill</button>
        <div class="push legend"><span><i style="background:#fbe1dd"></i>Below level</span><span><i style="background:#fff0d4"></i>Developing</span><span><i style="background:#e3f4ea"></i>On track</span></div></div>
-      <div class="tw"><table class="t" id="scrTable"><thead><tr><th>Student</th><th>Risk</th>${SKO.map(k=>`<th>${SK[k][0]}</th>`).join("")}<th class="r">Naming</th><th class="r">WCPM</th><th>Finished</th><th></th></tr></thead><tbody>
+      <div class="tw"><table class="t" id="scrTable"><thead><tr><th>Student</th><th>Risk</th>${SKO.map(k=>`<th>${SK[k][0]}</th>`).join("")}<th class="r">Letter hunt</th><th class="r">Reading</th><th>Finished</th><th></th></tr></thead><tbody>
       ${rows.map(s=>{const d=detail(s);return `<tr class="go" data-act="tcheck" data-id="${s.id}" data-name="${s.name.toLowerCase()}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}${s.id==="maya"&&S.checkDone&&!S.seenCheck?'<span class="new-dot"></span>':""}<small>Period ${s.per}</small></div></div></td><td>${pill(d.risk[0],d.risk[1])}</td>
-        ${SKO.map(k=>`<td><span class="hc ${heat(s.sk[k][0])}">${s.sk[k][0]}%</span></td>`).join("")}<td class="r num">${d.ran}s</td><td class="r num">${d.wcpm}</td><td class="mut">${s.id==="maya"&&S.checkDone?"Just now":"Oct "+(13+hsh(s.id)%3)}</td><td class="op">${ic("right")}</td></tr>`;}).join("")}
+        ${SKO.map(k=>`<td><span class="hc ${heat(s.sk[k][0])}">${s.sk[k][0]}%</span></td>`).join("")}<td class="r num">${d.hunt}s</td><td class="r num">${d.wpm} wpm</td><td class="mut">${s.id==="maya"&&S.checkDone?"Just now":"Oct "+(13+hsh(s.id)%3)}</td><td class="op">${ic("right")}</td></tr>`;}).join("")}
       </tbody></table></div><div class="ft"><span>Showing ${STU.length} flagged of 132 screened</span><span class="pager">1–${STU.length} of ${STU.length}<button class="ib" disabled style="width:26px;height:26px">${ic("left","s14")}</button><button class="ib" disabled style="width:26px;height:26px">${ic("right","s14")}</button></span></div></div>
      ${disc()}`;
   } else if(S.tv==="check"){
@@ -1558,26 +1585,25 @@ function renderTeacher(){
        <div class="riskhead"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" fill="none" stroke="#f1f3f5" stroke-width="8"/><circle cx="38" cy="38" r="30" fill="none" stroke="${d.risk[1]==="red"?"#e0574a":"#e9a23b"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ*d.fl/4} ${circ}"/></svg><span><div>${d.fl}/4<small>skills</small></div></span></div>
         <div><div style="font-size:18px;font-weight:650;letter-spacing:-.02em">${d.risk[0]} for dyslexia</div><div class="small" style="margin-top:2px">${d.fl} of 4 skills below grade level</div></div></div>
        <div><div class="scale"><i class="${d.risk[1]==="grn"?"g":""}"></i><i class="${d.risk[1]==="amb"?"a":""}"></i><i class="${d.risk[1]==="red"?"r":""}"></i></div><div class="scale-l"><span>Low</span><span>Some</span><span>High</span></div></div>
-       <div><div class="kv"><span>Time to finish</span><b class="num">${dur(s)}</b></div><div class="kv"><span>Parts completed</span><b>5 of 5</b></div><div class="kv"><span>Audio quality</span><b>Good</b></div></div>
+       <div><div class="kv"><span>Time to finish</span><b class="num">${dur(s)}</b></div><div class="kv"><span>Parts completed</span><b>5 of 5</b></div><div class="kv"><span>Device</span><b>Chromebook · no audio needed</b></div></div>
        <div><div class="small" style="font-weight:550;color:var(--ink);margin-bottom:8px">Practice plan</div><div class="chips">${d.weak.map(k=>`<span class="chip">${SK[k][0]}</span>`).join("")}<span class="chip">10 min a day · 8 weeks</span></div></div>
       </div></div>
       <div class="card"><div class="hd"><h3>Results by part</h3><span class="meta">Compared with grade 8, fall</span></div><div class="bd"><table class="ptable"><thead><tr><th>Part</th><th>Score</th><th style="width:30%"></th><th>Level</th></tr></thead><tbody>
-       ${PARTS.map((p,i)=>{const v=s.sk[p.k][0],l=lvl(v),sc=i===1?`${d.ran} s`:i===4?`${d.wcpm} WCPM`:`${v}%`;return `<tr><td><div class="pn"><i>${i+1}</i><div><b>${p.name}</b><small>${p.meas}</small></div></div></td><td><b class="num">${sc}</b>${i===4?`<small>${d.acc}% accurate</small>`:i===1?"<small>25 letters</small>":i===3?"<small>3 words</small>":"<small>3 items</small>"}</td><td><div class="bar"><i style="width:${v}%;background:${l[1]==="red"?"var(--red-bar)":l[1]==="amb"?"var(--amb-bar)":"var(--grn-bar)"}"></i></div></td><td>${pill(l[0],l[1])}</td></tr>`;}).join("")}
+       ${PARTS.map((p,i)=>{const v=s.sk[p.k][0],l=lvl(v),sc=i===1?`${d.hunt} s`:i===4?`${d.wpm} wpm`:`${v}%`;return `<tr><td><div class="pn"><i>${i+1}</i><div><b>${p.name}</b><small>${p.meas}</small></div></div></td><td><b class="num">${sc}</b>${i===4?`<small>${d.comp} of 2 questions right</small>`:i===1?`<small>${HUNTN} letters · ${d.mix} mix-up${d.mix===1?"":"s"}</small>`:i===3?"<small>3 words</small>":"<small>3 items</small>"}</td><td><div class="bar"><i style="width:${v}%;background:${l[1]==="red"?"var(--red-bar)":l[1]==="amb"?"var(--amb-bar)":"var(--grn-bar)"}"></i></div></td><td>${pill(l[0],l[1])}</td></tr>`;}).join("")}
       </tbody></table></div></div>
      </div>
      <div class="grid g-73">
-      <div class="card"><div class="hd"><h3>Reading aloud <span class="badge">Part 5</span></h3><span class="meta">Hasbrouck &amp; Tindal (2017) grade 8 fall norms</span></div><div class="bd">
-       <div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap"><div><div class="big" data-cu>${d.wcpm}<small>words correct / min</small></div></div><div><div class="big" style="font-size:24px" data-cu>${d.acc}%<small>accurate</small></div></div><div><div class="big" style="font-size:24px">~${d.pct}th<small>percentile</small></div></div></div>
-       <div class="bench">${[60,85,109,133,161,185].map(v=>`<span class="tk" style="left:${bp(v)}%">${v}</span>`).join("")}<div class="goal" style="left:${bp(133)}%"></div><div class="you" style="left:${bp(d.wcpm)}%"><span>${first(s)} · ${d.wcpm}</span></div></div>
-       <div style="display:flex;gap:10px;align-items:center;margin:4px 0 14px"><span class="small">Grade 8 median is 133. The 25th percentile is 109.</span></div>
-       ${SILENT?"":`<button class="player" data-act="hearRec"><span class="pb">${ic("play")}</span>${wave(56,"tts")}<span class="tm">0:${String(Math.round(57/d.wcpm*60)).padStart(2,"0")}</span></button>`}
-       ${s.id==="maya"?`<div style="margin-top:14px"><div class="small" style="font-weight:550;color:var(--ink);margin-bottom:6px">Transcript · errors marked</div><div class="transcript">${RW.map((w,i)=>RERR[i]?`<span class="err">${w}</span>`:w).join(" ")}</div></div>`:""}
+      <div class="card"><div class="hd"><h3>Silent reading <span class="badge">Part 5</span></h3><span class="meta">Compared with grade 8 on this campus</span></div><div class="bd">
+       <div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap"><div><div class="big" data-cu>${d.wpm}<small>words per minute</small></div></div><div><div class="big" style="font-size:24px">${d.comp}/2<small>questions right</small></div></div><div><div class="big" style="font-size:24px">${d.wpmSlower}%<small>of grade 8 read faster</small></div></div></div>
+       <div class="bench">${[120,150,180,210,240,270,300].map(v=>`<span class="tk" style="left:${bp2(v)}%">${v}</span>`).join("")}<div class="goal" style="left:${bp2(210)}%"></div><div class="you" style="left:${bp2(d.wpm)}%"><span>${first(s)} · ${d.wpm}</span></div></div>
+       <p class="small" style="margin:4px 0 14px">Campus grade 8 median is 210 words per minute. A slow time with correct answers usually means reading is effortful, not that the student didn’t understand.</p>
+       <div class="small" style="font-weight:550;color:var(--ink);margin-bottom:6px">The passage ${first(s)} read</div><div class="transcript">${PASSAGE}</div>
       </div></div>
       <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-       <div class="card"><div class="hd"><h3>Quick naming <span class="badge">Part 2</span></h3></div><div class="bd">
-        <div class="big" data-cu>${d.ran}<small>seconds for 25 letters</small></div>
-        <div style="margin-top:12px"><div class="kv"><span>Campus grade 8 median</span><b class="num">19.6 s</b></div><div class="kv"><span>Slower than</span><b>${d.ranSlower}% of grade 8</b></div></div>
-        <p class="small" style="margin-top:10px">Slow naming speed is one of the strongest early signs of dyslexia risk.</p></div></div>
+       <div class="card"><div class="hd"><h3>Letter hunt <span class="badge">Part 2</span></h3></div><div class="bd">
+        <div class="big" data-cu>${d.hunt}<small>seconds to find all ${HUNTN}</small></div>
+        <div style="margin-top:12px"><div class="kv"><span>Campus grade 8 median</span><b class="num">19.6 s</b></div><div class="kv"><span>Slower than</span><b>${d.huntSlower}% of grade 8</b></div><div class="kv"><span>b and d mix-ups</span><b>${d.mix}</b></div></div>
+        <p class="small" style="margin-top:10px">Slow, effortful letter finding suggests letter recognition isn’t automatic yet.</p></div></div>
        <div class="card"><div class="hd"><h3>What we noticed</h3></div><div class="bd"><ul class="notes">${d.notes.map(n=>`<li class="${n[0]}">${ic(n[0]==="s"?"check":"warn")}<span>${n[1]}</span></li>`).join("")}</ul></div></div>
       </div>
      </div>
@@ -1631,6 +1657,7 @@ function renderTeacher(){
   return {html:shell({org:tOrg(),nav:TNAV(),extra:tClasses(),act:"tv",active:act,me:["ML","#034774","Ms. Lee","ELA · Grade 8"],crumbs,main:m,chip:`<span class="chipw"><span class="live"></span>Fall 2026 · Grade 8</span>`}),key:"t"+S.tv+S.tid+S.stab};
 }
 const bp=w=>Math.max(2,Math.min(98,(w-50)/(195-50)*100));
+const bp2=w=>Math.max(2,Math.min(98,(w-105)/(315-105)*100));
 
 /* ---------- parent ---------- */
 const PNAV=()=>[["overview","Overview","grid"],["skills","Skills","target"],["practice","Practice","cal"],["reports","Reports","file"],["messages","Messages","msg",1]];
@@ -1856,23 +1883,27 @@ function rcView(){
   const it=rcItem(), p=PARTS[S.cp], n=ITEMS[S.cp].length, last=S.cp===PARTS.length-1&&S.ci===n-1;
   const ey=`<div class="ey">Part ${S.cp+1} of 5 · ${p.name}${n>1?` · ${S.ci+1} of ${n}`:""}</div>`;
   const kh=k=>`${ic("kb","s14")}${k}`;
-  if(it.t==="boxes") return `<div class="st-hd">${ey}<h2>${it.ins}</h2><p>${it.sub}</p></div><div class="st-bd">${listenBtn(it.say,`Hear “${it.say}”`)}
+  const hd=(t,sub)=>`<div class="st-hd">${ey}<h2>${t}</h2>${sub?`<p>${sub}</p>`:""}</div>`;
+  const pic=(k,sz)=>`<svg viewBox="0 0 64 64" ${sz?`width="${sz}" height="${sz}"`:""} role="img" aria-label="${k}">${PICS[k]}</svg>`;
+  if(it.t==="boxes") return hd(it.ins,it.sub)+`<div class="st-bd"><div class="wordcard">ship</div>
     <div class="boxes">${[0,1,2,3,4].map(i=>`<button data-act="box" data-i="${i}" aria-pressed="${i<(S.ans||0)}" aria-label="Sound box ${i+1}"></button>`).join("")}</div><div class="bcount">${S.ans?`${S.ans} sound${S.ans>1?"s":""}`:"&nbsp;"}</div></div>`+ft(S.ans>0,"Next",kh("Press 1–5, then Enter"));
   if(it.t==="pick"){const two=it.o.length===4&&it.o.every(x=>x.length<10);
-    return `<div class="st-hd">${ey}<h2>${it.ins}</h2></div><div class="st-bd">${it.say?listenBtn(it.say,"Listen"):""}<div class="picks ${two?"c2":""}">${it.o.map((t,i)=>`<button class="opt" data-act="rcpick" data-i="${i}" aria-pressed="${S.ans===i}"><span class="k">${i+1}</span><span>${t}</span></button>`).join("")}</div></div>`+ft(S.ans!==null,last?"Finish":"Next",kh(`Press 1–${it.o.length}, then Enter`));}
-  if(it.t==="pics") return `<div class="st-hd">${ey}<h2>${it.ins}</h2></div><div class="st-bd">${listenBtn(it.say,`Hear “${it.say}”`)}<div class="pics">${it.o.map((o,i)=>`<button class="pic" data-act="rcpick" data-i="${i}" aria-pressed="${S.ans===i}"><span class="k">${i+1}</span><svg viewBox="0 0 64 64">${PICS[o[0]]}</svg>${o[1]}</button>`).join("")}</div></div>`+ft(S.ans!==null,"Next",kh("Press 1–3, then Enter"));
-  if(it.t==="spell") return `<div class="st-hd">${ey}<h2>Listen, then type the word you hear</h2><p>Spell it the way you think it’s spelled.</p></div><div class="st-bd">${listenBtn(SILENT?it.say+".” “"+it.sent:it.say+". "+it.sent+" "+it.say+".","Hear the word","In a sentence")}
-    <div class="spell"><input id="spellIn" value="${esc(S.typed)}" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"></div></div>`+ft(S.typed.length>1,"Next",kh("Press Enter when you’re done"));
-  if(it.t==="ran"){const st=S.ran,run=st>=0&&st<RANL.length,fin=st>=RANL.length;
-    return `<div class="st-hd">${ey}<h2>${fin?"Done. Nice and steady.":"Say each letter out loud, as fast as you can"}</h2><p>${fin?"Your naming time was recorded.":"Go across each row, like reading. Start when you’re ready."}</p></div>
-     <div class="st-bd"><div style="position:relative"><div class="ran ${st===-1?"wait":""}" id="ranG">${RANL.map((l,i)=>`<span class="${TEST?"":i<st?"did":i===st?"now":""}">${l}</span>`).join("")}</div>${S.cd?`<div class="cd"><span>${S.cd}</span></div>`:""}</div>
-     ${run?`<div class="recbar"><span class="dot"></span>${micWave(64)}<span class="clk" id="rcClock">${rcClock()}</span><button class="btn sec sm" data-act="randone">${ic("stop","s14")}Done</button></div>`:fin?`<div class="recbar ok">${ic("check")}Recorded · ${rcClock()}</div>`:""}</div>`+
-     (st===-1?`<div class="st-ft"><span class="hint">${ic("mic","s14")}Your microphone listens while you say the letters</span><button class="btn lg" data-act="ranstart">${ic("mic")}Start</button></div>`:ft(fin,"Next",""));}
-  if(it.t==="read"){const st=S.rd,rec=st>=0&&st<RW.length,fin=st>=RW.length;
-    return `<div class="st-hd">${ey}<h2>${fin?"Great reading":"Read this passage out loud"}</h2><p>${fin?"Two quick questions about it next.":"Read your best, not your fastest."}</p></div>
-     <div class="st-bd"><div class="rd ${st===-1?"pending":""}">${RW.map((x,i)=>`<span class="w ${!TEST&&st>=0&&i<st?(RERR[i]?"err":"ok"):""} ${!TEST&&i===st?"cur":""}">${x}</span>`).join(" ")}</div>
-     ${rec?`<div class="recbar"><span class="dot"></span>${micWave(64)}<span class="clk" id="rcClock">${rcClock()}</span><button class="btn sec sm" data-act="recstop">${ic("stop","s14")}Done</button></div>`:fin?`<div class="recbar ok">${ic("check")}Recorded · ${rcClock()}</div>`:""}</div>`+
-     (st===-1?`<div class="st-ft"><span class="hint">${ic("mic","s14")}Tap start, then read out loud</span><button class="btn lg" data-act="recstart">${ic("mic")}Start reading</button></div>`:ft(fin,"Next",""));}
+    return hd(it.ins,it.sub)+`<div class="st-bd"><div class="picks ${two?"c2":""}">${it.o.map((t,i)=>`<button class="opt" data-act="rcpick" data-i="${i}" aria-pressed="${S.ans===i}"><span class="k">${i+1}</span><span>${t}</span></button>`).join("")}</div></div>`+ft(S.ans!==null,last?"Finish":"Next",kh(`Press 1–${it.o.length}, then Enter`));}
+  if(it.t==="pics") return hd(it.ins,it.sub)+`<div class="st-bd"><div class="leadpic">${pic(it.lead,96)}</div><div class="pics">${it.o.map((o,i)=>`<button class="pic" data-act="rcpick" data-i="${i}" aria-pressed="${S.ans===i}" aria-label="Picture ${i+1}"><span class="k">${i+1}</span>${pic(o[0])}</button>`).join("")}</div></div>`+ft(S.ans!==null,"Next",kh("Press 1–3, then Enter"));
+  if(it.t==="pick2"){const a=S.ans||[];return hd(it.ins,it.sub)+`<div class="st-bd"><div class="pics">${it.o.map((o,i)=>`<button class="pic" data-act="rcpick2" data-i="${i}" aria-pressed="${a.includes(i)}" aria-label="Picture ${i+1}"><span class="k">${i+1}</span>${pic(o[0])}</button>`).join("")}</div><div class="bcount">${a.length}/2 picked</div></div>`+ft(a.length===2,"Next",kh("Pick two, then Enter"));}
+  if(it.t==="spell") return hd("Type the missing word","Use the first letter and the clue. Spell it the way you think it’s spelled.")+`<div class="st-bd">
+    <div class="wordcard sent">${esc(it.sent).replace(/(\w)____/,'<b>$1</b><span class="blank"></span>')}<small>Clue: it means “${it.clue}”</small></div>
+    <div class="spell"><input id="spellIn" value="${esc(S.typed)}" placeholder="Type the whole word" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"></div></div>`+ft(S.typed.length>1,"Next",kh("Press Enter when you’re done"));
+  if(it.t==="hunt"){const h=S.hunt,run=h.on&&!h.fin;
+    return hd(h.fin?"Done. Nice and quick.":"Tap every “b” as fast as you can",h.fin?`You found all ${HUNTN}. Your time was recorded.`:`There are ${HUNTN} of them. Watch out for d, p, and q.`)+
+     `<div class="st-bd"><div style="position:relative"><div class="hunt ${h.on?"":"wait"}" id="huntG">${HUNT.map((l,i)=>`<button class="${h.found.includes(i)?"got":""} ${h.bad===i?"miss":""}" data-act="htap" data-i="${i}" ${run?"":"disabled"}>${l}</button>`).join("")}</div>${S.cd?`<div class="cd"><span>${S.cd}</span></div>`:""}</div>
+     ${run?`<div class="recbar"><span class="hb2">${h.found.length}/${HUNTN} found</span><span class="clk" id="rcClock">${rcClock()}</span><button class="btn sec sm" data-act="huntdone">Done</button></div>`:h.fin?`<div class="recbar ok">${ic("check")}${HUNTN} found · ${rcClock()}${h.err?` · ${h.err} mix-up${h.err>1?"s":""}`:""}</div>`:""}</div>`+
+     (!h.on?`<div class="st-ft"><span class="hint">${ic("clock","s14")}The timer starts after 3, 2, 1</span><button class="btn lg" data-act="huntstart">Start</button></div>`:ft(h.fin,"Next",""));}
+  if(it.t==="read"){const st=S.rd;
+    return hd(st===1?"Nice reading":"Read this passage to yourself",st===1?"Two quick questions about it next.":st===0?"Tap Done as soon as you finish reading.":"Read it once at your normal speed. The passage appears when you tap Start.")+
+     `<div class="st-bd"><div class="rd silent ${st===-1?"hide":""}" id="rdBox">${RW.join(" ")}</div>
+     ${st===0?`<div class="recbar"><span class="hb2">${ic("eye","s18")}Reading</span><span class="clk" id="rcClock">${rcClock()}</span><button class="btn sm" data-act="readdone">Done</button></div>`:st===1?`<div class="recbar ok">${ic("check")}Read in ${rcClock()}</div>`:""}</div>`+
+     (st===-1?`<div class="st-ft"><span class="hint">${ic("clock","s14")}The timer starts when the passage appears</span><button class="btn lg" data-act="readstart">Start reading</button></div>`:ft(st===1,"Next",""));}
 }
 function rcClock(){const t=((S.t1||performance.now())-S.t0)/1000*(S.speed||1);return `0:${String(Math.floor(t)).padStart(2,"0")}.${Math.floor(t%1*10)}`;}
 function renderCheck(){
@@ -1883,7 +1914,7 @@ function renderCheck(){
      <div class="st-bd"><div class="parts">${PARTS.map((p,i)=>`<div><i>${i+1}</i><div><b>${p.name}</b><span>${p.sub}</span></div><em>${p.min} min</em></div>`).join("")}</div>
       ${SILENT?"":`<div class="devs"><div class="dev"><span class="di">${ic("head","s20")}</span><div><b>Headphones</b><span>Every question is read out loud</span></div>${S.snd?`<span class="ok">${ic("check","s14")}Working</span>`:`<button class="btn sec sm" data-act="testsnd">Test sound</button>`}</div>
        <div class="dev"><span class="di">${ic("mic","s20")}</span><div><b>Microphone</b><span>For the two read-out-loud parts</span></div>${S.micOk?(S.micReal?`<span class="meter mic">${"<i></i>".repeat(8)}</span>`:`<span class="ok">${ic("check","s14")}Ready</span>`):`<button class="btn sec sm" data-act="allowmic">Allow</button>`}</div></div>`}</div>
-     <div class="st-ft"><span class="hint">${ic("shield","s14")}Only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
+     <div class="st-ft"><span class="hint">${ic("shield","s14")}No sound needed · only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
   } else if(S.sv==="check"){ c=rcView(); }
   else if(S.sv==="partdone"){const p=PARTS[S.cp-1],q=PARTS[S.cp];
     c=`<div class="pdone"><div class="pdk">${ic("check")}</div><div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice listening.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
@@ -1920,15 +1951,16 @@ function rcAfter(){
 }
 let rcTimer=null; const rcStop=()=>{clearInterval(rcTimer);clearTimeout(rcTimer);rcTimer=null;};
 function it0(){const it=rcItem();return it&&it.t==="boxes"?0:null;}
-function rcReset(){S.ans=it0();S.typed="";S.ran=-1;S.rd=-1;S.cd=0;S.t0=0;S.t1=0;S.itemT0=Date.now();rcStop();}
+function rcReset(){const it=rcItem();S.ans=it&&it.t==="pick2"?[]:it0();S.typed="";S.hunt={on:false,fin:false,found:[],err:0,bad:-1};S.rd=-1;S.cd=0;S.t0=0;S.t1=0;S.itemT0=Date.now();rcStop();}
 function tLogItem(){
   if(!TEST||!S.log)return; const it=rcItem(); let ans=S.ans, ok=null;
   if(it.t==="boxes"){ok=S.ans===it.a;}
   else if(it.t==="pick"||it.t==="pics"){ok=S.ans===it.a; ans=S.ans===null?"":(it.t==="pics"?it.o[S.ans][1]:it.o[S.ans]);}
   else if(it.t==="spell"){ans=S.typed; ok=S.typed===it.say;}
-  else if(it.t==="ran"){ans=S.t1?+((S.t1-S.t0)/1000).toFixed(1):"";}
+  else if(it.t==="pick2"){const a=(S.ans||[]).slice().sort();ans=a.map(i=>it.o[i][1]).join(" + ");ok=a.join()===it.a.join();}
+  else if(it.t==="hunt"){ans=S.t1?+((S.t1-S.t0)/1000).toFixed(1):"";}
   else if(it.t==="read"){const sec=S.t1?(S.t1-S.t0)/1000:0; ans=sec?Math.round(RW.length/sec*60):"";}
-  S.log.items.push({p:S.cp,i:S.ci,t:it.t,ms:Date.now()-S.itemT0,ans,ok});
+  S.log.items.push({p:S.cp,i:S.ci,t:it.t,ms:Date.now()-S.itemT0,ans,ok,err:it.t==="hunt"?S.hunt.err:undefined});
 }
 function rcNext(){
   tLogItem(); hush(); S.ci++;
@@ -1937,28 +1969,35 @@ function rcNext(){
     S.sv="partdone";rcStop();render();return;}
   rcReset(); render();
 }
-function rcRun(kind){
-  rcStop(); S.t0=performance.now(); S.t1=0;
-  if(TEST){S.speed=1; if(kind==="ran")S.ran=0; else S.rd=0; render();
-    rcTimer=setInterval(()=>{if(S.sv!=="check"){rcStop();return;}const c=$("#rcClock");if(c)c.textContent=rcClock();},100); return;}
-  const n=kind==="ran"?RANL.length:RW.length, step=kind==="ran"?420:300; S.speed=kind==="ran"?3.0:2.17; /* 25 letters ≈ 32 s, 57 words ≈ 37 s = 92 WCPM */
-  if(kind==="ran")S.ran=0; else S.rd=0; render();
-  rcTimer=setInterval(()=>{
-    if(S.sv!=="check"){rcStop();return;}
-    if(kind==="ran"){S.ran++; if(S.ran>=n){S.t1=performance.now();rcStop();render();return;}
-      $$("#ranG span").forEach((e,i)=>e.className=i<S.ran?"did":i===S.ran?"now":"");}
-    else{S.rd++; if(S.rd>=n){S.t1=performance.now();rcStop();render();return;}
-      $$(".rd .w").forEach((e,i)=>e.className="w "+(i<S.rd?(RERR[i]?"err":"ok"):"")+(i===S.rd?" cur":""));}
-    const c=$("#rcClock"); if(c)c.textContent=rcClock();
-  },step);
+function clockTick(){rcTimer=setInterval(()=>{if(S.sv!=="check"){rcStop();return;}const c=$("#rcClock");if(c)c.textContent=rcClock();},100);}
+function huntGo(){
+  rcStop(); S.t0=performance.now(); S.t1=0; S.hunt.on=true; render();
+  if(TEST){S.speed=1; clockTick(); return;}
+  /* demo: tap through the grid like a real student, with two b/d mix-ups */
+  const bs=HUNT.map((l,i)=>l==="b"?i:-1).filter(i=>i>=0), seq=[]; bs.forEach((b,k)=>{seq.push(b); if(k===2)seq.push(HUNT.indexOf("d",b)); if(k===6)seq.push(HUNT.indexOf("d",b));});
+  const step=320; S.speed=31.9/(seq.length*step/1000);
+  let k=0; clockTick(); const t=setInterval(()=>{ if(S.sv!=="check"||S.hunt.fin){clearInterval(t);return;} huntTap(seq[k++]); if(k>=seq.length)clearInterval(t); },step);
 }
+function huntTap(i){
+  const h=S.hunt; if(!h.on||h.fin)return;
+  if(HUNT[i]==="b"){if(!h.found.includes(i))h.found.push(i); if(h.found.length>=HUNTN){h.fin=true;S.t1=performance.now();rcStop();}}
+  else{h.err++;h.bad=i;setTimeout(()=>{if(S.hunt===h&&h.bad===i){h.bad=-1;const e=$(`#huntG [data-i="${i}"]`);if(e)e.classList.remove("miss");}},450);}
+  render();
+}
+function readGo(){
+  rcStop(); S.t0=performance.now(); S.t1=0; S.rd=0; render();
+  if(TEST){S.speed=1; clockTick(); return;}
+  S.speed=23.6/4.2; clockTick(); /* demo: 57 words at 145 wpm */
+  const t=setTimeout(()=>{if(S.sv==="check"&&S.rd===0)readEnd();},4200); rcTimer=rcTimer||t;
+}
+function readEnd(){S.rd=1;S.t1=performance.now();rcStop();render();}
 
 /* ---------- pilot results (?results) ---------- */
 function tRows(){return tLoad().map(r=>{const it=r.items||[], part=p=>it.filter(x=>x.p===p), sec=p=>Math.round(part(p).reduce((a,x)=>a+x.ms,0)/1000), right=p=>part(p).filter(x=>x.ok===true).length+"/"+part(p).filter(x=>x.ok!==null).length;
   const ran=part(1)[0], rd=part(4).find(x=>x.t==="read");
   return {code:r.code,date:(r.date||"").slice(0,10),finished:it.length===ITEMS.flat().length?"yes":"no",total_min:+((r.end-r.start)/60000).toFixed(1),
-   sound_play_sec:sec(0),sound_play_right:right(0),quick_naming_sec:ran?ran.ans:"",made_up_words_sec:sec(2),made_up_words_right:right(2),
-   spell_it_sec:sec(3),spell_it_right:right(3),spelled:part(3).map(x=>x.ans).join(" / "),read_aloud_wpm:rd?rd.ans:"",questions_right:part(4).filter(x=>x.t==="pick"&&x.ok).length+"/2",
+   picture_sounds_sec:sec(0),picture_sounds_right:right(0),letter_hunt_sec:ran?ran.ans:"",letter_hunt_mixups:ran&&ran.err!=null?ran.err:"",sounds_like_words_sec:sec(2),sounds_like_words_right:right(2),
+   spell_it_sec:sec(3),spell_it_right:right(3),spelled:part(3).map(x=>x.ans).join(" / "),silent_reading_wpm:rd?rd.ans:"",questions_right:part(4).filter(x=>x.t==="pick"&&x.ok).length+"/2",
    most_confusing:(r.fb||{}).conf||"",ease_1to5:(r.fb||{}).ease||"",comment:(r.fb||{}).comment||""};});}
 const med=a=>{a=a.filter(x=>x!==""&&!isNaN(x)).map(Number).sort((x,y)=>x-y);if(!a.length)return "–";const m=Math.floor(a.length/2);return a.length%2?a[m]:+((a[m-1]+a[m])/2).toFixed(1);};
 function renderResults(){
@@ -1969,10 +2008,10 @@ function renderResults(){
   <div class="res"><div class="ph"><div><h1>Reading check pilot</h1><div class="sub">Saved on this device only · ${n} student${n===1?"":"s"} tested · tester codes, no names</div></div>
    <div class="acts">${n?`<button class="btn sec" data-act="rclear">Delete all results</button><button class="btn" data-act="rcsv">${ic("dl")}Download CSV</button>`:""}</div></div>
    <div class="grid g4">${stat("Finished all 5 parts",n?Math.round(fin/n*100)+"%":"–",`${fin} of ${n}`)}${stat("Median time to finish",`${med(rows.map(r=>r.total_min))}<small>min</small>`,"")}${stat("Most confusing part",top?top[0]:"–",top?`${top[1]} of ${n} testers`:"")}${stat("Median ease",`${med(rows.map(r=>r.ease_1to5))}<small>/ 5</small>`,"5 is easiest")}</div>
-   <div class="card">${n?`<div class="tw"><table class="t"><thead><tr><th>Code</th><th>Date</th><th class="r">Total</th><th>Sound play</th><th class="r">Naming</th><th>Made-up words</th><th>Spell it</th><th class="r">Read aloud</th><th>Questions</th><th>Most confusing</th><th class="r">Ease</th><th>Comment</th></tr></thead><tbody>
-   ${rows.map(r=>`<tr><td><b class="num">${esc(r.code)}</b></td><td class="mut">${r.date}</td><td class="r num">${r.total_min} min${r.finished==="yes"?"":' <span class="pill amb nodot">not finished</span>'}</td><td class="num">${r.sound_play_right} · ${r.sound_play_sec}s</td><td class="r num">${r.quick_naming_sec}s</td><td class="num">${r.made_up_words_right} · ${r.made_up_words_sec}s</td><td class="num">${r.spell_it_right} · ${r.spell_it_sec}s<div class="small">${esc(r.spelled)}</div></td><td class="r num">${r.read_aloud_wpm} wpm</td><td class="num">${r.questions_right}</td><td>${esc(r.most_confusing)}</td><td class="r num">${r.ease_1to5}</td><td class="wrap">${esc(r.comment)}</td></tr>`).join("")}</tbody></table></div>`
+   <div class="card">${n?`<div class="tw"><table class="t"><thead><tr><th>Code</th><th>Date</th><th class="r">Total</th><th>Picture sounds</th><th class="r">Letter hunt</th><th>Sound-alikes</th><th>Spell it</th><th class="r">Silent reading</th><th>Questions</th><th>Most confusing</th><th class="r">Ease</th><th>Comment</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td><b class="num">${esc(r.code)}</b></td><td class="mut">${r.date}</td><td class="r num">${r.total_min} min${r.finished==="yes"?"":' <span class="pill amb nodot">not finished</span>'}</td><td class="num">${r.picture_sounds_right} · ${r.picture_sounds_sec}s</td><td class="r num">${r.letter_hunt_sec}s${r.letter_hunt_mixups?` · ${r.letter_hunt_mixups} mix-up`:""}</td><td class="num">${r.sounds_like_words_right} · ${r.sounds_like_words_sec}s</td><td class="num">${r.spell_it_right} · ${r.spell_it_sec}s<div class="small">${esc(r.spelled)}</div></td><td class="r num">${r.silent_reading_wpm} wpm</td><td class="num">${r.questions_right}</td><td>${esc(r.most_confusing)}</td><td class="r num">${r.ease_1to5}</td><td class="wrap">${esc(r.comment)}</td></tr>`).join("")}</tbody></table></div>`
     :`<div class="bd" style="text-align:center;padding:48px 18px"><div style="font-weight:600;font-size:15px">No results yet</div><p class="small" style="margin-top:4px">Open the test link and run the check with a student.</p><a class="btn" href="?test" style="margin-top:16px">Open the test</a></div>`}</div>
-   <p class="small">Read-aloud words per minute = 57 passage words ÷ reading time. It isn’t checked for errors, so it runs a little high.</p></div>`};
+   <p class="small">Silent reading words per minute = 57 passage words ÷ reading time. Pair it with the 2 questions: a fast time with wrong answers means skimming.</p></div>`};
 }
 
 /* ---------- modals ---------- */
@@ -2032,7 +2071,7 @@ function tutor(i){
 
 /* ---------- guided tour ---------- */
 const STEPS=[
- ["The risk check","Maya, an 8th grader, takes the 5-part check in class. Each question plays in the student’s headphones. Try a part or two, then skip to the end.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
+ ["The risk check","Maya, an 8th grader, takes the 5-part check in class. It’s completely silent: no headphones or microphone, so a whole class can take it at once in a noisy room. Try a part or two, then skip to the end.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
  ["The skill profile","Ms. Lee gets Maya’s result right away: high risk, 2 of 4 skills below level, with her reading recorded and a practice plan.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
  ["Daily practice","Maya does 10 private minutes a day. Tap her glowing lesson and work through 5 quick exercises. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
  ["Six weeks later","Ms. Lee’s dashboard shows Maya’s minutes climbing and 3 of 4 skills improving.",()=>{S.view="teacher";S.tv="student";S.tid="maya";}],
@@ -2127,10 +2166,12 @@ const A={
  box:d=>{const i=+d.i;S.ans=i<S.ans?i:i+1;render();},
  rcnext:()=>rcNext(),
  partnext:()=>{S.sv="check";rcReset();render();},
- ranstart:()=>{let c=3;S.cd=c;render();rcStop();rcTimer=setInterval(()=>{c--;if(S.sv!=="check"){rcStop();return;}if(c>0){S.cd=c;render();}else{S.cd=0;rcStop();rcRun("ran");}},650);},
- randone:()=>{S.ran=RANL.length;S.t1=performance.now();rcStop();render();},
- recstart:()=>rcRun("read"),
- recstop:()=>{S.rd=RW.length;S.t1=performance.now();rcStop();render();},
+ huntstart:()=>{let c=3;S.cd=c;render();rcStop();rcTimer=setInterval(()=>{c--;if(S.sv!=="check"){rcStop();return;}if(c>0){S.cd=c;render();}else{S.cd=0;rcStop();huntGo();}},650);},
+ htap:d=>huntTap(+d.i),
+ huntdone:()=>{S.hunt.fin=true;S.t1=performance.now();rcStop();render();},
+ readstart:()=>readGo(),
+ readdone:()=>readEnd(),
+ rcpick2:d=>{const i=+d.i,a=S.ans||[];S.ans=a.includes(i)?a.filter(x=>x!==i):a.length<2?a.concat(i):[a[1],i];render();},
  qskip:()=>{rcStop();hush();S.view="student";S.sv="checkdone";S.checkDone=true;render();},
  tstart:()=>{const c=($("#tcode").value||"").trim().toUpperCase(), p=$("#tperm").checked; S.tcode=c; S.tperm=p;
    if(!c){$("#terr").textContent="Enter a tester code first.";return;} if(!p){$("#terr").textContent="Check the permission box first.";return;}
@@ -2194,12 +2235,12 @@ document.addEventListener("keydown",e=>{
   if(S.view==="student"&&S.sv==="check"){
     const it=rcItem();
     if(e.key==="Enter"){const q=$("#qnext");if(q&&!q.disabled){e.preventDefault();q.click();return;}
-      const st=$('[data-act="ranstart"],[data-act="recstart"]');if(st&&!typing){e.preventDefault();st.click();}return;}
+      const st=$('[data-act="huntstart"],[data-act="readstart"],[data-act="readdone"]');if(st&&!typing){e.preventDefault();st.click();}return;}
     if(typing)return;
     if(e.key===" "){const h=$('[data-act="hear"]');if(h){e.preventDefault();h.click();}return;}
     const n=+e.key; if(n>=1&&n<=5){
       if(it.t==="boxes"){S.ans=n;render();return;}
-      const o=$$('[data-act="rcpick"]')[n-1]; if(o){o.click();return;}
+      const o=$$('[data-act="rcpick"],[data-act="rcpick2"]')[n-1]; if(o){o.click();return;}
     }
     return;
   }
