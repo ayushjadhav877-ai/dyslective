@@ -105,7 +105,7 @@ body.nobar .app{min-height:100vh}
 .live{width:7px;height:7px;border-radius:50%;background:var(--grn-bar);box-shadow:0 0 0 3px rgba(47,167,96,.18);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(47,167,96,.06)}}
 
-.page{padding:26px 28px 64px;max-width:1240px;width:100%;display:flex;flex-direction:column;gap:18px}
+.page{padding:26px 28px 64px;max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .enter{animation:enter .28s cubic-bezier(.2,.7,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(4px)}}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -1331,7 +1331,7 @@ const PICS={
 const SK={pho:["Phonemic awareness","Hearing the sounds in words"],dec:["Decoding","Sounding out new words"],spe:["Spelling","Spelling patterns"],flu:["Fluency","Reading smoothly"]};
 const SKO=["pho","dec","spe","flu"];
 const STU=[
- {id:"maya",name:"Maya Tallent",sh:"Maya T.",ini:"MT",per:3,col:"#c0634b",week:6,min:[32,38,41,44,47,48],days:5,sk:{dec:[34,58],spe:[41,52],pho:[82,86],flu:[58,68]},st:"grn",label:"Improving",par:["Lauren Tallent","LT"]},
+ {id:"maya",name:"Maya Tallent",sh:"Maya T.",ini:"MT",per:3,col:"#c0634b",week:6,min:[32,38,41,44,47,48],days:5,sk:{dec:[34,58],spe:[41,52],pho:[82,82],flu:[58,68]},st:"grn",label:"Improving",par:["Lauren Tallent","LT"]},
  {id:"leo",name:"Leo Martinez",sh:"Leo M.",ini:"LM",per:1,col:"#3a6ea5",week:6,min:[40,45,50,48,51,52],days:5,sk:{dec:[38,62],spe:[44,60],pho:[70,82],flu:[49,66]},st:"grn",label:"Improving"},
  {id:"noah",name:"Noah Bennett",sh:"Noah B.",ini:"NB",per:5,col:"#2f8a7a",week:5,min:[30,34,39,42,45],days:4,sk:{dec:[42,55],spe:[35,48],pho:[66,74],flu:[52,61]},st:"grn",label:"Improving"},
  {id:"ava",name:"Ava Thompson",sh:"Ava T.",ini:"AT",per:3,col:"#7c5cbf",week:4,min:[20,28,33,35],days:3,sk:{dec:[45,52],spe:[39,47],pho:[77,80],flu:[60,66]},st:"amb",label:"Building routine"},
@@ -1820,7 +1820,7 @@ function renderStudentApp(){
     m=`<h1 class="dh1">Your progress</h1><p class="dp">Week 6 of 8 · you’re on track</p>
      <div class="dtiles">${[["flame",S.streak,"Day streak"],["bolt",S.xp.toLocaleString("en-US"),"Total XP"],["progress","+12%","Reading speed"],["target","3 of 4","Skills improving"]].map(t=>`<div class="dtile">${di(t[0],30)}<div><b>${t[1]}</b><span>${t[2]}</span></div></div>`).join("")}</div>
      <div class="dcard" style="margin-top:16px"><div class="dh"><h3>Minutes per week</h3></div>${weekChart(by("maya"))}</div>
-     <div class="dcard" style="margin-top:16px"><div class="dh"><h3>Skills</h3></div>${[["Decoding",58,24,"#1cb0f6"],["Spelling patterns",d?52:46,d?11:5,"#ff9600"],["Reading fluency",68,10,"#58cc02"],["Hearing sounds",86,4,"#ce82ff"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span style="color:#58a700">+${x[2]}%</span></div><div class="gbar"><i style="width:${x[1]}%;background:${x[3]}"></i><span>${x[1]}%</span></div></div>`).join("")}</div>`;
+     <div class="dcard" style="margin-top:16px"><div class="dh"><h3>Skills</h3></div>${[["Decoding",58,24,"#1cb0f6"],["Spelling patterns",d?52:46,d?11:5,"#ff9600"],["Reading fluency",68,10,"#58cc02"],["Hearing sounds",82,0,"#ce82ff"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span style="color:${x[2]>0?"#58a700":"#8a94a0"}">${x[2]>0?"+"+x[2]+"%":"Steady"}</span></div><div class="gbar"><i style="width:${x[1]}%;background:${x[3]}"></i><span>${x[1]}%</span></div></div>`).join("")}</div>`;
   } else {
     m=`<h1 class="dh1">Reading tools</h1><p class="dp">Turn these on once. They work everywhere you read.</p>
      <div class="dcard" style="padding:4px 18px;margin-top:18px">${[["vol","Read aloud","Hear any text out loud, at your speed","aloud",null],["scan","Line focus","Highlights one line at a time","focus",S.focus],["spread","Letter and line spacing","More room between letters and lines","space",S.spaced],["type","Bigger text","Larger letters for long readings","bigtxt",S.big]].map(t=>`<div class="tool"><span class="ti">${ic(t[0],"s20")}</span><div><b>${t[1]}</b><span>${t[2]}</span></div>${t[4]===null?`<button class="btn sec sm" data-act="${t[3]}">Try it</button>`:`<button class="sw" data-act="${t[3]}" aria-pressed="${t[4]}" aria-label="${t[1]}"></button>`}</div>`).join("")}</div>
@@ -2259,7 +2259,7 @@ window.addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(["te
 /* ---------- start ---------- */
 if(RESULTS){render();}
 else if(TEST){S.view="student";S.sv="testlogin";render();}
-else{const v=location.hash.slice(1); if(["teacher","student","parent"].includes(v)){S.view=v;render();} else gstep(0);}
+else{const v=location.hash.slice(1); if(["teacher","parent"].includes(v)){S.view=v;render();} else gstep(0);}
 })();
 
 </script>
