@@ -1260,6 +1260,101 @@ body.dkbody{background:#131f24}
 
 @media (max-width:1180px){body .dk.duo{grid-template-columns:72px minmax(0,1fr) 290px}body .dk.duo.noright{grid-template-columns:72px minmax(0,1fr)}}
 @media (max-width:900px){body .dk.duo,body .dk.duo.noright{grid-template-columns:minmax(0,1fr)}body .dk .dside{padding:8px 12px;border-right:0;border-bottom:2px solid #37464f;overflow-x:auto}body .dk .dright{padding:16px}}
+
+/* game layer */
+.mstats{display:none}
+.dex{overflow:visible;flex:none}
+.dx-eyes{animation:blink 4.6s infinite;transform-origin:63px 54px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.buddy{position:absolute;top:50%;margin-top:-68px;pointer-events:none}.buddy.r{left:calc(100% + 64px)}.buddy.l{right:calc(100% + 64px)}
+.buddy .dex{animation:bob 3.2s ease-in-out infinite}
+.dk .nb.cb,.dk .node.lock .nb.cb,.dk .node.gift .nb.cb,.dk .node.got .nb.cb{background:none;box-shadow:none;width:92px;height:84px;border-radius:14px}
+.dk .nb.cb svg{width:88px;height:81px}
+.node.gift .nb.cb{animation:wig 1.5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,200,0,.45))}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg) scale(1.06)}80%{transform:rotate(6deg) scale(1.06)}90%{transform:rotate(-3deg)}}
+.dk .start.gold{color:#ffc800}
+.dk .sayrow.talk{align-items:center;gap:22px}
+.talker{flex:none;line-height:0}
+.talker.jump{animation:jump .7s cubic-bezier(.3,1.4,.5,1)}.talker.nod{animation:nod .5s ease-in-out}
+@keyframes jump{0%{transform:none}35%{transform:translateY(-22px) rotate(-4deg)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+@keyframes nod{30%{transform:rotate(-4deg)}65%{transform:rotate(3deg)}}
+.dk .talk .bubble{overflow:visible}
+.dk .talk .bubble::before{content:"";position:absolute;left:-10px;top:50%;width:16px;height:16px;margin-top:-8px;background:#131f24;border-left:2px solid #37464f;border-bottom:2px solid #37464f;transform:rotate(45deg);border-radius:0 0 0 3px}
+.dk .opt.ok{animation:okpop .35s ease-out}@keyframes okpop{45%{transform:scale(1.025)}}
+.dk .lfoot.ok,.dk .lfoot.bad{animation:upin .28s cubic-bezier(.2,.9,.3,1)}@keyframes upin{from{transform:translateY(60%)}}
+.sparks{position:absolute;left:50%;top:200px;pointer-events:none}.cheer .sparks{top:50%}
+.sparks i{position:absolute;width:12px;height:12px;border-radius:3px;background:#ffc800;opacity:0;animation:spk .8s ease-out;--a:0deg;--d:190px}
+.sparks i:nth-child(even){background:#1cb0f6;border-radius:50%;--d:150px}.sparks i:nth-child(3n){background:#ce82ff}
+.sparks i:nth-child(2){--a:45deg}.sparks i:nth-child(3){--a:90deg}.sparks i:nth-child(4){--a:135deg}.sparks i:nth-child(5){--a:180deg}.sparks i:nth-child(6){--a:225deg}.sparks i:nth-child(7){--a:270deg}.sparks i:nth-child(8){--a:315deg}
+@keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateX(50px) scale(.4)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(1)}}
+.cheer{position:relative;margin:0 auto 14px;width:190px}.cheer .dex{animation:jump 1.4s cubic-bezier(.3,1.4,.5,1) 2}
+.chestscr{padding-top:70px!important}.burst{margin:0 auto 26px;width:210px;animation:popn .7s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 0 50px rgba(255,200,0,.4))}
+.loot{animation:bob 1.8s ease-in-out infinite}
+.gemline{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 24px;border:2px solid #37464f;border-radius:16px;font-size:26px;color:#49c0f8}.gemline b{font-weight:900}
+.qhero{display:flex;align-items:center;gap:18px;background:#5b3a9e;border-radius:20px;padding:22px 24px;color:#fff}.qhero>div{flex:1;min-width:0}
+.qk{font-weight:800;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#e3cdff}.qhero h1{font-size:27px;font-weight:900;line-height:1.15;margin:4px 0}.qhero p{font-weight:700;color:#efe4ff;margin-bottom:14px}
+.dk .qhero .gbar{background:rgba(0,0,0,.3);height:20px;border-radius:10px;max-width:none}
+.dk .qh{margin:30px 0 12px;display:flex;justify-content:space-between;align-items:center}.dk .qh h3{font-size:22px;font-weight:800;color:#f1f7fb}.dk .qh>span{color:#7f939c;font-weight:800}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bdg{border:2px solid #37464f;border-radius:16px;padding:18px 8px 14px;text-align:center}.bdg b{display:block;font-weight:800;color:#f1f7fb;margin-top:12px}.bdg small{color:#7f939c;font-weight:700;font-size:13px}
+.bi{width:68px;height:68px;margin:0 auto;display:grid;place-items:center;border-radius:22px;background:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 72%,#000);color:#fff}
+.bi svg path,.bi svg rect{fill:#fff}.bi svg path[fill="none"]{fill:none;stroke:#fff}.bi svg path[stroke^="rgba"]{stroke:var(--c)}
+.bdg.off .bi{--c:#37464f;color:#52656d}.bdg.off .bi svg *{fill:#5d717c}.bdg.off .bi svg path[fill="none"]{fill:none;stroke:#5d717c}.bdg.off b{color:#7f939c}
+.bi svg circle:nth-child(1),.bi svg circle:nth-child(3){fill:#fff}.bi svg circle:nth-child(2){fill:var(--c)}
+.qnote{display:flex;align-items:center;gap:8px;color:#7f939c;font-weight:700;font-size:14px;margin-top:18px}
+.gb{padding:26px}.gbh{display:flex;align-items:center;gap:16px;margin-bottom:10px}.gbh h2{font-size:24px;font-weight:800;color:#f1f7fb}.gbh p{color:#afafaf;font-weight:700}
+.gr{padding:13px 0;border-top:2px solid #37464f}.gr b{display:block;font-size:20px;font-weight:800;color:#f1f7fb}.gr span{color:#afafaf;font-weight:700}.gr u{text-decoration:none;color:#ffc800}
+@media (max-width:900px){
+ .mstats{display:block;position:sticky;top:var(--bar-h);z-index:7;background:#131f24;margin:0 -16px;padding:6px 14px;border-bottom:2px solid #37464f}
+ .dk .mstats .dstats{padding:0;justify-content:space-around}.dk .dright>.dstats{display:none}
+ body .dk .dmain{padding:0 16px 24px;max-width:640px;width:100%;margin:0 auto}.dmain>.mstats+*{margin-top:16px}
+ body .dk .unit{top:calc(var(--bar-h) + 62px)}
+ body .dk .dside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;background:#131f24;border:0;border-top:2px solid #37464f;padding:8px 10px calc(8px + env(safe-area-inset-bottom));overflow:visible}
+ body .dk .dside nav{width:100%;justify-content:space-around}body .dk .dnv{width:auto;margin:0;padding:8px 12px}
+ body .dk.duo{padding-bottom:84px}body:has(.dside) .tour{bottom:84px}body:has(.dside) #toasts{bottom:96px}
+}
+.as.dk .st-hd.hi{position:relative;padding-right:150px}.hidex{position:absolute;right:0;bottom:-14px}.hidex .dex{animation:bob 3.2s ease-in-out infinite}
+@media (max-width:600px){
+ .as.dk .st-hd.hi{padding-right:0;padding-top:0}.hidex{position:static;margin-bottom:6px}.hidex .dex{width:84px;height:84px}
+ .buddy{margin-top:-54px}.buddy.r{left:calc(100% + 34px)}.buddy.l{right:calc(100% + 34px)}.buddy .dex{width:104px;height:104px}
+ .dk .ubtn span{display:none}
+ .dk .ltop{padding-top:20px}.dk .lbody{padding:26px 16px 150px}.dk .lq{font-size:26px}
+ .dk .sayrow.talk{gap:16px}.talker .dex{width:92px;height:92px}.dk .talk .bubble.speak{font-size:18px;padding:12px 14px}
+ .dk .opt{padding:12px 14px}
+ .dk .lfi{padding:16px 16px 22px;gap:12px}.dk .lfoot.ok .lfi,.dk .lfoot.bad .lfi{flex-direction:column;align-items:stretch}.dk .lres .lic{width:44px;height:44px}.dk .lres .lic svg{width:24px;height:24px}.dk .lres b{font-size:20px}
+ .dk .lfi>span:empty{display:none}.dk .lfi>.btn:only-of-type{width:100%}
+ .dk .lstats{gap:8px;flex-wrap:nowrap}.dk .ls{width:auto;flex:1;min-width:0}.dk .ls>span{font-size:11px;letter-spacing:.3px}.dk .ls>b{font-size:17px;gap:4px}
+ .qhero{padding:18px}.qhero .dex{width:92px;height:92px}.qhero h1{font-size:22px}.badges{gap:8px}.bi{width:56px;height:56px;border-radius:18px}.bdg b{font-size:14px}.bdg small{font-size:11.5px}
+}
+/* calmer dashboards: fewer blocks, larger type */
+.app .search,.app .chipw,.app .top .ib{display:none}
+.app .page{max-width:1120px;gap:22px;padding-top:30px}.app .grid{gap:20px}
+.app .nv{font-size:15.5px;padding:10px 12px;margin-bottom:3px}
+.app .ph h1{font-size:28px}.app .ph .sub{font-size:15.5px;margin-top:4px}
+.app .btn{font-size:15px;height:40px;padding:0 16px}.app .btn.sm{height:36px;font-size:14.5px;padding:0 13px}
+.app .hb{padding:26px 30px}.app .hb h1{font-size:30px}.app .hb p{font-size:18px;margin-bottom:18px}
+.app .stat{padding:22px 24px}.app .stat .l{font-size:16px;color:var(--ink-2)}.app .stat .v{font-size:46px;margin-top:8px}.app .stat .v small{font-size:18px;color:var(--mut)}.app .stat .d{font-size:15px;margin-top:8px}
+.app .card .hd{padding:18px 24px 0;border-bottom:0}.app .card .hd h3{font-size:18px}.app .card .hd .meta{font-size:14px}.app .card .bd{padding:18px 24px 22px}
+.app .t{font-size:15.5px}.app .t th{font-size:14px;background:none;padding-top:14px}.app .t th:first-child,.app .t td:first-child{padding-left:24px}.app .t td{padding-top:14px;padding-bottom:14px}.app .t small{font-size:14px}
+.app .pill{font-size:14px;padding:4px 11px}.app .chip{font-size:14.5px;padding:6px 12px}
+.app .kv{font-size:16px}.app .big{font-size:40px}.app .small{font-size:14.5px}
+.app .ptable{font-size:16px}.app .ptable th{font-size:14px}.app .ptable td small{font-size:14px}.app .ptable td{padding-top:11px;padding-bottom:11px}
+.app .skr .n{font-size:15.5px}.app .skr .n small{font-size:14px}.app .skr .v{font-size:15px}.app .skr{padding:11px 0}
+.app .callout{font-size:16.5px;line-height:1.5;padding:18px 22px;align-items:center}.app .callout svg{margin-top:0;flex:none}
+.app .notes li{font-size:15.5px}.app .chart text{font-size:13px;fill:var(--mut)}.app .legend{font-size:14px}.app .disc{font-size:13.5px;color:var(--mut)}
+.app .pban .bubble{font-size:18px;color:var(--ink)}
+.more summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--brand);list-style:none;padding:6px 2px}.more summary::-webkit-details-marker{display:none}.more[open] summary svg{transform:rotate(90deg)}.more .grid{margin-top:14px}
+.step{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:650;letter-spacing:-.02em}.step i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}.step+.mut{display:block;font-size:15.5px;margin:6px 0 0 44px}
+.next1{display:flex;align-items:center;gap:14px;font-size:15.5px;color:var(--mut)}
+@media (max-width:760px){.app .page{padding-top:18px;gap:16px}.app .grid.g3:not(#tutors){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.app .grid.g3 .stat{padding:14px 12px}.app .grid.g3 .stat .v{font-size:30px}.app .grid.g3 .stat .v small{font-size:13px;margin-left:2px}.app .grid.g3 .stat .l{font-size:13.5px;line-height:1.25}.app .grid.g3 .stat .d{font-size:12.5px}.app .callout{flex-wrap:wrap}.app .callout .acts{margin-left:0}.app .ph h1{font-size:24px;flex-wrap:wrap}.app .nv{padding:8px 12px}.app .t td,.app .t th{padding-left:10px;padding-right:8px}.app .t td:first-child,.app .t th:first-child{padding-left:16px}.app .t{font-size:14.5px}.app .hb{padding:22px}.app .card .bd{padding:16px}.app .card .hd{padding:16px 16px 0}}
+.skr .v.same{color:var(--mut)}
+@media (min-width:1101px){.app .grid.g-73:has(.skr){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.app .ptable th:nth-child(3),.app .ptable td:nth-child(3){display:none}.app .hb~.grid .t th:nth-child(2),.app .hb~.grid .t td:nth-child(2){display:none}.app .hb h1{font-size:26px}}
+.dk .node.gift,.dk .node.got{margin-top:34px}
+@media (min-width:901px) and (max-width:1180px){body .dk .dside{padding:20px 8px}body .dk .dnv{padding:11px 0;gap:0;justify-content:center}body .dk .dnv svg{flex:none}body .dk .dme{padding:8px 0;border:0}}
+.bdg.off .bi{--c:#37464f!important}
+@media (max-width:600px){body:has(.lesson) .tour{display:none}.dk .lbody:has(.combo){padding-top:44px}.combo{top:-4px}}
 </style>
 </head>
 <body>
@@ -1422,7 +1517,7 @@ const tSave=a=>{try{localStorage.setItem(TKEY,JSON.stringify(a));}catch(e){}};
 const S={view:"teacher",tv:"overview",tid:"maya",stab:"active",pv:"overview",child:"maya",sv:"home",art:"esports",
   cp:0,ci:0,ans:null,typed:"",ran:-1,rd:-1,cd:0,t0:0,t1:0,speed:1,snd:false,micOk:false,micReal:false,played:"",
   mins:6,streak:7,practiced:false,pr:0,spaced:false,focus:false,big:false,line:0,flash:false,checkDone:false,seenCheck:false,
-  step:0,tour:true,lastKey:"",xp:1240,gems:385,pick:null,chk:null,right:0,pop:false,tiles:[],pm:null,pdone:[],pbad:null,combo:0,best:0};
+  step:0,tour:true,lastKey:"",xp:1240,gems:385,pick:null,chk:null,right:0,pop:false,tiles:[],pm:null,pdone:[],pbad:null,combo:0,best:1,chest:false};
 const wk=s=>s.min[s.min.length-1]+(s.id==="maya"&&S.practiced?4:0);
 const CHECK=["checkintro","check","partdone","checkdone","testlogin","testfb","testthanks"];
 
@@ -1510,7 +1605,7 @@ function skillRows(s,plain){
   return `<div class="legend" style="margin-bottom:6px"><span><i style="background:#d6dce3"></i>At screening, Oct 14</span><span><i style="background:var(--brand)"></i>Now</span></div>`+
   SKO.map(k=>{const v=s.sk[k],d=v[1]-v[0],up=d>=5||v[1]>=75;return `<div class="skr"><div class="n">${plain?SK[k][1]:SK[k][0]}${plain?"":`<small>${SK[k][1]}</small>`}</div>
    <div class="bar cmp thick"><i class="was" style="width:${v[0]}%"></i><i class="now" style="width:${v[1]}%;background:${up?"var(--brand)":"var(--red-bar)"}"></i></div>
-   <div class="v ${up?"up":"flat"}">${v[0]} → <b>${v[1]}%</b></div></div>`;}).join("");
+   <div class="v ${d===0&&v[1]>=75?"same":up?"up":"flat"}">${v[0]} → <b>${v[1]}%</b></div></div>`;}).join("");
 }
 function timeline(s){return `<div class="timeline">${[1,2,3,4,5,6,7,8].map(w=>`<div class="${w<s.week?"done":w===s.week?(s.st==="red"?"stall":"now"):""}"><i></i>Wk ${w}</div>`).join("")}</div>`;}
 function weekChart(s,h){const w=s.min.slice();w[w.length-1]=wk(s);return lineChart(w,{n:8,max:60,goal:50,h:h||210,xl:[1,2,3,4,5,6,7,8].map(i=>"W"+i).slice(0,w.length),labels:w.map((_,i)=>"Week "+(i+1)),aria:"Practice minutes per week"});}
@@ -1520,7 +1615,6 @@ function shell(o){
   return `<div class="app"><aside class="sb">
     <div class="brand">${MARK()}<span class="wm">Dyslective</span></div>${o.org}
     <nav>${o.nav.map(n=>`<button class="nv" data-act="${o.act}" data-t="${n[0]}" aria-current="${n[0]===o.active}">${ic(n[2])}${n[1]}${n[3]!=null?`<span class="ct ${n[4]||""}">${n[3]}</span>`:""}</button>`).join("")}</nav>
-    ${o.extra||""}
     <div class="foot">${av(o.me[0],o.me[1])}<div style="min-width:0;flex:1"><b>${o.me[2]}</b><span>${o.me[3]}</span></div><button class="ib" data-act="noop" aria-label="Account menu">${ic("updown","s14")}</button></div>
    </aside><div class="mw"><header class="top"><div class="crumbs">${o.crumbs}</div>
     <div class="search">${ic("search","s14")}Search students, reports…<kbd>⌘K</kbd></div>
@@ -1539,34 +1633,23 @@ function renderTeacher(){
   const s=by(S.tid);
   if(S.tv==="overview"){
     crumbs=cr([["Overview"]]);
-    m=`<div class="hb"><div class="hbt"><h1>Good morning, Ms. Lee!</h1><p>Three students need you today. Sam has been stuck for two weeks, so his report is ready for the dyslexia coordinator.</p>
-      <div class="acts"><button class="btn" data-act="launch">Start a risk check</button><button class="btn sec" data-act="tstu" data-id="sam">See Sam’s progress</button></div></div><div class="hbd"><div class="hbk"><b>3</b><span>need attention</span></div><div class="hbk"><b>43</b><span>practicing</span></div></div></div>
-     <div class="grid g4">
-      ${stat("Students screened",`900<small>/ 900</small>`,`<span class="up">100%</span> of grades 6–8`,`<div class="bar" style="margin-top:12px"><i style="width:100%"></i></div>`)}
-      ${stat("Flagged for follow-up","72",`8.0% of students`,`<div class="bar" style="margin-top:12px"><i style="width:8%;background:var(--red-bar)"></i></div>`)}
-      ${stat("In daily practice","43",`60% of flagged · 29 waiting to start`,`<div class="bar" style="margin-top:12px"><i style="width:60%"></i></div>`)}
-      ${stat("Avg practice this week",`41<small>min</small>`,`<span class="up">▲ 6 min</span> vs last week`,spark([24,29,33,36,39,41]))}
-     </div>
-     <div class="grid g-73">
-      <div class="card"><div class="hd"><h3>Practice minutes per flagged student</h3><span class="meta">Campus average · goal 50 a week</span></div><div class="bd">${lineChart([24,29,33,36,39,41],{n:8,max:60,goal:50,xl:["W1","W2","W3","W4","W5","W6"],aria:"Average weekly practice minutes"})}</div></div>
-      <div class="card"><div class="hd"><h3>Flagged by grade</h3><span class="meta">of 300 per grade</span></div><div class="bd">
-       ${[["Grade 6",26],["Grade 7",22],["Grade 8",24]].map(g=>`<div class="hbar"><span>${g[0]}</span><div class="bar"><i style="width:${g[1]/30*100}%"></i></div><em>${g[1]}</em></div>`).join("")}
-       <div class="kv" style="margin-top:10px"><span>Median time to finish</span><b>12 min</b></div><div class="kv"><span>Finished all 5 parts</span><b>98.7%</b></div>
-      </div><div class="ft">${ic("info","s14")}Texas requires universal screening only in kindergarten and grade 1.</div></div>
+    m=`<div class="hb"><div class="hbt"><h1>Good morning, Ms. Lee!</h1><p>Three students need you today.</p>
+      <div class="acts"><button class="btn" data-act="launch">Start a risk check</button><button class="btn sec" data-act="tstu" data-id="sam">See Sam’s progress</button></div></div></div>
+     <div class="grid g3">
+      ${stat("Students checked",`900`,`Every student in grades 6–8`)}
+      ${stat("Flagged for help","72",`8% of students`)}
+      ${stat("Practicing now","43",`60% of flagged students`)}
      </div>
      <div class="grid g-73">
       <div class="card"><div class="hd"><h3>Needs your attention</h3><button class="link" data-act="tv" data-t="students">All students ${ic("arr","s14")}</button></div>
-       <div class="tw"><table class="t"><thead><tr><th>Student</th><th>Plan</th><th>This week</th><th>Status</th><th></th></tr></thead><tbody>
-       ${ACT.filter(s=>s.st==="red"||s.st==="amb").map(s=>`<tr class="go" data-act="tstu" data-id="${s.id}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}<small>Period ${s.per}</small></div></div></td><td>Week ${s.week} of 8</td><td><span class="num">${wk(s)}</span> min</td><td>${stPill(s)}</td><td class="op">${ic("right")}</td></tr>`).join("")}
+       <div class="tw"><table class="t"><thead><tr><th>Student</th><th>Plan</th><th>Status</th><th></th></tr></thead><tbody>
+       ${ACT.filter(s=>s.st==="red"||s.st==="amb").map(s=>`<tr class="go" data-act="tstu" data-id="${s.id}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}<small>Period ${s.per}</small></div></div></td><td>Week ${s.week} of 8</td><td>${stPill(s)}</td><td class="op">${ic("right")}</td></tr>`).join("")}
        </tbody></table></div></div>
       <div class="card"><div class="hd"><h3>Campus plan</h3><span class="badge">2026–27</span></div><div class="bd">
        <div class="big" data-cu>$8,490<small>per year</small></div>
-       <div style="margin-top:14px"><div class="kv"><span>Risk check · 900 students × $8</span><b>$7,200</b></div><div class="kv"><span>Practice seats · 43 × $30</span><b>$1,290</b></div></div>
-      </div><div class="ft">Paid from existing instructional or screening budgets.</div></div>
-     </div>
-     <div class="card"><div class="hd"><h3>Recent activity</h3><span class="meta">Today</span></div><div class="bd feed">
-      ${[[S.checkDone?"maya":"leo",S.checkDone?"finished the reading check · flagged high risk":"finished week 6 of practice",S.checkDone?"Just now":"9:41 AM",S.checkDone?"red":"grn"],["sam","week 8 report is ready for the dyslexia coordinator","9:12 AM","red"],["noah","practiced 12 minutes · decoding up 3 points","8:55 AM","grn"],["ava","hasn’t practiced in 2 days · reminder sent","8:30 AM","amb"],["priya","started her 8-week plan","Yesterday","blu"]].map(a=>{const s=by(a[0]);return `<button class="fi" data-act="tstu" data-id="${a[0]}">${av(s.ini,s.col)}<span><b>${s.name}</b> ${a[1]}</span><span class="pill ${a[3]} nodot">${a[2]}</span></button>`;}).join("")}
-     </div></div>`;
+       <div style="margin-top:14px"><div class="kv"><span>900 checks × $8</span><b>$7,200</b></div><div class="kv"><span>43 practice seats × $30</span><b>$1,290</b></div></div>
+      </div></div>
+     </div>`;
   } else if(S.tv==="screening"){
     crumbs=cr([["Screening"]]);
     const rows=STU.slice().sort((a,b)=>(a.id==="maya"?-1:b.id==="maya"?1:0)||detail(b).fl-detail(a).fl);
@@ -1586,19 +1669,20 @@ function renderTeacher(){
     crumbs=cr([["Screening","tv","screening"],["Period "+s.per,"tv","screening"],[s.name]]);
     const circ=2*Math.PI*30;
     m=`<div class="ph"><div class="who">${av(s.ini,s.col,"lg")}<div><h1>${s.name}</h1><div class="sub">Grade 8 · Period ${s.per} · ${s.id==="maya"&&S.checkDone?"Finished just now":"Finished Wed, Oct 14"} · ${dur(s)}</div></div></div>
-      <div class="acts"><button class="btn sec" data-act="say" data-msg="Report sent to the printer">${ic("print")}Print</button><button class="btn sec" data-act="say" data-msg="Skill profile shared with ${first(s)}’s parent">${ic("send")}Share with parent</button><button class="btn" data-act="say" data-msg="Referred to the campus dyslexia coordinator">Refer to coordinator</button></div></div>
+      <div class="acts"><button class="btn sec" data-act="say" data-msg="Skill profile shared with ${first(s)}’s parent">${ic("send")}Share with parent</button><button class="btn" data-act="say" data-msg="Referred to the campus dyslexia coordinator">Refer to coordinator</button></div></div>
      <div class="grid g-37">
       <div class="card"><div class="hd"><h3>Screening result</h3>${pill(d.risk[0],d.risk[1])}</div><div class="bd riskbox">
        <div class="riskhead"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" fill="none" stroke="#f1f3f5" stroke-width="8"/><circle cx="38" cy="38" r="30" fill="none" stroke="${d.risk[1]==="red"?"#e0574a":"#e9a23b"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ*d.fl/4} ${circ}"/></svg><span><div>${d.fl}/4<small>skills</small></div></span></div>
         <div><div style="font-size:18px;font-weight:650;letter-spacing:-.02em">${d.risk[0]} for dyslexia</div><div class="small" style="margin-top:2px">${d.fl} of 4 skills below grade level</div></div></div>
        <div><div class="scale"><i class="${d.risk[1]==="grn"?"g":""}"></i><i class="${d.risk[1]==="amb"?"a":""}"></i><i class="${d.risk[1]==="red"?"r":""}"></i></div><div class="scale-l"><span>Low</span><span>Some</span><span>High</span></div></div>
-       <div><div class="kv"><span>Time to finish</span><b class="num">${dur(s)}</b></div><div class="kv"><span>Parts completed</span><b>5 of 5</b></div><div class="kv"><span>Device</span><b>Chromebook · no audio needed</b></div></div>
-       <div><div class="small" style="font-weight:550;color:var(--ink);margin-bottom:8px">Practice plan</div><div class="chips">${d.weak.map(k=>`<span class="chip">${SK[k][0]}</span>`).join("")}<span class="chip">10 min a day · 8 weeks</span></div></div>
+       <div><div class="small" style="font-weight:550;color:var(--ink);margin-bottom:8px">Practice plan for ${first(s)}</div><div class="chips">${d.weak.map(k=>`<span class="chip">${SK[k][0]}</span>`).join("")}<span class="chip">10 min a day · 8 weeks</span></div></div>
       </div></div>
-      <div class="card"><div class="hd"><h3>Results by part</h3><span class="meta">Compared with grade 8, fall</span></div><div class="bd"><table class="ptable"><thead><tr><th>Part</th><th>Score</th><th style="width:30%"></th><th>Level</th></tr></thead><tbody>
-       ${PARTS.map((p,i)=>{const v=s.sk[p.k][0],l=lvl(v),sc=i===1?`${d.hunt} s`:i===4?`${d.wpm} wpm`:`${v}%`;return `<tr><td><div class="pn"><i>${i+1}</i><div><b>${p.name}</b><small>${p.meas}</small></div></div></td><td><b class="num">${sc}</b>${i===4?`<small>${d.comp} of 2 questions right</small>`:i===1?`<small>${HUNTN} letters · ${d.mix} mix-up${d.mix===1?"":"s"}</small>`:i===3?"<small>3 words</small>":"<small>3 items</small>"}</td><td><div class="bar"><i style="width:${v}%;background:${l[1]==="red"?"var(--red-bar)":l[1]==="amb"?"var(--amb-bar)":"var(--grn-bar)"}"></i></div></td><td>${pill(l[0],l[1])}</td></tr>`;}).join("")}
+      <div class="card"><div class="hd"><h3>Results by part</h3></div><div class="bd"><table class="ptable"><thead><tr><th>Part</th><th>Score</th><th style="width:28%"></th><th>Level</th></tr></thead><tbody>
+       ${PARTS.map((p,i)=>{const v=s.sk[p.k][0],l=lvl(v),sc=i===1?`${d.hunt} s`:i===4?`${d.wpm} wpm`:`${v}%`;return `<tr><td><div class="pn"><i>${i+1}</i><div><b>${p.name}</b><small>${p.meas}</small></div></div></td><td><b class="num">${sc}</b></td><td><div class="bar"><i style="width:${v}%;background:${l[1]==="red"?"var(--red-bar)":l[1]==="amb"?"var(--amb-bar)":"var(--grn-bar)"}"></i></div></td><td>${pill(l[0],l[1])}</td></tr>`;}).join("")}
       </tbody></table></div></div>
      </div>
+     <div class="callout">${ic("spark","s18")}<div><b>Recommended next step.</b> Start daily practice on ${d.weak.map(k=>SK[k][0].toLowerCase()).join(" and ")}, and share this profile with the campus dyslexia coordinator to consider a full evaluation.</div>${s.pending?"":`<div class="acts"><button class="btn sec sm" data-act="tstu" data-id="${s.id}">See ${first(s)}’s progress ${ic("arr","s14")}</button></div>`}</div>
+     <details class="more"><summary>See full detail for each part ${ic("right","s14")}</summary>
      <div class="grid g-73">
       <div class="card"><div class="hd"><h3>Silent reading <span class="badge">Part 5</span></h3><span class="meta">Compared with grade 8 on this campus</span></div><div class="bd">
        <div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap"><div><div class="big" data-cu>${d.wpm}<small>words per minute</small></div></div><div><div class="big" style="font-size:24px">${d.comp}/2<small>questions right</small></div></div><div><div class="big" style="font-size:24px">${d.wpmSlower}%<small>of grade 8 read faster</small></div></div></div>
@@ -1614,7 +1698,7 @@ function renderTeacher(){
        <div class="card"><div class="hd"><h3>What we noticed</h3></div><div class="bd"><ul class="notes">${d.notes.map(n=>`<li class="${n[0]}">${ic(n[0]==="s"?"check":"warn")}<span>${n[1]}</span></li>`).join("")}</ul></div></div>
       </div>
      </div>
-     <div class="callout">${ic("spark","s18")}<div><b>Recommended next step.</b> Start daily practice on ${d.weak.map(k=>SK[k][0].toLowerCase()).join(" and ")}, and share this profile with the campus dyslexia coordinator to consider a full evaluation.</div>${s.pending?"":`<div class="acts"><button class="btn sec sm" data-act="tstu" data-id="${s.id}">See ${first(s)}’s progress ${ic("arr","s14")}</button></div>`}</div>
+     </details>
      ${disc()}`;
   } else if(S.tv==="students"){
     crumbs=cr([["Students"]]);
@@ -1627,26 +1711,25 @@ function renderTeacher(){
        <td class="r">${s.pending?"–":`<span class="num">${wk(s)}</span> min`}</td><td class="r">${s.pending?"–":improving(s)+" of 4"}</td><td>${stPill(s)}</td><td class="op">${ic("right")}</td></tr>`).join("")}
      </tbody></table></div></div>`;
   } else if(S.tv==="student"){
-    const bad=s.st==="red", tot=s.min.reduce((a,b)=>a+b,0)+(s.id==="maya"&&S.practiced?4:0);
+    const bad=s.st==="red";
     crumbs=cr([["Students","tv","students"],[s.name]]);
     m=`<div class="ph"><div class="who">${av(s.ini,s.col,"lg")}<div><h1 style="display:flex;align-items:center;gap:10px">${s.name} ${stPill(s)}</h1><div class="sub">Grade 8 · Period ${s.per} · Week ${s.week} of 8 · Shared with ${first(s)}’s parent</div></div></div>
-      <div class="acts"><button class="btn sec" data-act="tcheck" data-id="${s.id}">${ic("clip")}Screening result</button><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button>
+      <div class="acts"><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button>
       <button class="btn" data-act="say" data-msg="${bad?"Progress report sent to the campus dyslexia coordinator":"Progress shared with "+first(s)+"’s parent"}">${ic("send")}${bad?"Send to coordinator":"Share with parent"}</button></div></div>
-     <div class="grid g4">
+     <div class="grid g3">
       <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu style="${s.id==="maya"&&S.flash?"color:var(--grn)":""}">${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal 50 min"}</div></div>
       ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">No change since week 4</span>':'<span class="up">Up since screening</span>')}
       ${stat("Days active",`${s.days}<small>of 5</small>`,"This school week")}
-      ${stat("Total practice",`${Math.floor(tot/60)}<small>h</small> ${tot%60}<small>min</small>`,`Since Oct 19`)}
      </div>
      <div class="grid g-73">
-      <div class="card"><div class="hd"><h3>Weekly practice</h3><span class="meta">Minutes per week</span></div><div class="bd">${weekChart(s)}</div></div>
+      <div class="card"><div class="hd"><h3>Weekly practice</h3><span class="meta">Minutes per week</span></div><div class="bd">${weekChart(s,300)}</div></div>
       <div class="card"><div class="hd"><h3>Skills since screening</h3></div><div class="bd">${skillRows(s)}</div></div>
      </div>
-     <div class="card"><div class="hd"><h3>8-week plan</h3><span class="meta">Started Oct 19 · ${bad?"Week 8 report ready":"Report ready after week 8"}</span></div><div class="bd">${timeline(s)}</div></div>
      <div class="callout ${bad?"red":""}">${ic(bad?"warn":"spark","s18")}<div><b>Next step.</b> ${bad?`${first(s)} practiced for 8 weeks and the scores did not move. Practice alone is not enough. Send the progress report to the coordinator for an evaluation referral, and the family will see certified tutor matches.`:"Keep practicing. The week 8 progress report will be ready for the school on Dec 11."}</div></div>`;
   } else if(S.tv==="practice"){
     crumbs=cr([["Practice"]]);
     m=`<div class="ph"><div><h1>Practice this week</h1><div class="sub">Goal: 10 minutes a day, 50 minutes a week</div></div><div class="acts"><button class="btn sec" data-act="say" data-msg="Reminders sent to 3 students">${ic("bell")}Remind everyone under 40 min</button></div></div>
+     <div class="card"><div class="hd"><h3>Average minutes per student</h3><span class="meta">All flagged students</span></div><div class="bd">${lineChart([24,29,33,36,39,41],{n:8,max:60,goal:50,h:150,xl:["W1","W2","W3","W4","W5","W6"],aria:"Average weekly practice minutes"})}</div></div>
      <div class="card"><div class="tw"><table class="t"><thead><tr><th>Student</th><th style="width:36%">Minutes vs goal</th><th class="r">Days</th><th>Last practiced</th><th></th></tr></thead><tbody>
      ${ACT.map(s=>`<tr class="go" data-act="tstu" data-id="${s.id}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}<small>Week ${s.week} of 8</small></div></div></td>
       <td><div style="display:flex;align-items:center;gap:12px"><div class="bar" style="flex:1"><i style="width:${Math.min(100,wk(s)/50*100)}%;${wk(s)<40?"background:var(--amb-bar)":""}"></i></div><span class="num small" style="width:52px;text-align:right">${wk(s)} min</span></div></td>
@@ -1676,22 +1759,21 @@ function renderParent(){
   if(S.pv==="overview"){
     m=`<div class="ph"><div><h1 style="display:flex;align-items:center;gap:10px">${f}’s reading ${stPill(s)}</h1><div class="sub">Week ${s.week} of 8 · updated today at 4:12 PM · the same data ${f}’s teacher sees</div></div>
       <div class="acts"><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button></div></div>
-     <div class="sayrow pban ${bad?"bad":""}"><span class="pbi">${ic(bad?"warn":"trend","s20")}</span>${bubble(bad?`<b>${f} has practiced almost every day for 8 weeks,</b> but his scores haven’t moved. That’s a sign he needs a different kind of help, not more of the same. Here’s what you can do next.`:`<b>${f} practiced 5 days this week!</b> Her decoding is up 24 points since October. Nothing you need to do right now.`)}</div>
+     <div class="sayrow pban ${bad?"bad":""}"><span class="pbi">${ic(bad?"warn":"trend","s20")}</span>${bubble(bad?`<b>${f} has practiced almost every day for 8 weeks,</b> but his scores haven’t moved. He needs a different kind of help. Here are two next steps.`:`<b>${f} practiced 5 days this week!</b> Her decoding is up 24 points since October. Nothing you need to do right now.`)}</div>
      <div class="grid g3">
       <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu>${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal is 50 minutes"}</div></div>
       ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">Scores have not moved</span>':'<span class="up">Up since the October check</span>')}
       ${stat("Days practiced",`${s.days}<small>of 5</small>`,"This school week")}
      </div>
-     <div class="grid g-73"><div class="card"><div class="hd"><h3>Minutes per week</h3><span class="meta">Goal 50</span></div><div class="bd">${weekChart(s,190)}</div></div>
-      <div class="card"><div class="hd"><h3>How each skill is moving</h3></div><div class="bd">${skillRows(s,true)}</div></div></div>`;
-    m+=bad?`<div class="ph" style="margin-top:6px"><div><h1 style="font-size:17px">Certified tutors matched to ${f}</h1><div class="sub">Matched on his progress data: decoding and spelling</div></div></div>
+     ${bad?"":`<div class="grid g-73"><div class="card"><div class="hd"><h3>Minutes per week</h3><span class="meta">Goal 50</span></div><div class="bd">${weekChart(s,280)}</div></div>
+      <div class="card"><div class="hd"><h3>How each skill is moving</h3></div><div class="bd">${skillRows(s,true)}</div></div></div>`}`;
+    m+=bad?`<div class="ph" style="margin-top:6px"><div><h2 class="step"><i>1</i>Meet a certified tutor</h2></div></div>
       <div class="grid g3" id="tutors">${TUTORS.map((t,i)=>`<div class="card" style="display:flex;flex-direction:column"><div class="bd" style="display:flex;flex-direction:column;gap:12px;flex:1">
         <div class="who" style="gap:12px">${av(t.ini,t.col,"lg")}<div><b style="font-size:15px;font-weight:600">${t.n}</b><div class="small">${t.cred}</div></div></div>
         <div class="small" style="display:flex;align-items:center;gap:6px">${ic("pin","s14")}${t.loc}</div><div style="font-size:13.5px">${t.d}</div>
-        <div class="chips">${t.slots.slice(0,2).map(x=>`<span class="chip">${x}</span>`).join("")}</div>
-        <div style="display:flex;gap:8px;margin-top:auto"><button class="btn sec sm" data-act="tutor" data-i="${i}">View profile</button><button class="btn sm" data-act="intro" data-i="${i}">Request intro</button><span class="pill grn nodot" style="margin-left:auto;align-self:center">${t.match}% match</span></div></div></div>`).join("")}</div>
-      <div class="card"><div class="bd" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:260px"><b>Ask the school for a free evaluation.</b> <span class="mut">A private evaluation costs $1,500 to $5,000. ${f}’s progress report shows what was tried and for how long, which is exactly what the school will ask for.</span></div><button class="btn" data-act="letter" data-id="${s.id}">${ic("file")}Draft the request</button></div></div>`
-     :`<div class="callout">${ic("check","s18")}<div><b>Nothing you need to do right now.</b> ${f} is practicing and her decoding is climbing. Tutor matching opens only if progress stalls after week 8.</div><div class="acts"><button class="btn sec sm" data-act="child" data-id="sam">See a stalled example</button></div></div>`;
+        <div style="display:flex;gap:8px;margin-top:auto"><button class="btn sec sm" data-act="tutor" data-i="${i}">View profile</button><button class="btn sm" data-act="intro" data-i="${i}">Request intro</button></div></div></div>`).join("")}</div>
+      <div class="card"><div class="bd" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2 class="step"><i>2</i>Ask the school for a free evaluation</h2><span class="mut">A private one costs $1,500 to $5,000. We’ll attach ${f}’s progress report for you.</span></div><button class="btn" data-act="letter" data-id="${s.id}">${ic("file")}Draft the request</button></div></div>`
+     :`<div class="next1"><span>What if practice isn’t enough?</span><button class="btn sec sm" data-act="child" data-id="sam">See Sam’s example ${ic("arr","s14")}</button></div>`;
   } else if(S.pv==="skills"){
     m=`<div class="ph"><div><h1>How each skill is moving</h1><div class="sub">Grey is the score at the October reading check. The color is now.</div></div></div><div class="card"><div class="bd">${skillRows(s,true)}</div></div>
      <div class="grid g2">${SKO.map(k=>`<div class="card"><div class="bd"><b>${SK[k][1]}</b><p class="small" style="margin-top:4px">${{pho:"Hearing and changing the separate sounds inside a word.",dec:"Using letter patterns to read words you haven’t seen before.",spe:"Writing words with the right letter patterns.",flu:"Reading at a steady pace without stopping on each word."}[k]}</p></div></div>`).join("")}</div>`;
@@ -1720,20 +1802,20 @@ function dex(mood,size,cls){
        <circle cx="${mood==="think"?52:mood==="read"?49:mood==="oops"?48:50.5}" cy="${mood==="think"?50:mood==="read"?59:mood==="oops"?57:55}" r="6" fill="${DK}"/>
        <circle cx="${mood==="think"?80:mood==="read"?77:mood==="oops"?76:78.5}" cy="${mood==="think"?50:mood==="read"?59:mood==="oops"?57:55}" r="6" fill="${DK}"/>
        <circle cx="${mood==="think"?54:52.5}" cy="${mood==="think"?48:mood==="read"?57:53}" r="2" fill="#fff"/><circle cx="${mood==="think"?82:80.5}" cy="${mood==="think"?48:mood==="read"?57:53}" r="2" fill="#fff"/></g>`;
-  const brows = mood==="oops"?`<path d="M39 39l14 4M87 39l-14 4" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:mood==="think"?`<path d="M40 38q8-5 16-1" fill="none" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:"";
+  const brows = mood==="oops"?`<path d="M38 42l13-6M88 42l-13-6" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:mood==="think"?`<path d="M40 38q8-5 16-1" fill="none" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:"";
   const mouth = mood==="happy"?`<path d="M53 70q10 16 20 0z" fill="${DK}" stroke="${DK}" stroke-width="3" stroke-linejoin="round"/><path d="M57 76q6 5 12 0" fill="#ff7878"/>`
     : mood==="oops"?`<path d="M56 77q7-6 14 0" fill="none" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`
     : mood==="think"?`<circle cx="66" cy="75" r="3.5" fill="${DK}"/>`
     : `<path d="M55 72q8 8 16 0" fill="none" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`;
-  const arms = mood==="happy"?`<path d="M44 92 30 72M90 92l14-20" stroke="#bb75f4" stroke-width="10" stroke-linecap="round"/>`
-    : mood==="wave"?`<path d="M44 96l-8 12M90 92l14-20" stroke="#bb75f4" stroke-width="10" stroke-linecap="round"/>`
-    : mood==="read"?"":`<path d="M46 96l-8 12M88 96l8 12" stroke="#bb75f4" stroke-width="10" stroke-linecap="round"/>`;
+  const arms = mood==="happy"?`<path d="M44 92 30 72M90 92l14-20" stroke="#3a8cc7" stroke-width="10" stroke-linecap="round"/>`
+    : mood==="wave"?`<path d="M44 96l-8 12M90 92l14-20" stroke="#3a8cc7" stroke-width="10" stroke-linecap="round"/>`
+    : mood==="read"?"":`<path d="M46 96l-8 12M88 96l8 12" stroke="#3a8cc7" stroke-width="10" stroke-linecap="round"/>`;
   const book = mood==="read"?`<g><path d="M40 96q13-6 27 2q14-8 27-2v20q-13-6-27 2q-14-8-27-2z" fill="#1cb0f6"/><path d="M44 97q11-4 23 3v16q-12-6-23-2zM90 97q-11-4-23 3v16q12-6 23-2z" fill="#fff"/><path d="M41 104q-4 0-4 4M93 104q4 0 4 4" stroke="${P}" stroke-width="9" stroke-linecap="round"/></g>`:"";
   return `<svg class="dex dx-${mood} ${cls||""}" viewBox="0 0 130 130" width="${size||120}" height="${size||120}" aria-hidden="true">
    <ellipse cx="66" cy="124" rx="40" ry="5" fill="#000" opacity=".06"/>
    <circle cx="28" cy="110" r="12" fill="${SH}"/><circle cx="28" cy="108" r="11" fill="${P}"/>
    <circle cx="45" cy="113" r="14" fill="${SH}"/><circle cx="45" cy="111" r="13" fill="${P}"/>
-   <rect x="44" y="82" width="46" height="40" rx="20" fill="${SH}"/><rect x="44" y="80" width="44" height="38" rx="19" fill="${P}"/>
+   <rect x="44" y="82" width="46" height="40" rx="18" fill="#1d5f8f"/><rect x="44" y="80" width="44" height="38" rx="17" fill="#2f7fb8"/><path d="M56 108h20l-3-9H59z" fill="#1d5f8f"/><path d="M61 90v7M71 90v7" stroke="#eaf4fb" stroke-width="2.4" stroke-linecap="round"/>
    ${arms}
    <g class="dx-head">
     <path d="M52 24 45 8M76 24l7-15" stroke="${SH}" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="8" r="6" fill="#ffc800"/><circle cx="83" cy="9" r="6" fill="#ffc800"/>
@@ -1770,20 +1852,38 @@ const DI={
  chest:'<rect x="3" y="9" width="18" height="11" rx="2" fill="currentColor"/><path d="M3 11V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3z" fill="currentColor" opacity=".75"/><rect x="10" y="10" width="4" height="5" rx="1" fill="#131f24" opacity=".4"/>',
  trophy:'<path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="12" width="3" height="5" fill="currentColor"/><rect x="7" y="17" width="10" height="3.5" rx="1.2" fill="currentColor"/>'
 };
+DI.quests='<rect x="3" y="10" width="18" height="11" rx="2.5" fill="#c8791f"/><path d="M3 11V8.5A4.5 4.5 0 0 1 7.500 4h9A4.5 4.500 0 0 1 21 8.500V11z" fill="#ff9600"/><rect x="3" y="10" width="18" height="2.400" fill="#8a4f10"/><rect x="9.800" y="8.500" width="4.400" height="6" rx="1.400" fill="#ffc800"/>';
+/* reward chest: shut, ready, open */
+function chestArt(st,size){const off=st==="shut",W=off?"#4b5d67":"#b96a1c",L=off?"#5d717c":"#e08a2b",B=off?"#3d4d56":"#ffc800",D=off?"#33424a":"#7d4310";
+  return `<svg class="chest ${st}" viewBox="0 0 120 110" width="${size||84}" height="${Math.round((size||84)*110/120)}" aria-hidden="true">${st==="open"
+   ?`<path d="M18 40 26 10q34-12 68 0l8 30z" fill="${D}"/><path d="M22 36 30 14q30-9 60 0l8 22z" fill="${L}"/><ellipse cx="60" cy="46" rx="44" ry="13" fill="#5a2f0a"/><g class="loot"><path d="M44 22h14l6 9-13 16-13-16z" fill="#1cb0f6"/><path d="M44 22l7 9 7-9M38 31h26" fill="none" stroke="#9fe0ff" stroke-width="2"/><circle cx="77" cy="37" r="10" fill="#ffc800"/><circle cx="77" cy="37" r="5.500" fill="#ffe27a"/><circle cx="32" cy="42" r="8" fill="#ffc800"/></g>`
+   :`<path d="M14 52V38q0-24 24-24h44q24 0 24 24v14z" fill="${L}"/><path d="M30 15v37M90 15v37" stroke="${B}" stroke-width="7"/>`}
+   <rect x="12" y="50" width="96" height="50" rx="9" fill="${W}"/><path d="M30 50v50M90 50v50" stroke="${B}" stroke-width="7"/><rect x="12" y="50" width="96" height="8" fill="${D}"/>
+   <rect x="48" y="44" width="24" height="27" rx="6" fill="${B}"/><circle cx="60" cy="55" r="4" fill="${D}"/><rect x="58" y="56" width="4" height="8" rx="2" fill="${D}"/></svg>`;}
 const di=(n,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" aria-hidden="true">${DI[n]}</svg>`;
 const WM=`${MARK()}<span class="wm">Dyslective</span>`;
 function dside(){
   const on=S.sv==="read"?"library":S.sv;
-  return `<aside class="dside"><div class="wmw">${WM}</div><nav>${[["home","Learn","learn"],["library","Library","library"],["progress","Progress","progress"],["tools","Tools","tools"]].map(n=>`<button class="dnv" data-act="sv" data-t="${n[0]}" aria-current="${n[0]===on}">${di(n[2],30)}<span>${n[1]}</span></button>`).join("")}</nav>
+  return `<aside class="dside"><div class="wmw">${WM}</div><nav>${[["home","Learn","learn"],["library","Library","library"],["quests","Quests","quests"],["progress","Progress","progress"],["tools","Tools","tools"]].map(n=>`<button class="dnv" data-act="sv" data-t="${n[0]}" aria-current="${n[0]===on}" aria-label="${n[1]}">${di(n[2],30)}<span>${n[1]}</span></button>`).join("")}</nav>
    <div class="dme">${av("MT","#c0634b")}<div><b>Maya</b><span>Ms. Lee · Period 3</span></div></div></aside>`;
 }
 function statsRow(){return `<div class="dstats"><span class="ds" title="Day streak">${di("flame",26)}<b style="color:#ff9600">${S.streak}</b></span><span class="ds" title="XP">${di("bolt",26)}<b style="color:#ffc800">${S.xp.toLocaleString("en-US")}</b></span><span class="ds" title="Gems">${di("gem",26)}<b style="color:#49c0f8">${S.gems}</b></span></div>`;}
+const QST=()=>[["bolt","Practice for 10 minutes",S.mins,10],["target","Get 3 answers right in a row",Math.min(3,S.best),3],["library","Read one story",1,1]];
+const questRows=()=>QST().map(x=>`<div class="quest">${di(x[0],34)}<div class="qb"><b>${x[1]}</b><div class="qbar"><div class="gbar"><i style="width:${x[2]/x[3]*100}%"></i><span>${x[2]} / ${x[3]}</span></div>${x[2]>=x[3]?`<span class="qdone">${di("check",14)}</span>`:chestArt("shut",30)}</div></div></div>`).join("");
+const BADGES=()=>[["flame","#ff9600",S.streak>=7,"Week strong","7-day streak"],["book","#1cb0f6",true,"Bookworm","Read 5 stories"],["star","#ce82ff",S.right===P.length,"Perfect run","No misses in a lesson"],["bolt","#ffc800",true,"1,000 XP","Total XP earned"],["target","#58cc02",S.best>=5,"On fire","5 right in a row"],["trophy","#ff7a59",false,"Finisher","Complete week 8"]];
+function questsHtml(){const n=13+(S.practiced?1:0);
+  return `<div class="qhero"><div><span class="qk">This month</span><h1>Keep Dex reading</h1><p>Practice on 20 days to earn the month badge.</p><div class="gbar"><i style="width:${n/20*100}%"></i><span>${n} / 20 days</span></div></div>${dex("read",132)}</div>
+   <div class="dh qh"><h3>Daily quests</h3><span>${QST().filter(x=>x[2]>=x[3]).length} of 3 done</span></div><div class="dcard">${questRows()}</div>
+   <div class="dh qh"><h3>Badges</h3><span>${BADGES().filter(b=>b[2]).length} of 6</span></div><div class="badges">${BADGES().map(b=>`<div class="bdg ${b[2]?"":"off"}"><span class="bi" style="--c:${b[1]}">${di(b[0],34)}</span><b>${b[3]}</b><small>${b[4]}</small></div>`).join("")}</div>
+   <p class="qnote">${ic("shield","s14")}Only you see your badges. There’s no class ranking.</p>`;}
+function chestScreen(){return `<div class="lesson dk"><div class="lbody done chestscr"><div class="burst">${chestArt("open",210)}</div><h1 class="lc">You earned 20 gems!</h1><p class="dp">That’s your reward for finishing today’s practice.</p><div class="gemline">${di("gem",34)}<b data-cu>${S.gems}</b></div></div>
+   <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" id="lcont" data-act="chestdone">Continue</button></div></div></div>`;}
+function guide(){openModal(`<div class="mb gb"><div class="gbh">${dex("read",96)}<div><h2>Spelling patterns</h2><p>Tricks for the words in this unit</p></div></div>${[["lib<u>rar</u>y","Say all three parts: li · brar · y."],["be<u>lie</u>ve","Never be<u>lie</u>ve a <u>lie</u>."],["sep<u>a rat</u>e","There’s <u>a rat</u> in separate."],["ne<u>c</u>e<u>ss</u>ary","One collar, two sleeves: one c, two s’s."]].map(g=>`<div class="gr"><b>${g[0]}</b><span>${g[1]}</span></div>`).join("")}<button class="btn lg grn" data-act="close" style="width:100%;margin-top:18px">Got it</button></div>`);}
 function dright(){
   const d=S.practiced;
-  const q=[["bolt","Practice for 10 minutes",S.mins,10],["target","Get 3 answers right in a row",d?3:1,3],["library","Read one story",1,1]];
   return `<aside class="dright">${statsRow()}
-   <div class="dcard"><div class="dh"><h3>Daily quests</h3><button class="lnk" data-act="sv" data-t="progress">View all</button></div>
-    ${q.map(x=>`<div class="quest">${di(x[0],34)}<div class="qb"><b>${x[1]}</b><div class="qbar"><div class="gbar"><i style="width:${x[2]/x[3]*100}%"></i><span>${x[2]} / ${x[3]}</span></div>${x[2]>=x[3]?`<span class="qdone">${di("check",14)}</span>`:""}</div></div></div>`).join("")}</div>
+   ${S.sv==="quests"?"":`<div class="dcard"><div class="dh"><h3>Daily quests</h3><button class="lnk" data-act="sv" data-t="quests">View all</button></div>
+    ${questRows()}</div>`}
    <div class="dcard"><div class="dh"><h3>${S.streak} day streak</h3>${di("flame",26)}</div><div class="dweek">${["M","T","W","T","F"].map((x,i)=>{const did=i<3||(d&&i===3);return `<div><span class="${did?"y":i===(d?4:3)?"t":""} ${d&&i===3?"just":""}">${did?di("check",14):""}</span>${x}</div>`;}).join("")}</div><p class="dsub">${d?"Streak extended. See you tomorrow.":"Practice today to keep your streak going."}</p></div>
    <div class="dcard"><div class="dh"><h3>Your skills</h3></div>
     ${[["Spelling patterns",d?52:46,"#ff9600"],["Decoding",58,"#1cb0f6"],["Reading fluency",68,"#58cc02"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span>${x[1]}%</span></div><div class="gbar sm"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("")}</div>
@@ -1794,25 +1894,27 @@ function artBtn(a){return `<button class="article" data-act="open" data-id="${a.
 function popHtml(i,n,st){
   if(st==="cur") return `<div class="pop"><b>${n[2]}</b><span>Lesson 4 of 8 · ${10-S.mins} minutes left today</span><button class="btn popb" data-act="pstart">Continue +15 XP</button></div>`;
   if(st==="done") return `<div class="pop"><b>${n[2]}</b><span>${n[3]?"You read this story on Tuesday":"Lesson complete · 100% accuracy"}</span><button class="btn popb" data-act="${n[3]?"open":"pstart"}" data-id="${n[3]||""}">${n[3]?"Read again":"Practice +5 XP"}</button></div>`;
-  return `<div class="pop lockd"><b>${n[2]}</b><span>${n[1]==="chest"?"Finish the 2 lessons above to open this reward.":n[1]==="trophy"?"Unlocks after week 8. Your teacher reviews your progress here.":"Complete every lesson above to unlock this."}</span><button class="btn popb" disabled>Locked</button></div>`;
+  return `<div class="pop lockd"><b>${n[2]}</b><span>${n[1]==="chest"?(S.chest?"You opened this one today.":"Finish today’s lesson to open this reward."):n[1]==="trophy"?"Unlocks after week 8. Your teacher reviews your progress here.":"Complete every lesson above to unlock this."}</span><button class="btn popb" disabled>${n[1]==="chest"&&S.chest?"Opened":"Locked"}</button></div>`;
 }
-const NODES=[["done","check","Sound it out"],["done","check","Vowel teams"],["done","book","Story: Esports practice","esports"],["cur","star","Spelling patterns"],["lock","star","Silent letters"],["lock","chest","Reward chest"],["lock","star","Prefixes"],["lock","trophy","Week 8 check-in"]];
+const NODES=[["done","check","Sound it out"],["done","check","Vowel teams"],["done","book","Story: Esports practice","esports"],["cur","star","Spelling patterns"],["lock","chest","Reward chest"],["lock","star","Silent letters"],["lock","star","Prefixes"],["lock","trophy","Week 8 check-in"]];
 const OFF=[0,-48,-72,-48,0,48,72,48];
 function pathHtml(){
   const d=S.practiced;
-  return `<div class="unit"><div><div class="uk">Section 1, Unit 2 · Week 6 of 8</div><div class="ut">Spelling patterns</div></div><button class="ubtn" data-act="sv" data-t="tools">${ic("book","s18")}Guidebook</button></div>
-   <div class="path">${NODES.map((n,i)=>{let st=n[0]; if(d&&i===3)st="done"; if(d&&i===4)st="cur2";
-     const cur=st==="cur", open=S.pop===i, ps=st==="cur2"?"lock":st;
+  return `<div class="unit"><div><div class="uk">Section 1, Unit 2 · Week 6 of 8</div><div class="ut">Spelling patterns</div></div><button class="ubtn" data-act="guide">${ic("book","s18")}<span>Guidebook</span></button></div>
+   <div class="path">${NODES.map((n,i)=>{let st=n[0]; if(d&&i===3)st="done"; const ch=n[1]==="chest"?(S.chest?"open":d?"ready":"shut"):""; if(ch==="ready")st="gift"; else if(ch==="open")st="got"; if(d&&i===5)st="cur2";
+     const cur=st==="cur", open=S.pop===i, ps=st==="cur"||st==="done"?st:"lock";
      const icn=st==="done"&&n[1]==="star"?"check":n[1];
      return `<div class="node ${st} ${open?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!open?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#58cc02" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
-      <button class="nb" data-act="npop" data-i="${i}" aria-label="${n[2]}">${di(icn,34)}</button>${open?popHtml(i,n,ps):""}</div>`;}).join("")}</div>
+      ${ch==="ready"?`<div class="start gold">Open</div>`:""}${i===2?`<div class="buddy r">${dex(d?"happy":"wave",128)}</div>`:i===6?`<div class="buddy l">${dex("read",120)}</div>`:""}<button class="nb ${ch?"cb":""}" data-act="${ch==="ready"?"chest":"npop"}" data-i="${i}" aria-label="${n[2]}">${ch?chestArt(ch,88):di(icn,34)}</button>${open?popHtml(i,n,ps):""}</div>`;}).join("")}</div>
    <div class="usep"><span>Unit 3 · Reading fluency</span></div>
    <div class="path dim">${[["lock","star","Long vowels"],["lock","book","Story: The science of sleep"],["lock","star","Reading with expression"]].map((n,i)=>`<div class="node lock ${S.pop===10+i?"open":""}" style="transform:translateX(${[0,-48,-72][i]}px)"><button class="nb" data-act="npop" data-i="${10+i}">${di(n[1],34)}</button>${S.pop===10+i?popHtml(10+i,n,"lock"):""}</div>`).join("")}</div>`;
 }
 function renderStudentApp(){
   const d=S.practiced; let m="", right=true;
   if(S.sv==="practice"||S.sv==="lessondone"||S.sv==="streak") return lessonHtml();
+  if(S.sv==="chest") return chestScreen();
   if(S.sv==="home"){ m=pathHtml(); }
+  else if(S.sv==="quests"){ m=questsHtml(); }
   else if(S.sv==="library"){
     m=`<h1 class="dh1">Library</h1><p class="dp">Short reads on things you care about. Every one can be read aloud.</p>
      <div class="grid" style="gap:12px;margin-top:18px">${ARTS.map(artBtn).join("")}</div>`;
@@ -1833,7 +1935,7 @@ function renderStudentApp(){
      <div class="dcard" style="padding:4px 18px;margin-top:18px">${[["vol","Read aloud","Hear any text out loud, at your speed","aloud",null],["scan","Line focus","Highlights one line at a time","focus",S.focus],["spread","Letter and line spacing","More room between letters and lines","space",S.spaced],["type","Bigger text","Larger letters for long readings","bigtxt",S.big]].map(t=>`<div class="tool"><span class="ti">${ic(t[0],"s20")}</span><div><b>${t[1]}</b><span>${t[2]}</span></div>${t[4]===null?`<button class="btn sec sm" data-act="${t[3]}">Try it</button>`:`<button class="sw" data-act="${t[3]}" aria-pressed="${t[4]}" aria-label="${t[1]}"></button>`}</div>`).join("")}</div>
      <div style="margin-top:18px"><button class="btn lg" data-act="open" data-id="esports">Try them on a passage</button></div>`;
   }
-  return `<div class="duo dk ${right?"":"noright"}">${dside()}<main class="dmain enterw">${m}</main>${right?dright():""}</div>`;
+  return `<div class="duo dk ${right?"":"noright"}">${dside()}<main class="dmain enterw"><div class="mstats">${statsRow()}</div>${m}</main>${right?dright():""}</div>`;
 }
 /* lesson (Duolingo-style practice) */
 function chime(ok){if(SILENT)return;try{const ac=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());ac.resume&&ac.resume();const t=ac.currentTime;
@@ -1842,7 +1944,7 @@ function lessonHtml(){
   if(S.sv==="streak") return streakHtml();
   if(S.sv==="lessondone"){
     const acc=Math.round(S.right/P.length*100);
-    return `<div class="lesson dk"><div class="lbody done"><div class="medal">${di("bolt",64)}</div><h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect run. That spelling pattern is sticking.":`${S.right} of ${P.length} right. The ones you missed come back next lesson.`}</p>
+    return `<div class="lesson dk"><div class="lbody done"><div class="cheer">${dex("happy",190)}<div class="sparks on">${"<i></i>".repeat(8)}</div></div><h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect run! That spelling pattern is sticking.":`${S.right} of ${P.length} right. The ones you missed come back next lesson.`}</p>
      <div class="lstats"><div class="ls y"><span>Total XP</span><b>${di("bolt",22)}<span data-cu>${15+S.right*2}</span></b></div><div class="ls b"><span>Today</span><b>${ic("clock","s18")}10 min</b></div><div class="ls g"><span>Accuracy</span><b>${di("target",22)}<span data-cu>${acc}</span>%</b></div></div></div>
      <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" data-act="ldone">Continue</button></div></div></div>`;
   }
@@ -1852,7 +1954,8 @@ function lessonHtml(){
   const foot=chk==null?`<div class="lfoot"><div class="lfi"><button class="btn lg sec" data-act="pskip">Skip</button>${it.k==="pairs"?`<span class="phint">Tap a word on the left, then its match</span>`:`<button class="btn lg" id="lcheck" data-act="pcheck" ${ready?"":"disabled"}>Check</button>`}</div></div>`
     :`<div class="lfoot ${chk?"ok":"bad"}"><div class="lfi"><div class="lres"><span class="lic">${chk?di("check",30):ic("x","s24")}</span><div><b>${chk?good:"Correct answer:"}</b>${chk?(it.k==="build"?`<span>${it.word}</span>`:""):`<span>${it.k==="mc"?it.o[it.a]:it.word||""}</span>`}</div></div><button class="btn lg ${chk?"":"red"}" id="lcont" data-act="pcont">Continue</button></div></div>`;
   let body="";
-  const prompt=it.b?`<div class="sayrow"><div class="bubble speak quiet"><span>${it.b.replace("____",it.k==="build"&&S.tiles.length?`<u class="fill">${S.tiles.map(i=>it.tiles[i]).join("")}</u>`:'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></div></div>`:"";
+  const mood=chk==null?"think":chk?"happy":"oops", react=chk==null?"":chk?"jump":"nod";
+  const prompt=it.b?`<div class="sayrow talk"><div class="talker ${react}">${dex(mood,124)}</div><div class="bubble speak quiet"><span>${it.b.replace("____",it.k==="build"&&S.tiles.length?`<u class="fill">${S.tiles.map(i=>it.tiles[i]).join("")}</u>`:'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></div></div>`:"";
   if(it.k==="mc"){
     body=prompt+`<div class="lopts">${it.o.map((t,i)=>{const cls=chk==null?"":i===it.a?"ok":i===S.pick?"no":"";return `<button class="opt ${cls}" data-act="psel" data-i="${i}" aria-pressed="${S.pick===i}" ${chk!=null?"disabled":""}><span class="k">${i+1}</span><span>${t}</span></button>`;}).join("")}</div>`;
   } else if(it.k==="build"){
@@ -1864,7 +1967,7 @@ function lessonHtml(){
      <div>${it.right.map((w,i)=>{const owner=it.pairs.find(p=>p[1]===w)[0],dn=S.pdone.includes(owner);return `<button class="tile pr ${dn?"done":""} ${S.pbad&&S.pbad[1]===w?"bad":""}" data-act="prr" data-w="${w}" ${dn?"disabled":""}><span class="k">${i+5}</span>${w}</button>`;}).join("")}</div></div>`;
   }
   return `<div class="lesson dk"><div class="ltop"><button class="lx" data-act="quit" aria-label="Quit lesson">${ic("x","s24")}</button><div class="lprog"><i style="width:${(S.pr+(chk!=null?1:0))/P.length*100}%"></i></div><span class="lstreak">${di("flame",24)}<b>${S.streak}</b></span></div>
-   <div class="lbody">${S.combo>=2&&chk?`<div class="combo">${di("flame",18)}${S.combo} in a row!</div>`:""}<div class="ltag">${{mc:"Spelling patterns",build:"Word building",pairs:"Vowel teams"}[it.k]} · ${S.pr+1} of ${P.length}</div><h1 class="lq">${it.t}</h1>${body}</div>${foot}</div>`;
+   <div class="lbody">${chk?`<div class="sparks">${"<i></i>".repeat(8)}</div>`:""}${S.combo>=2&&chk?`<div class="combo">${di("flame",18)}${S.combo} in a row!</div>`:""}<div class="ltag">${{mc:"Spelling patterns",build:"Word building",pairs:"Vowel teams"}[it.k]} · ${S.pr+1} of ${P.length}</div><h1 class="lq">${it.t}</h1>${body}</div>${foot}</div>`;
 }
 function streakHtml(){
   const days=["M","T","W","T","F"];
@@ -1916,7 +2019,7 @@ function rcClock(){const t=((S.t1||performance.now())-S.t0)/1000*(S.speed||1);re
 function renderCheck(){
   let c="";
   if(S.sv==="checkintro"){
-    c=`<div class="st-hd"><div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3"}</div>
+    c=`<div class="st-hd ${TEST?"":"hi"}">${TEST?"":`<div class="hidex">${dex("wave",132)}</div>`}<div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3"}</div>
      <h2>${TEST?"Hi there.":"Hey Maya."} This takes about 12 minutes.</h2><p>It shows your teacher the best way to help you read. It isn’t graded, and you won’t see a score.</p></div>
      <div class="st-bd"><div class="parts">${PARTS.map((p,i)=>`<div><i>${i+1}</i><div><b>${p.name}</b><span>${p.sub}</span></div><em>${p.min} min</em></div>`).join("")}</div>
       ${SILENT?"":`<div class="devs"><div class="dev"><span class="di">${ic("head","s20")}</span><div><b>Headphones</b><span>Every question is read out loud</span></div>${S.snd?`<span class="ok">${ic("check","s14")}Working</span>`:`<button class="btn sec sm" data-act="testsnd">Test sound</button>`}</div>
@@ -1924,7 +2027,7 @@ function renderCheck(){
      <div class="st-ft"><span class="hint">${ic("shield","s14")}No sound needed · only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
   } else if(S.sv==="check"){ c=rcView(); }
   else if(S.sv==="partdone"){const p=PARTS[S.cp-1],q=PARTS[S.cp];
-    c=`<div class="pdone"><div class="pdk">${ic("check")}</div><div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice listening.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
+    c=`<div class="pdone">${TEST?`<div class="pdk">${ic("check")}</div>`:`<div class="cheer" style="width:130px">${dex("happy",130)}</div>`}<div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice work.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
      <div class="pnext"><span>Up next</span><div><b>${q.name}</b><em>${q.sub} · about ${q.min} min</em></div></div></div>
      <div class="st-ft"><span class="hint">${ic("kb","s14")}Press Enter to keep going</span><button class="btn lg" id="qnext" data-act="partnext">Keep going ${ic("arr")}</button></div>`;}
   else if(S.sv==="checkdone"){
@@ -2192,6 +2295,7 @@ const A={
    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="dyslective-test-results.csv";a.click();},
  npop:d=>{const i=+d.i;S.pop=S.pop===i?false:i;render();},
  quit:()=>openModal(`<div class="mb qm"><h2>Quit this lesson?</h2><p>You’ll lose the progress you made in this lesson.</p><button class="btn lg" data-act="close" style="width:100%">Keep going</button><button class="btn gh lg redt" data-act="quitok" style="width:100%;margin-top:8px">Quit</button></div>`),
+ chest:()=>{S.chest=true;S.gems+=20;S.pop=false;S.sv="chest";render();confetti();}, chestdone:()=>{S.sv="home";render();}, guide:()=>guide(),
  quitok:()=>{closeModal();hush();S.sv="home";S.pop=false;render();},
  pstart:()=>{S.pop=false;S.sv="practice";S.pr=0;S.pick=null;S.chk=null;S.right=0;S.tiles=[];S.pm=null;S.pdone=[];S.pbad=null;S.combo=0;render();},
  psel:(d,b)=>{if(S.chk!=null)return;S.pick=+d.i;$$('[data-act="psel"]').forEach(x=>x.setAttribute("aria-pressed",x===b));const c=$("#lcheck");if(c)c.disabled=false;},
@@ -2199,12 +2303,12 @@ const A={
  tout:d=>{if(S.chk!=null)return;S.tiles.splice(+d.k,1);render();},
  pl:d=>{if(S.chk!=null)return;S.pbad=null;S.pm=S.pm===d.w?null:d.w;render();},
  prr:d=>{if(S.chk!=null||!S.pm)return;const it=P[S.pr],ok=it.pairs.some(p=>p[0]===S.pm&&p[1]===d.w);
-   if(ok){S.pdone.push(S.pm);S.pm=null;S.pbad=null;if(S.pdone.length===it.pairs.length){S.chk=true;S.right++;S.combo++;chime(true);} render();}
+   if(ok){S.pdone.push(S.pm);S.pm=null;S.pbad=null;if(S.pdone.length===it.pairs.length){S.chk=true;S.right++;S.combo++;S.best=Math.max(S.best,S.combo);chime(true);} render();}
    else{S.pbad=[S.pm,d.w];S.pm=null;chime(false);render();setTimeout(()=>{if(S.pbad){S.pbad=null;render();}},600);}},
  pcheck:()=>{const it=P[S.pr];if(S.chk!=null)return;
    if(it.k==="mc"){if(S.pick==null)return;S.chk=S.pick===it.a;}
    else if(it.k==="build"){if(!S.tiles.length)return;S.chk=S.tiles.map(i=>it.tiles[i]).join("")===it.word;}
-   if(S.chk){S.right++;S.combo++;}else S.combo=0; chime(S.chk);render();},
+   if(S.chk){S.right++;S.combo++;S.best=Math.max(S.best,S.combo);}else S.combo=0; chime(S.chk);render();},
  pskip:()=>{S.pick=-1;S.chk=false;S.combo=0;chime(false);render();},
  pcont:()=>{S.pr++;S.pick=null;S.chk=null;S.tiles=[];S.pm=null;S.pdone=[];S.pbad=null;if(S.pr>=P.length){S.sv="lessondone";render();confetti();}else render();},
  ldone:()=>{if(!S.practiced){S.streak++;S.practiced=true;S.xp+=15+S.right*2;S.mins=10;S.sv="streak";render();}else{S.sv="home";render();}},
@@ -2251,7 +2355,7 @@ document.addEventListener("keydown",e=>{
     }
     return;
   }
-  if(S.view==="student"&&["practice","lessondone","streak"].includes(S.sv)){
+  if(S.view==="student"&&["practice","lessondone","streak","chest"].includes(S.sv)){
     if(e.key==="Enter"){e.preventDefault();const b=$("#lcont")||$("#lcheck:not([disabled])")||$('[data-act="ldone"]')||$('[data-act="sdone"]');if(b)b.click();return;}
     if(S.sv!=="practice"||S.chk!=null)return; const it=P[S.pr],n=+e.key;
     if(it.k==="mc"&&n>=1&&n<=it.o.length){const o=$$('[data-act="psel"]')[n-1];if(o)o.click();}
