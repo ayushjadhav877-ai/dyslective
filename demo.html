@@ -579,6 +579,11 @@ body.nobar .as-top{top:0}
   .tour{left:12px;right:12px;width:auto;bottom:12px}
   .skr{grid-template-columns:1fr 80px}.skr .bar{grid-column:1/-1;grid-row:2}
 }
+@media (max-width:600px){
+  .dbar{gap:8px;padding:0 8px}.dbar .lg .wm,.dbar kbd{display:none}.dbar .views{margin:0}.dbar .views button{padding:4px 9px}
+  .dbar .acts{margin-left:auto;gap:2px}.dbar .db{font-size:0;padding:6px 7px}.dbar .db svg{font-size:12.5px}
+  .app{grid-template-columns:minmax(0,1fr)}.mw,.sb{min-width:0}.as.dk .st-ft{padding:14px 16px 18px;gap:8px}.as.dk .st-ft .hint{display:none}.as.dk .st-ft .btn{margin:0;width:100%;min-width:0}body:has(.st-ft) .tour,body:has(.lfoot) .tour{bottom:96px}.tour p{font-size:12.5px;padding-bottom:8px}.tour .x2{display:none}.sb{padding:6px 8px;flex-wrap:nowrap}.sb .brand{display:none}.sb nav{display:flex;gap:4px;overflow-x:auto;width:100%;scrollbar-width:none}.sb .nv{white-space:nowrap;flex:0 0 auto;margin:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.dbar,.tour,.sb,.top{display:none}.app{display:block}}
 .feed{padding:6px 10px}
@@ -1253,6 +1258,8 @@ body.dkbody{background:#131f24}
 .as.dk .rd.silent{font-size:22px;line-height:1.8;transition:filter .3s,color .3s}
 .as.dk .rd.silent.hide{filter:blur(7px);color:#52656d;user-select:none}
 
+@media (max-width:1180px){body .dk.duo{grid-template-columns:72px minmax(0,1fr) 290px}body .dk.duo.noright{grid-template-columns:72px minmax(0,1fr)}}
+@media (max-width:900px){body .dk.duo,body .dk.duo.noright{grid-template-columns:minmax(0,1fr)}body .dk .dside{padding:8px 12px;border-right:0;border-bottom:2px solid #37464f;overflow-x:auto}body .dk .dright{padding:16px}}
 </style>
 </head>
 <body>
