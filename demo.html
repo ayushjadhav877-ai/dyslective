@@ -1336,10 +1336,25 @@ body.dkbody{background:#131f24}
 @media (max-width:760px){.app .page{padding-top:18px;gap:16px}.app .grid.g3:not(#tutors){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.app .grid.g3 .stat{padding:14px 12px}.app .grid.g3 .stat .v{font-size:30px}.app .grid.g3 .stat .v small{font-size:13px;margin-left:2px}.app .grid.g3 .stat .l{font-size:13.5px;line-height:1.25}.app .grid.g3 .stat .d{font-size:12.5px}.app .callout{flex-wrap:wrap}.app .callout .acts{margin-left:0}.app .ph h1{font-size:24px;flex-wrap:wrap}.app .nv{padding:8px 12px}.app .t td,.app .t th{padding-left:10px;padding-right:8px}.app .t td:first-child,.app .t th:first-child{padding-left:16px}.app .t{font-size:14.5px}.app .hb{padding:22px}.app .card .bd{padding:16px}.app .card .hd{padding:16px 16px 0}}
 .qhero .qart{flex:none!important;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.22);color:#ffc800}
 .gart{width:64px;height:64px;border-radius:18px;background:#58cc02;color:#fff;display:grid;place-items:center;flex:none}.gart svg{width:32px;height:32px}
+/* graphs */
+.app .stat{position:relative}.viz{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
+.viz svg{width:78px;height:78px;display:block;transform:rotate(-90deg)}.viz circle{fill:none;stroke-width:8}.viz .tr{stroke:#e9eef3}.viz .on{stroke:var(--brand);stroke-linecap:round}.viz.red .on{stroke:var(--red-bar)}
+.viz>span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--ink)}
+.viz.segs{display:grid;grid-template-columns:30px 30px;gap:5px}.viz.segs i{height:30px;border-radius:7px;background:#e9eef3}.viz.segs i.on{background:var(--brand)}
+.viz.days{display:flex;gap:4px}.viz.days i{width:25px;height:44px;border-radius:7px;background:#e9eef3;color:var(--mut);font-style:normal;font-size:12.5px;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}.viz.days i.on{background:var(--brand);color:#fff}
+.cols{display:flex;gap:18px;padding-top:26px}.cg{flex:1;min-width:0;text-align:center}.cb{height:var(--h);display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid #cfd7df}
+.c{width:38px;border-radius:5px 5px 0 0;background:var(--brand);position:relative;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.3,1)}.c.was{background:#b9c5d1}.cols.bad .c.now{background:var(--red-bar)}
+@keyframes grow{from{transform:scaleY(0)}}
+.c b{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font-size:14.5px;font-weight:650;color:var(--ink);white-space:nowrap}.c.was b{color:var(--mut);font-weight:500}
+.cg>span{display:block;margin-top:9px;font-size:14.5px;line-height:1.25;color:var(--ink-2)}.cg:hover .c{filter:brightness(1.12)}
+.clg .k0{background:#b9c5d1!important}.clg .k1{background:var(--brand)!important}.clg .k1.bad{background:var(--red-bar)!important}
+.stackb{display:flex;gap:2px;height:22px;margin:18px 0 8px}.stackb i{background:var(--brand);border-radius:5px 0 0 5px}.stackb i.b{background:var(--sky);border-radius:0 5px 5px 0}.stackk .kv span{display:flex;align-items:center;gap:9px}.stackk .kv span i{width:11px;height:11px;border-radius:3px;background:var(--brand)}.stackk .kv span i.b{background:var(--sky)}
+@media (max-width:1180px) and (min-width:761px){.app .stat .viz{right:14px}.viz svg{width:62px;height:62px}.viz.days i{width:19px}.viz.segs{grid-template-columns:24px 24px}.viz.segs i{height:24px}}
+@media (max-width:760px){.app .stat .viz{position:relative;right:auto;top:auto;transform:none;margin-top:12px;width:max-content;max-width:100%}.app .g4 .stat .viz{display:none}.viz svg{width:60px;height:60px}.viz>span{font-size:13px}.viz.days{gap:2px}.viz.days i{width:15px;height:32px;font-size:10.5px;border-radius:4px;padding-bottom:3px}.viz.segs{grid-template-columns:26px 26px}.viz.segs i{height:26px}.cols{gap:8px}.c{width:29px}.c b{font-size:12.5px}.cg>span{font-size:12.5px}.app .chart text{font-size:21px}}
 /* tour sits in the empty part of the side menu, so it never covers the page */
 @media (min-width:1181px) and (min-height:680px){body:has(.app) .tour,body:has(.dside) .tour{left:12px;right:auto;bottom:84px;width:220px}body:has(.app) .tour .dots,body:has(.dside) .tour .dots{display:none}}
 .skr .v.same{color:var(--mut)}
-@media (min-width:1101px){.app .grid.g-73:has(.skr){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1101px){.app .grid.g-73:has(.cols .was){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.app .ptable th:nth-child(3),.app .ptable td:nth-child(3){display:none}.app .hb~.grid .t th:nth-child(2),.app .hb~.grid .t td:nth-child(2){display:none}.app .hb h1{font-size:26px}}
 .dk .node.gift,.dk .node.got{margin-top:34px}
 @media (min-width:901px) and (max-width:1180px){body .dk .dside{padding:20px 8px}body .dk .dnv{padding:11px 0;gap:0;justify-content:center}body .dk .dnv svg{flex:none}body .dk .dme{padding:8px 0;border:0}}
@@ -1591,6 +1606,15 @@ const stPill=s=>s.pending?pill(s.pending,"gry"):pill(s.label,s.st);
 const riskPill=s=>{const d=detail(s);return pill(d.risk[0],d.risk[1]);};
 function stat(l,v,d,extra){return `<div class="card stat"><div class="l">${l}</div><div class="v" data-cu>${v}</div>${d?`<div class="d">${d}</div>`:""}${extra||""}</div>`;}
 function disc(){return `<div class="disc"><span>${ic("shield","s14")}A screening, not a diagnosis. Results guide practice and referrals.</span><span>Aligned to the Texas Dyslexia Handbook (2024)</span></div>`;}
+/* small graphs for the number cards */
+function ringV(pct,tone){const c=2*Math.PI*27,on=Math.max(0,Math.min(100,pct))/100*c;return `<div class="viz ${tone||""}" aria-hidden="true"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" class="tr"/><circle cx="34" cy="34" r="27" class="on" stroke-dasharray="${on} ${c}"/></svg><span>${Math.round(pct)}%</span></div>`;}
+const segV=(n,of,tone)=>`<div class="viz segs ${tone||""}" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
+const daysV=n=>`<div class="viz days" aria-hidden="true">${["M","T","W","T","F"].map((d,i)=>`<i class="${i<n?"on":""}">${d}</i>`).join("")}</div>`;
+/* column chart. groups: [label, [values], tooltip] */
+function cols(groups,o){o=o||{};const max=o.max||100;
+  return `${o.legend?`<div class="legend clg"><span><i class="k0"></i>${o.legend[0]}</span><span><i class="k1 ${o.tone||""}"></i>${o.legend[1]}</span></div>`:""}<div class="cols ${o.tone||""}" style="--h:${o.h||190}px" role="img" aria-label="${esc(o.aria||"")}">${groups.map(g=>`<div class="cg" title="${esc(g[2]||"")}"><div class="cb">${g[1].map((v,i)=>`<div class="c ${g[1].length>1&&i===0?"was":"now"}" style="height:${v/max*100}%"><b>${v}${o.unit||""}</b></div>`).join("")}</div><span>${g[0]}</span></div>`).join("")}</div>`;}
+function skillCols(s,plain){const N=plain?{pho:"Hearing sounds",dec:"Sounding out words",spe:"Spelling",flu:"Reading smoothly"}:{pho:"Phonemic awareness",dec:"Decoding",spe:"Spelling",flu:"Fluency"};
+  return cols(SKO.map(k=>[N[k],s.sk[k],`${N[k]}: ${s.sk[k][0]}% in October, ${s.sk[k][1]}% now`]),{unit:"%",h:200,tone:s.st==="red"?"bad":"",legend:["October check","Now"],aria:"Skill scores in October and now: "+SKO.map(k=>`${N[k]} ${s.sk[k][0]} to ${s.sk[k][1]} percent`).join(", ")});}
 function skillRows(s,plain){
   return `<div class="legend" style="margin-bottom:6px"><span><i style="background:#d6dce3"></i>At screening, Oct 14</span><span><i style="background:var(--brand)"></i>Now</span></div>`+
   SKO.map(k=>{const v=s.sk[k],d=v[1]-v[0],up=d>=5||v[1]>=75;return `<div class="skr"><div class="n">${plain?SK[k][1]:SK[k][0]}${plain?"":`<small>${SK[k][1]}</small>`}</div>
@@ -1626,9 +1650,13 @@ function renderTeacher(){
     m=`<div class="hb"><div class="hbt"><h1>Good morning, Ms. Lee!</h1><p>Three students need you today.</p>
       <div class="acts"><button class="btn" data-act="launch">Start a risk check</button><button class="btn sec" data-act="tstu" data-id="sam">See Sam’s progress</button></div></div></div>
      <div class="grid g3">
-      ${stat("Students checked",`900`,`Every student in grades 6–8`)}
-      ${stat("Flagged for help","72",`8% of students`)}
-      ${stat("Practicing now","43",`60% of flagged students`)}
+      ${stat("Students checked",`900`,`Every student in grades 6–8`,ringV(100))}
+      ${stat("Flagged for help","72",`8% of students`,ringV(8,"red"))}
+      ${stat("Practicing now","43",`60% of flagged students`,ringV(60))}
+     </div>
+     <div class="grid g-73">
+      <div class="card"><div class="hd"><h3>Practice is climbing</h3><span class="meta">Average minutes per student, each week</span></div><div class="bd">${lineChart([24,29,33,36,39,41],{n:8,max:60,goal:50,h:215,xl:["W1","W2","W3","W4","W5","W6"],aria:"Average weekly practice minutes, rising from 24 to 41"})}</div></div>
+      <div class="card"><div class="hd"><h3>Flagged by grade</h3><span class="meta">72 students</span></div><div class="bd">${cols([["Grade 6",[26],"Grade 6: 26 of 300 students"],["Grade 7",[22],"Grade 7: 22 of 300 students"],["Grade 8",[24],"Grade 8: 24 of 300 students"]],{max:30,h:170,aria:"Flagged students: grade 6, 26; grade 7, 22; grade 8, 24"})}</div></div>
      </div>
      <div class="grid g-73">
       <div class="card"><div class="hd"><h3>Needs your attention</h3><button class="link" data-act="tv" data-t="students">All students ${ic("arr","s14")}</button></div>
@@ -1637,7 +1665,7 @@ function renderTeacher(){
        </tbody></table></div></div>
       <div class="card"><div class="hd"><h3>Campus plan</h3><span class="badge">2026–27</span></div><div class="bd">
        <div class="big" data-cu>$8,490<small>per year</small></div>
-       <div style="margin-top:14px"><div class="kv"><span>900 checks × $8</span><b>$7,200</b></div><div class="kv"><span>43 practice seats × $30</span><b>$1,290</b></div></div>
+       <div class="stackb" role="img" aria-label="85 percent risk checks, 15 percent practice seats"><i style="flex:7200"></i><i class="b" style="flex:1290"></i></div><div class="stackk"><div class="kv"><span><i></i>900 checks × $8</span><b>$7,200</b></div><div class="kv"><span><i class="b"></i>43 practice seats × $30</span><b>$1,290</b></div></div>
       </div></div>
      </div>`;
   } else if(S.tv==="screening"){
@@ -1645,7 +1673,7 @@ function renderTeacher(){
     const rows=STU.slice().sort((a,b)=>(a.id==="maya"?-1:b.id==="maya"?1:0)||detail(b).fl-detail(a).fl);
     m=`<div class="ph"><div><h1>Screening results</h1><div class="sub">Ms. Lee’s classes · Grade 8 · Fall 2026 window, Oct 6 – Oct 24</div></div>
       <div class="acts"><button class="btn sec" data-act="say" data-msg="Downloaded screening-results.csv">${ic("dl")}Download CSV</button><button class="btn" data-act="launch">${ic("plus")}Start a risk check</button></div></div>
-     <div class="grid g4">${stat("Screened",`132<small>/ 132</small>`,"All three periods finished")}${stat("Flagged",`${STU.length}`,`${(STU.length/132*100).toFixed(1)}% of your students`)}${stat("High risk",`${STU.filter(x=>detail(x).fl>=2).length}`,"2 or more skills below level")}${stat("Median time",`12<small>min</small>`,"Shortest 9 min · longest 16 min")}</div>
+     <div class="grid g4">${stat("Screened",`132<small>/ 132</small>`,"All three periods finished",ringV(100))}${stat("Flagged",`${STU.length}`,`${(STU.length/132*100).toFixed(1)}% of your students`,ringV(STU.length/132*100,"red"))}${stat("High risk",`${STU.filter(x=>detail(x).fl>=2).length}`,"2 or more skills below level")}${stat("Median time",`12<small>min</small>`,"Shortest 9 min · longest 16 min")}</div>
      <div class="card"><div class="tbar"><label class="fsearch">${ic("search","s14")}<input placeholder="Search students" aria-label="Search students" data-filter="1"></label>
        <button class="fbtn on">${ic("filter","s14")}Flagged</button><button class="fbtn">${ic("plus","s14")}Period</button><button class="fbtn">${ic("plus","s14")}Skill</button>
        <div class="push legend"><span><i style="background:#fbe1dd"></i>Below level</span><span><i style="background:#fff0d4"></i>Developing</span><span><i style="background:#e3f4ea"></i>On track</span></div></div>
@@ -1707,13 +1735,13 @@ function renderTeacher(){
       <div class="acts"><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button>
       <button class="btn" data-act="say" data-msg="${bad?"Progress report sent to the campus dyslexia coordinator":"Progress shared with "+first(s)+"’s parent"}">${ic("send")}${bad?"Send to coordinator":"Share with parent"}</button></div></div>
      <div class="grid g3">
-      <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu style="${s.id==="maya"&&S.flash?"color:var(--grn)":""}">${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal 50 min"}</div></div>
-      ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">No change since week 4</span>':'<span class="up">Up since screening</span>')}
-      ${stat("Days active",`${s.days}<small>of 5</small>`,"This school week")}
+      <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu style="${s.id==="maya"&&S.flash?"color:var(--grn)":""}">${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal 50 min"}</div>${ringV(wk(s)/50*100)}</div>
+      ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">No change since week 4</span>':'<span class="up">Up since screening</span>',segV(improving(s),4,bad?"red":""))}
+      ${stat("Days active",`${s.days}<small>of 5</small>`,"This school week",daysV(s.days))}
      </div>
      <div class="grid g-73">
-      <div class="card"><div class="hd"><h3>Weekly practice</h3><span class="meta">Minutes per week</span></div><div class="bd">${weekChart(s,300)}</div></div>
-      <div class="card"><div class="hd"><h3>Skills since screening</h3></div><div class="bd">${skillRows(s)}</div></div>
+      <div class="card"><div class="hd"><h3>${bad?`${first(s)} kept practicing`:"Weekly practice"}</h3><span class="meta">Minutes per week</span></div><div class="bd">${weekChart(s,345)}</div></div>
+      <div class="card"><div class="hd"><h3>${bad?"But the scores stayed flat":"Skills since screening"}</h3></div><div class="bd">${skillCols(s)}</div></div>
      </div>
      <div class="callout ${bad?"red":""}">${ic(bad?"warn":"spark","s18")}<div><b>Next step.</b> ${bad?`${first(s)} practiced for 8 weeks and the scores did not move. Practice alone is not enough. Send the progress report to the coordinator for an evaluation referral, and the family will see certified tutor matches.`:"Keep practicing. The week 8 progress report will be ready for the school on Dec 11."}</div></div>`;
   } else if(S.tv==="practice"){
@@ -1751,12 +1779,12 @@ function renderParent(){
       <div class="acts"><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button></div></div>
      <div class="sayrow pban ${bad?"bad":""}"><span class="pbi">${ic(bad?"warn":"trend","s20")}</span>${bubble(bad?`<b>${f} has practiced almost every day for 8 weeks,</b> but his scores haven’t moved. He needs a different kind of help. Here are two next steps.`:`<b>${f} practiced 5 days this week!</b> Her decoding is up 24 points since October. Nothing you need to do right now.`)}</div>
      <div class="grid g3">
-      <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu>${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal is 50 minutes"}</div></div>
-      ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">Scores have not moved</span>':'<span class="up">Up since the October check</span>')}
-      ${stat("Days practiced",`${s.days}<small>of 5</small>`,"This school week")}
+      <div class="card stat"><div class="l">Practice this week</div><div class="v" data-cu>${wk(s)}<small>min</small></div><div class="d">${s.id==="maya"&&S.practiced?'<span class="up">▲ 4 min just now</span>':"Goal is 50 minutes"}</div>${ringV(wk(s)/50*100)}</div>
+      ${stat("Skills improving",`${improving(s)}<small>of 4</small>`,bad?'<span class="dn">Scores have not moved</span>':'<span class="up">Up since the October check</span>',segV(improving(s),4,bad?"red":""))}
+      ${stat("Days practiced",`${s.days}<small>of 5</small>`,"This school week",daysV(s.days))}
      </div>
-     ${bad?"":`<div class="grid g-73"><div class="card"><div class="hd"><h3>Minutes per week</h3><span class="meta">Goal 50</span></div><div class="bd">${weekChart(s,280)}</div></div>
-      <div class="card"><div class="hd"><h3>How each skill is moving</h3></div><div class="bd">${skillRows(s,true)}</div></div></div>`}`;
+     <div class="grid g-73"><div class="card"><div class="hd"><h3>${bad?`${f} kept practicing`:"Practice each week"}</h3><span class="meta">Minutes per week</span></div><div class="bd">${weekChart(s,345)}</div></div>
+      <div class="card"><div class="hd"><h3>${bad?"But the scores stayed flat":"How each skill is moving"}</h3></div><div class="bd">${skillCols(s,true)}</div></div></div>`;
     m+=bad?`<div class="ph" style="margin-top:6px"><div><h2 class="step"><i>1</i>Meet a certified tutor</h2></div></div>
       <div class="grid g3" id="tutors">${TUTORS.map((t,i)=>`<div class="card" style="display:flex;flex-direction:column"><div class="bd" style="display:flex;flex-direction:column;gap:12px;flex:1">
         <div class="who" style="gap:12px">${av(t.ini,t.col,"lg")}<div><b style="font-size:15px;font-weight:600">${t.n}</b><div class="small">${t.cred}</div></div></div>
@@ -1765,7 +1793,7 @@ function renderParent(){
       <div class="card"><div class="bd" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2 class="step"><i>2</i>Ask the school for a free evaluation</h2><span class="mut">A private one costs $1,500 to $5,000. We’ll attach ${f}’s progress report for you.</span></div><button class="btn" data-act="letter" data-id="${s.id}">${ic("file")}Draft the request</button></div></div>`
      :`<div class="next1"><span>What if practice isn’t enough?</span><button class="btn sec sm" data-act="child" data-id="sam">See Sam’s example ${ic("arr","s14")}</button></div>`;
   } else if(S.pv==="skills"){
-    m=`<div class="ph"><div><h1>How each skill is moving</h1><div class="sub">Grey is the score at the October reading check. The color is now.</div></div></div><div class="card"><div class="bd">${skillRows(s,true)}</div></div>
+    m=`<div class="ph"><div><h1>How each skill is moving</h1><div class="sub">Grey is the score at the October reading check. The color is now.</div></div></div><div class="card"><div class="bd">${skillCols(s,true)}</div></div>
      <div class="grid g2">${SKO.map(k=>`<div class="card"><div class="bd"><b>${SK[k][1]}</b><p class="small" style="margin-top:4px">${{pho:"Hearing and changing the separate sounds inside a word.",dec:"Using letter patterns to read words you haven’t seen before.",spe:"Writing words with the right letter patterns.",flu:"Reading at a steady pace without stopping on each word."}[k]}</p></div></div>`).join("")}</div>`;
   } else if(S.pv==="practice"){
     m=`<div class="ph"><div><h1>${f}’s practice</h1><div class="sub">10 minutes a day on a phone or laptop</div></div></div><div class="card"><div class="hd"><h3>Minutes per week</h3></div><div class="bd">${weekChart(s)}</div></div><div class="card"><div class="hd"><h3>8-week plan</h3></div><div class="bd">${timeline(s)}</div></div>`;
