@@ -1263,24 +1263,13 @@ body.dkbody{background:#131f24}
 
 /* game layer */
 .mstats{display:none}
-.dex{overflow:visible;flex:none}
-.dx-eyes{animation:blink 4.6s infinite;transform-origin:63px 54px}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 @keyframes bob{50%{transform:translateY(-5px)}}
-.buddy{position:absolute;top:50%;margin-top:-68px;pointer-events:none}.buddy.r{left:calc(100% + 64px)}.buddy.l{right:calc(100% + 64px)}
-.buddy .dex{animation:bob 3.2s ease-in-out infinite}
 .dk .nb.cb,.dk .node.lock .nb.cb,.dk .node.gift .nb.cb,.dk .node.got .nb.cb{background:none;box-shadow:none;width:92px;height:84px;border-radius:14px}
 .dk .nb.cb svg{width:88px;height:81px}
 .node.gift .nb.cb{animation:wig 1.5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,200,0,.45))}
 @keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg) scale(1.06)}80%{transform:rotate(6deg) scale(1.06)}90%{transform:rotate(-3deg)}}
 .dk .start.gold{color:#ffc800}
-.dk .sayrow.talk{align-items:center;gap:22px}
-.talker{flex:none;line-height:0}
-.talker.jump{animation:jump .7s cubic-bezier(.3,1.4,.5,1)}.talker.nod{animation:nod .5s ease-in-out}
 @keyframes jump{0%{transform:none}35%{transform:translateY(-22px) rotate(-4deg)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
-@keyframes nod{30%{transform:rotate(-4deg)}65%{transform:rotate(3deg)}}
-.dk .talk .bubble{overflow:visible}
-.dk .talk .bubble::before{content:"";position:absolute;left:-10px;top:50%;width:16px;height:16px;margin-top:-8px;background:#131f24;border-left:2px solid #37464f;border-bottom:2px solid #37464f;transform:rotate(45deg);border-radius:0 0 0 3px}
 .dk .opt.ok{animation:okpop .35s ease-out}@keyframes okpop{45%{transform:scale(1.025)}}
 .dk .lfoot.ok,.dk .lfoot.bad{animation:upin .28s cubic-bezier(.2,.9,.3,1)}@keyframes upin{from{transform:translateY(60%)}}
 .sparks{position:absolute;left:50%;top:200px;pointer-events:none}.cheer .sparks{top:50%}
@@ -1288,7 +1277,7 @@ body.dkbody{background:#131f24}
 .sparks i:nth-child(even){background:#1cb0f6;border-radius:50%;--d:150px}.sparks i:nth-child(3n){background:#ce82ff}
 .sparks i:nth-child(2){--a:45deg}.sparks i:nth-child(3){--a:90deg}.sparks i:nth-child(4){--a:135deg}.sparks i:nth-child(5){--a:180deg}.sparks i:nth-child(6){--a:225deg}.sparks i:nth-child(7){--a:270deg}.sparks i:nth-child(8){--a:315deg}
 @keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateX(50px) scale(.4)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(1)}}
-.cheer{position:relative;margin:0 auto 14px;width:190px}.cheer .dex{animation:jump 1.4s cubic-bezier(.3,1.4,.5,1) 2}
+.cheer{position:relative;margin:0 auto 14px;width:190px}.cheer .medal{animation:jump 1.4s cubic-bezier(.3,1.4,.5,1) 2}
 .chestscr{padding-top:70px!important}.burst{margin:0 auto 26px;width:210px;animation:popn .7s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 0 50px rgba(255,200,0,.4))}
 .loot{animation:bob 1.8s ease-in-out infinite}
 .gemline{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 24px;border:2px solid #37464f;border-radius:16px;font-size:26px;color:#49c0f8}.gemline b{font-weight:900}
@@ -1314,18 +1303,15 @@ body.dkbody{background:#131f24}
  body .dk .dside nav{width:100%;justify-content:space-around}body .dk .dnv{width:auto;margin:0;padding:8px 12px}
  body .dk.duo{padding-bottom:84px}body:has(.dside) .tour{bottom:84px}body:has(.dside) #toasts{bottom:96px}
 }
-.as.dk .st-hd.hi{position:relative;padding-right:150px}.hidex{position:absolute;right:0;bottom:-14px}.hidex .dex{animation:bob 3.2s ease-in-out infinite}
 @media (max-width:600px){
- .as.dk .st-hd.hi{padding-right:0;padding-top:0}.hidex{position:static;margin-bottom:6px}.hidex .dex{width:84px;height:84px}
- .buddy{margin-top:-54px}.buddy.r{left:calc(100% + 34px)}.buddy.l{right:calc(100% + 34px)}.buddy .dex{width:104px;height:104px}
  .dk .ubtn span{display:none}
  .dk .ltop{padding-top:20px}.dk .lbody{padding:26px 16px 150px}.dk .lq{font-size:26px}
- .dk .sayrow.talk{gap:16px}.talker .dex{width:92px;height:92px}.dk .talk .bubble.speak{font-size:18px;padding:12px 14px}
+ .dk .sayrow .bubble.speak{font-size:18px;padding:12px 14px}
  .dk .opt{padding:12px 14px}
  .dk .lfi{padding:16px 16px 22px;gap:12px}.dk .lfoot.ok .lfi,.dk .lfoot.bad .lfi{flex-direction:column;align-items:stretch}.dk .lres .lic{width:44px;height:44px}.dk .lres .lic svg{width:24px;height:24px}.dk .lres b{font-size:20px}
  .dk .lfi>span:empty{display:none}.dk .lfi>.btn:only-of-type{width:100%}
  .dk .lstats{gap:8px;flex-wrap:nowrap}.dk .ls{width:auto;flex:1;min-width:0}.dk .ls>span{font-size:11px;letter-spacing:.3px}.dk .ls>b{font-size:17px;gap:4px}
- .qhero{padding:18px}.qhero .dex{width:92px;height:92px}.qhero h1{font-size:22px}.badges{gap:8px}.bi{width:56px;height:56px;border-radius:18px}.bdg b{font-size:14px}.bdg small{font-size:11.5px}
+ .qhero{padding:18px}.qhero h1{font-size:22px}.badges{gap:8px}.bi{width:56px;height:56px;border-radius:18px}.bdg b{font-size:14px}.bdg small{font-size:11.5px}
 }
 /* calmer dashboards: fewer blocks, larger type */
 .app .search,.app .chipw,.app .top .ib{display:none}
@@ -1348,6 +1334,10 @@ body.dkbody{background:#131f24}
 .step{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:650;letter-spacing:-.02em}.step i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}.step+.mut{display:block;font-size:15.5px;margin:6px 0 0 44px}
 .next1{display:flex;align-items:center;gap:14px;font-size:15.5px;color:var(--mut)}
 @media (max-width:760px){.app .page{padding-top:18px;gap:16px}.app .grid.g3:not(#tutors){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.app .grid.g3 .stat{padding:14px 12px}.app .grid.g3 .stat .v{font-size:30px}.app .grid.g3 .stat .v small{font-size:13px;margin-left:2px}.app .grid.g3 .stat .l{font-size:13.5px;line-height:1.25}.app .grid.g3 .stat .d{font-size:12.5px}.app .callout{flex-wrap:wrap}.app .callout .acts{margin-left:0}.app .ph h1{font-size:24px;flex-wrap:wrap}.app .nv{padding:8px 12px}.app .t td,.app .t th{padding-left:10px;padding-right:8px}.app .t td:first-child,.app .t th:first-child{padding-left:16px}.app .t{font-size:14.5px}.app .hb{padding:22px}.app .card .bd{padding:16px}.app .card .hd{padding:16px 16px 0}}
+.qhero .qart{flex:none!important;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.22);color:#ffc800}
+.gart{width:64px;height:64px;border-radius:18px;background:#58cc02;color:#fff;display:grid;place-items:center;flex:none}.gart svg{width:32px;height:32px}
+/* tour sits in the empty part of the side menu, so it never covers the page */
+@media (min-width:1181px) and (min-height:680px){body:has(.app) .tour,body:has(.dside) .tour{left:12px;right:auto;bottom:84px;width:220px}body:has(.app) .tour .dots,body:has(.dside) .tour .dots{display:none}}
 .skr .v.same{color:var(--mut)}
 @media (min-width:1101px){.app .grid.g-73:has(.skr){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.app .ptable th:nth-child(3),.app .ptable td:nth-child(3){display:none}.app .hb~.grid .t th:nth-child(2),.app .hb~.grid .t td:nth-child(2){display:none}.app .hb h1{font-size:26px}}
@@ -1794,40 +1784,6 @@ function renderParent(){
 }
 
 /* ---------- mascot ---------- */
-function dex(mood,size,cls){
-  mood=mood||"idle"; const P="#ce82ff",SH="#a568e0",DK="#4b4b4b";
-  const eyes = mood==="happy"
-    ? `<path d="M41 55q8-9 16 0M69 55q8-9 16 0" fill="none" stroke="${DK}" stroke-width="4.5" stroke-linecap="round"/>`
-    : `<g class="dx-eyes"><circle cx="49" cy="54" r="11.5" fill="#fff"/><circle cx="77" cy="54" r="11.5" fill="#fff"/>
-       <circle cx="${mood==="think"?52:mood==="read"?49:mood==="oops"?48:50.5}" cy="${mood==="think"?50:mood==="read"?59:mood==="oops"?57:55}" r="6" fill="${DK}"/>
-       <circle cx="${mood==="think"?80:mood==="read"?77:mood==="oops"?76:78.5}" cy="${mood==="think"?50:mood==="read"?59:mood==="oops"?57:55}" r="6" fill="${DK}"/>
-       <circle cx="${mood==="think"?54:52.5}" cy="${mood==="think"?48:mood==="read"?57:53}" r="2" fill="#fff"/><circle cx="${mood==="think"?82:80.5}" cy="${mood==="think"?48:mood==="read"?57:53}" r="2" fill="#fff"/></g>`;
-  const brows = mood==="oops"?`<path d="M38 42l13-6M88 42l-13-6" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:mood==="think"?`<path d="M40 38q8-5 16-1" fill="none" stroke="${SH}" stroke-width="4.5" stroke-linecap="round"/>`:"";
-  const mouth = mood==="happy"?`<path d="M53 70q10 16 20 0z" fill="${DK}" stroke="${DK}" stroke-width="3" stroke-linejoin="round"/><path d="M57 76q6 5 12 0" fill="#ff7878"/>`
-    : mood==="oops"?`<path d="M56 77q7-6 14 0" fill="none" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`
-    : mood==="think"?`<circle cx="66" cy="75" r="3.5" fill="${DK}"/>`
-    : `<path d="M55 72q8 8 16 0" fill="none" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`;
-  const arms = mood==="happy"?`<path d="M44 92 30 72M90 92l14-20" stroke="#3a8cc7" stroke-width="10" stroke-linecap="round"/>`
-    : mood==="wave"?`<path d="M44 96l-8 12M90 92l14-20" stroke="#3a8cc7" stroke-width="10" stroke-linecap="round"/>`
-    : mood==="read"?"":`<path d="M46 96l-8 12M88 96l8 12" stroke="#3a8cc7" stroke-width="10" stroke-linecap="round"/>`;
-  const book = mood==="read"?`<g><path d="M40 96q13-6 27 2q14-8 27-2v20q-13-6-27 2q-14-8-27-2z" fill="#1cb0f6"/><path d="M44 97q11-4 23 3v16q-12-6-23-2zM90 97q-11-4-23 3v16q12-6 23-2z" fill="#fff"/><path d="M41 104q-4 0-4 4M93 104q4 0 4 4" stroke="${P}" stroke-width="9" stroke-linecap="round"/></g>`:"";
-  return `<svg class="dex dx-${mood} ${cls||""}" viewBox="0 0 130 130" width="${size||120}" height="${size||120}" aria-hidden="true">
-   <ellipse cx="66" cy="124" rx="40" ry="5" fill="#000" opacity=".06"/>
-   <circle cx="28" cy="110" r="12" fill="${SH}"/><circle cx="28" cy="108" r="11" fill="${P}"/>
-   <circle cx="45" cy="113" r="14" fill="${SH}"/><circle cx="45" cy="111" r="13" fill="${P}"/>
-   <rect x="44" y="82" width="46" height="40" rx="18" fill="#1d5f8f"/><rect x="44" y="80" width="44" height="38" rx="17" fill="#2f7fb8"/><path d="M56 108h20l-3-9H59z" fill="#1d5f8f"/><path d="M61 90v7M71 90v7" stroke="#eaf4fb" stroke-width="2.4" stroke-linecap="round"/>
-   ${arms}
-   <g class="dx-head">
-    <path d="M52 24 45 8M76 24l7-15" stroke="${SH}" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="8" r="6" fill="#ffc800"/><circle cx="83" cy="9" r="6" fill="#ffc800"/>
-    <circle cx="64" cy="58" r="38" fill="${SH}"/><circle cx="62" cy="55" r="36" fill="${P}"/>
-    <ellipse cx="38" cy="70" rx="6" ry="4" fill="#ffaade"/><ellipse cx="88" cy="70" rx="6" ry="4" fill="#ffaade"/>
-    ${eyes}${brows}
-    <path d="M60.5 54h5" stroke="${DK}" stroke-width="3.5" stroke-linecap="round"/>
-    ${mood==="happy"?"":`<circle cx="49" cy="54" r="14" fill="none" stroke="${DK}" stroke-width="3.5"/><circle cx="77" cy="54" r="14" fill="none" stroke="${DK}" stroke-width="3.5"/>`}
-    ${mouth}
-   </g>${book}</svg>`;
-}
-
 const bubble=(inner,cls)=>`<div class="bubble ${cls||""}">${inner}</div>`;
 /* ---------- student app ---------- */
 const DI={
@@ -1872,13 +1828,13 @@ const QST=()=>[["bolt","Practice for 10 minutes",S.mins,10],["target","Get 3 ans
 const questRows=()=>QST().map(x=>`<div class="quest">${di(x[0],34)}<div class="qb"><b>${x[1]}</b><div class="qbar"><div class="gbar"><i style="width:${x[2]/x[3]*100}%"></i><span>${x[2]} / ${x[3]}</span></div>${x[2]>=x[3]?`<span class="qdone">${di("check",14)}</span>`:chestArt("shut",30)}</div></div></div>`).join("");
 const BADGES=()=>[["flame","#ff9600",S.streak>=7,"Week strong","7-day streak"],["book","#1cb0f6",true,"Bookworm","Read 5 stories"],["star","#ce82ff",S.right===P.length,"Perfect run","No misses in a lesson"],["bolt","#ffc800",true,"1,000 XP","Total XP earned"],["target","#58cc02",S.best>=5,"On fire","5 right in a row"],["trophy","#ff7a59",false,"Finisher","Complete week 8"]];
 function questsHtml(){const n=13+(S.practiced?1:0);
-  return `<div class="qhero"><div><span class="qk">This month</span><h1>Keep Dex reading</h1><p>Practice on 20 days to earn the month badge.</p><div class="gbar"><i style="width:${n/20*100}%"></i><span>${n} / 20 days</span></div></div>${dex("read",132)}</div>
+  return `<div class="qhero"><div><span class="qk">This month</span><h1>20-day challenge</h1><p>Practice on 20 days to earn the month badge.</p><div class="gbar"><i style="width:${n/20*100}%"></i><span>${n} / 20 days</span></div></div><span class="qart">${di("trophy",62)}</span></div>
    <div class="dh qh"><h3>Daily quests</h3><span>${QST().filter(x=>x[2]>=x[3]).length} of 3 done</span></div><div class="dcard">${questRows()}</div>
    <div class="dh qh"><h3>Badges</h3><span>${BADGES().filter(b=>b[2]).length} of 6</span></div><div class="badges">${BADGES().map(b=>`<div class="bdg ${b[2]?"":"off"}"><span class="bi" style="--c:${b[1]}">${di(b[0],34)}</span><b>${b[3]}</b><small>${b[4]}</small></div>`).join("")}</div>
    <p class="qnote">${ic("shield","s14")}Only you see your badges. There’s no class ranking.</p>`;}
 function chestScreen(){return `<div class="lesson dk"><div class="lbody done chestscr"><div class="burst">${chestArt("open",210)}</div><h1 class="lc">You earned 20 gems!</h1><p class="dp">That’s your reward for finishing today’s practice.</p><div class="gemline">${di("gem",34)}<b data-cu>${S.gems}</b></div></div>
    <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" id="lcont" data-act="chestdone">Continue</button></div></div></div>`;}
-function guide(){openModal(`<div class="mb gb"><div class="gbh">${dex("read",96)}<div><h2>Spelling patterns</h2><p>Tricks for the words in this unit</p></div></div>${[["lib<u>rar</u>y","Say all three parts: li · brar · y."],["be<u>lie</u>ve","Never be<u>lie</u>ve a <u>lie</u>."],["sep<u>a rat</u>e","There’s <u>a rat</u> in separate."],["ne<u>c</u>e<u>ss</u>ary","One collar, two sleeves: one c, two s’s."]].map(g=>`<div class="gr"><b>${g[0]}</b><span>${g[1]}</span></div>`).join("")}<button class="btn lg grn" data-act="close" style="width:100%;margin-top:18px">Got it</button></div>`);}
+function guide(){openModal(`<div class="mb gb"><div class="gbh"><span class="gart">${ic("book")}</span><div><h2>Spelling patterns</h2><p>Tricks for the words in this unit</p></div></div>${[["lib<u>rar</u>y","Say all three parts: li · brar · y."],["be<u>lie</u>ve","Never be<u>lie</u>ve a <u>lie</u>."],["sep<u>a rat</u>e","There’s <u>a rat</u> in separate."],["ne<u>c</u>e<u>ss</u>ary","One collar, two sleeves: one c, two s’s."]].map(g=>`<div class="gr"><b>${g[0]}</b><span>${g[1]}</span></div>`).join("")}<button class="btn lg grn" data-act="close" style="width:100%;margin-top:18px">Got it</button></div>`);}
 function dright(){
   const d=S.practiced;
   return `<aside class="dright">${statsRow()}
@@ -1905,7 +1861,7 @@ function pathHtml(){
      const cur=st==="cur", open=S.pop===i, ps=st==="cur"||st==="done"?st:"lock";
      const icn=st==="done"&&n[1]==="star"?"check":n[1];
      return `<div class="node ${st} ${open?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!open?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#58cc02" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
-      ${ch==="ready"?`<div class="start gold">Open</div>`:""}${i===2?`<div class="buddy r">${dex(d?"happy":"wave",128)}</div>`:i===6?`<div class="buddy l">${dex("read",120)}</div>`:""}<button class="nb ${ch?"cb":""}" data-act="${ch==="ready"?"chest":"npop"}" data-i="${i}" aria-label="${n[2]}">${ch?chestArt(ch,88):di(icn,34)}</button>${open?popHtml(i,n,ps):""}</div>`;}).join("")}</div>
+      ${ch==="ready"?`<div class="start gold">Open</div>`:""}<button class="nb ${ch?"cb":""}" data-act="${ch==="ready"?"chest":"npop"}" data-i="${i}" aria-label="${n[2]}">${ch?chestArt(ch,88):di(icn,34)}</button>${open?popHtml(i,n,ps):""}</div>`;}).join("")}</div>
    <div class="usep"><span>Unit 3 · Reading fluency</span></div>
    <div class="path dim">${[["lock","star","Long vowels"],["lock","book","Story: The science of sleep"],["lock","star","Reading with expression"]].map((n,i)=>`<div class="node lock ${S.pop===10+i?"open":""}" style="transform:translateX(${[0,-48,-72][i]}px)"><button class="nb" data-act="npop" data-i="${10+i}">${di(n[1],34)}</button>${S.pop===10+i?popHtml(10+i,n,"lock"):""}</div>`).join("")}</div>`;
 }
@@ -1944,7 +1900,7 @@ function lessonHtml(){
   if(S.sv==="streak") return streakHtml();
   if(S.sv==="lessondone"){
     const acc=Math.round(S.right/P.length*100);
-    return `<div class="lesson dk"><div class="lbody done"><div class="cheer">${dex("happy",190)}<div class="sparks on">${"<i></i>".repeat(8)}</div></div><h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect run! That spelling pattern is sticking.":`${S.right} of ${P.length} right. The ones you missed come back next lesson.`}</p>
+    return `<div class="lesson dk"><div class="lbody done"><div class="cheer"><div class="medal">${di("bolt",64)}</div><div class="sparks on">${"<i></i>".repeat(8)}</div></div><h1 class="lc">Lesson complete!</h1><p class="dp">${S.right===P.length?"Perfect run! That spelling pattern is sticking.":`${S.right} of ${P.length} right. The ones you missed come back next lesson.`}</p>
      <div class="lstats"><div class="ls y"><span>Total XP</span><b>${di("bolt",22)}<span data-cu>${15+S.right*2}</span></b></div><div class="ls b"><span>Today</span><b>${ic("clock","s18")}10 min</b></div><div class="ls g"><span>Accuracy</span><b>${di("target",22)}<span data-cu>${acc}</span>%</b></div></div></div>
      <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" data-act="ldone">Continue</button></div></div></div>`;
   }
@@ -1954,8 +1910,7 @@ function lessonHtml(){
   const foot=chk==null?`<div class="lfoot"><div class="lfi"><button class="btn lg sec" data-act="pskip">Skip</button>${it.k==="pairs"?`<span class="phint">Tap a word on the left, then its match</span>`:`<button class="btn lg" id="lcheck" data-act="pcheck" ${ready?"":"disabled"}>Check</button>`}</div></div>`
     :`<div class="lfoot ${chk?"ok":"bad"}"><div class="lfi"><div class="lres"><span class="lic">${chk?di("check",30):ic("x","s24")}</span><div><b>${chk?good:"Correct answer:"}</b>${chk?(it.k==="build"?`<span>${it.word}</span>`:""):`<span>${it.k==="mc"?it.o[it.a]:it.word||""}</span>`}</div></div><button class="btn lg ${chk?"":"red"}" id="lcont" data-act="pcont">Continue</button></div></div>`;
   let body="";
-  const mood=chk==null?"think":chk?"happy":"oops", react=chk==null?"":chk?"jump":"nod";
-  const prompt=it.b?`<div class="sayrow talk"><div class="talker ${react}">${dex(mood,124)}</div><div class="bubble speak quiet"><span>${it.b.replace("____",it.k==="build"&&S.tiles.length?`<u class="fill">${S.tiles.map(i=>it.tiles[i]).join("")}</u>`:'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></div></div>`:"";
+    const prompt=it.b?`<div class="sayrow"><div class="bubble speak quiet"><span>${it.b.replace("____",it.k==="build"&&S.tiles.length?`<u class="fill">${S.tiles.map(i=>it.tiles[i]).join("")}</u>`:'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></div></div>`:"";
   if(it.k==="mc"){
     body=prompt+`<div class="lopts">${it.o.map((t,i)=>{const cls=chk==null?"":i===it.a?"ok":i===S.pick?"no":"";return `<button class="opt ${cls}" data-act="psel" data-i="${i}" aria-pressed="${S.pick===i}" ${chk!=null?"disabled":""}><span class="k">${i+1}</span><span>${t}</span></button>`;}).join("")}</div>`;
   } else if(it.k==="build"){
@@ -2019,7 +1974,7 @@ function rcClock(){const t=((S.t1||performance.now())-S.t0)/1000*(S.speed||1);re
 function renderCheck(){
   let c="";
   if(S.sv==="checkintro"){
-    c=`<div class="st-hd ${TEST?"":"hi"}">${TEST?"":`<div class="hidex">${dex("wave",132)}</div>`}<div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3"}</div>
+    c=`<div class="st-hd"><div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3"}</div>
      <h2>${TEST?"Hi there.":"Hey Maya."} This takes about 12 minutes.</h2><p>It shows your teacher the best way to help you read. It isn’t graded, and you won’t see a score.</p></div>
      <div class="st-bd"><div class="parts">${PARTS.map((p,i)=>`<div><i>${i+1}</i><div><b>${p.name}</b><span>${p.sub}</span></div><em>${p.min} min</em></div>`).join("")}</div>
       ${SILENT?"":`<div class="devs"><div class="dev"><span class="di">${ic("head","s20")}</span><div><b>Headphones</b><span>Every question is read out loud</span></div>${S.snd?`<span class="ok">${ic("check","s14")}Working</span>`:`<button class="btn sec sm" data-act="testsnd">Test sound</button>`}</div>
@@ -2027,7 +1982,7 @@ function renderCheck(){
      <div class="st-ft"><span class="hint">${ic("shield","s14")}No sound needed · only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
   } else if(S.sv==="check"){ c=rcView(); }
   else if(S.sv==="partdone"){const p=PARTS[S.cp-1],q=PARTS[S.cp];
-    c=`<div class="pdone">${TEST?`<div class="pdk">${ic("check")}</div>`:`<div class="cheer" style="width:130px">${dex("happy",130)}</div>`}<div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice work.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
+    c=`<div class="pdone"><div class="pdk">${ic("check")}</div><div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice work.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
      <div class="pnext"><span>Up next</span><div><b>${q.name}</b><em>${q.sub} · about ${q.min} min</em></div></div></div>
      <div class="st-ft"><span class="hint">${ic("kb","s14")}Press Enter to keep going</span><button class="btn lg" id="qnext" data-act="partnext">Keep going ${ic("arr")}</button></div>`;}
   else if(S.sv==="checkdone"){
@@ -2182,7 +2137,7 @@ function tutor(i){
 /* ---------- guided tour ---------- */
 const STEPS=[
  ["The risk check","Maya, an 8th grader, takes the 5-part check in class. It’s completely silent: no headphones or microphone, so a whole class can take it at once in a noisy room. Try a part or two, then skip to the end.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
- ["The skill profile","Ms. Lee gets Maya’s result right away: high risk, 2 of 4 skills below level, with her reading recorded and a practice plan.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
+ ["The skill profile","Ms. Lee gets Maya’s result right away: high risk, 2 of 4 skills below level, with a practice plan ready to start.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
  ["Daily practice","Maya does 10 private minutes a day. Tap her glowing lesson and work through 5 quick exercises. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
  ["Six weeks later","Ms. Lee’s dashboard shows Maya’s minutes climbing and 3 of 4 skills improving.",()=>{S.view="teacher";S.tv="student";S.tid="maya";}],
  ["When practice isn’t enough","Sam practiced for 8 weeks and stalled. His dad gets certified tutor matches and a letter to request a free school evaluation.",()=>{S.view="parent";S.child="sam";S.pv="overview";}]
