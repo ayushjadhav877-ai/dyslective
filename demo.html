@@ -2164,44 +2164,21 @@ function tutor(i){
 
 /* ---------- guided tour ---------- */
 const STEPS=[
- ["The risk check","Maya, an 8th grader, takes the 5-part check in class. It’s completely silent: no headphones or microphone, so a whole class can take it at once in a noisy room. Try a part or two, then skip to the end.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
- ["The skill profile","Ms. Lee gets Maya’s result right away: high risk, 2 of 4 skills below level, with a practice plan ready to start.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
- ["Daily practice","Maya does 10 private minutes a day. Tap her glowing lesson and work through 5 quick exercises. Her teacher and parent see the minutes update.",()=>{S.view="student";S.sv="home";}],
- ["Six weeks later","Ms. Lee’s dashboard shows Maya’s minutes climbing and 3 of 4 skills improving.",()=>{S.view="teacher";S.tv="student";S.tid="maya";}],
- ["When practice isn’t enough","Sam practiced for 8 weeks and stalled. His dad gets certified tutor matches and a letter to request a free school evaluation.",()=>{S.view="parent";S.child="sam";S.pv="overview";}]
+ ["Meet Maya","This is Maya, an 8th grader. She’s about to take our 12-minute reading check. It’s silent, so the whole class can take it at once and nobody hears her struggle.",()=>{S.view="student";S.sv="checkintro";S.cp=0;S.ci=0;rcReset();}],
+ ["Her teacher sees the result","Ms. Lee sees Maya’s result right away. Two of her four skills are below grade level, so she’s flagged. This isn’t a diagnosis. It shows where she needs help.",()=>{S.checkDone=true;S.view="teacher";S.tv="check";S.tid="maya";}],
+ ["Maya practices in private","Now Maya practices 10 minutes a day on her own phone. It looks like any study app, so nobody has to know why she’s using it.",()=>{S.view="student";S.sv="home";}],
+ ["Six weeks later","Maya is up to 48 minutes a week, and three of her four skills have improved. Her teacher and her parents see the same graphs.",()=>{S.view="teacher";S.tv="student";S.tid="maya";}],
+ ["When practice isn’t enough","Not every student improves. Sam practiced for 8 weeks, but his scores stayed flat. So we connect his dad with certified tutors and help him ask the school for a free evaluation.",()=>{S.view="parent";S.child="sam";S.pv="overview";}]
 ];
 function gstep(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));hush();STEPS[S.step][2]();setHash();render();window.scrollTo(0,0);}
 function tourHtml(){
   if(!S.tour||TEST||RESULTS)return "";
-  const st=STEPS[S.step], on=autoOn;
+  const st=STEPS[S.step];
   const skip=S.step===0&&(S.sv==="checkintro"||S.sv==="check"||S.sv==="partdone")?`<div class="x2"><button class="tb" data-act="qskip">Skip to the end ${ic("arr","s14")}</button></div>`:S.step===0&&S.sv==="checkdone"?`<div class="x2"><button class="tb pri" data-act="gnext">Open Maya’s result as Ms. Lee ${ic("arr","s14")}</button></div>`:"";
   return `<div class="tour" id="tour"><div class="th">Guided tour · ${S.step+1} of ${STEPS.length}<button data-act="tclose" aria-label="Close tour">${ic("x","s14")}</button></div><h4>${st[0]}</h4><p>${st[1]}</p>${skip}
    <div class="tf"><div class="dots">${STEPS.map((_,i)=>`<button data-act="gstep" data-i="${i}" aria-pressed="${i===S.step}" aria-label="Step ${i+1}"></button>`).join("")}</div>
-   <button class="tb play ${on?"on":""}" id="autoBtn" data-act="auto">${on?ic("stop","s14")+"Stop":ic("play","s14")+"Auto-play"}</button><button class="tb" data-act="gprev" aria-label="Previous step">${ic("left","s14")}</button><button class="tb pri" data-act="gnext">Next ${ic("right","s14")}</button></div></div>`;
+   <button class="tb" data-act="gprev" aria-label="Previous step">${ic("left","s14")}</button><button class="tb pri" data-act="gnext">Next ${ic("right","s14")}</button></div></div>`;
 }
-let autoRun=0, autoOn=false;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function stopAuto(){autoRun++;autoOn=false;const b=$("#autoBtn");if(b){b.classList.remove("on");b.innerHTML=ic("play","s14")+"Auto-play";}}
-async function autoplay(){
-  const id=++autoRun, live=()=>id===autoRun, tap=el=>{if(el&&live())el.click();};
-  const mark=()=>{const b=$("#autoBtn");if(b&&live()){b.classList.add("on");b.innerHTML=ic("stop","s14")+"Stop";}};
-  autoOn=true; S.tour=true; gstep(0); mark(); await wait(2200); tap($('[data-act="rcbegin"]')); mark(); await wait(1900);
-  for(const i of [0,1,2]){tap($$('[data-act="box"]')[i]); await wait(420);} mark();
-  await wait(700); tap($("#qnext")); mark(); await wait(2600); tap($$('[data-act="rcpick"]')[0]); mark(); await wait(1000);
-  tap($('[data-act="qskip"]')); mark(); await wait(3200); if(!live())return;
-  gstep(1); mark(); await wait(3500); const rd=$(".player"); if(rd&&live())rd.closest(".card").scrollIntoView({behavior:"smooth",block:"center"}); await wait(4000); if(!live())return;
-  gstep(2); mark(); await wait(1800); tap($('.node.cur [data-act="npop"]')); mark(); await wait(1500); tap($('[data-act="pstart"]')); mark(); await wait(1600);
-  for(let i=0;i<P.length;i++){if(!live())return; const it=P[i];
-    if(it.k==="mc"){tap($$('[data-act="psel"]')[it.a]); await wait(550); tap($("#lcheck"));}
-    else if(it.k==="build"){for(const t of it.ans){tap($(`[data-act="tin"][data-i="${t}"]`)); await wait(380);} await wait(250); tap($("#lcheck"));}
-    else {for(const p of it.pairs){tap($(`[data-act="pl"][data-w="${p[0]}"]`)); await wait(280); tap($(`[data-act="prr"][data-w="${p[1]}"]`)); await wait(380);}}
-    mark(); await wait(1300); tap($("#lcont")); mark(); await wait(650);}
-  await wait(2200); tap($('[data-act="ldone"]')); mark(); await wait(2600); tap($('[data-act="sdone"]')); mark(); await wait(2000); if(!live())return;
-  gstep(3); mark(); await wait(6500); if(!live())return;
-  gstep(4); mark(); await wait(3200); const tu=$("#tutors"); if(tu&&live())tu.scrollIntoView({behavior:"smooth",block:"center"}); await wait(5200);
-  if(live())stopAuto();
-}
-
 /* ---------- demo bar ---------- */
 function dbarHtml(){
   if(TEST||RESULTS)return "";
@@ -2229,7 +2206,6 @@ function render(){
   if(changed){const pg=$("#page")||$(".dmain")||$(".lbody")||$("#stcard")||$(".res");if(pg)pg.classList.add("enter");countUp(app);window.scrollTo(0,0);}
   S.lastKey=out.key;
   $("#tourHost").innerHTML=tourHtml();
-  if(autoOn){const b=$("#autoBtn");if(b){b.classList.add("on");b.innerHTML=ic("stop","s14")+"Stop";}}
   if(S.view==="student")rcAfter(); else rcStop();
   if(S.view==="student"&&S.sv==="practice"&&S.chk==null&&S.saidP!==S.pr){S.saidP=S.pr;const k=S.pr;setTimeout(()=>{if(S.sv==="practice"&&S.pr===k&&P[k].say)say(P[k].say);},450);}
   if(S.sv!=="practice")S.saidP=-1;
@@ -2305,12 +2281,11 @@ const A={
  space:()=>{S.spaced=!S.spaced;render();}, focus:()=>{S.focus=!S.focus;render();}, bigtxt:()=>{S.big=!S.big;render();},
  line:d=>{if(S.focus){S.line=+d.l;render();}}, lprev:()=>{S.line=Math.max(0,S.line-1);render();}, lnext:()=>{const a=ARTS.find(x=>x.id===S.art);S.line=Math.min(lines(a.txt).length-1,S.line+1);render();},
  gstep:d=>gstep(+d.i), gnext:()=>gstep(S.step+1), gprev:()=>gstep(S.step-1),
- auto:()=>{autoOn?stopAuto():autoplay();},
- ttoggle:()=>{S.tour=!S.tour;render();}, tclose:()=>{S.tour=false;stopAuto();render();},
+
+ ttoggle:()=>{S.tour=!S.tour;render();}, tclose:()=>{S.tour=false;render();},
  reset:()=>{location.href=location.pathname;}
 };
 document.addEventListener("click",e=>{
-  if(e.isTrusted&&autoOn&&!e.target.closest('[data-act="auto"]'))stopAuto();
   if(e.target.id==="modal"){closeModal();return;}
   if(S.pop!==false&&S.pop!=null&&!e.target.closest(".node.open")){S.pop=false;render();}
   const cm=$("#childmenu"); if(cm&&!cm.hidden&&!e.target.closest('[data-act="childmenu"]')&&!e.target.closest("#childmenu"))cm.hidden=true;
@@ -2321,7 +2296,6 @@ document.addEventListener("input",e=>{
   if(e.target.dataset&&e.target.dataset.filter){const q=e.target.value.toLowerCase();$$("#scrTable tbody tr").forEach(r=>r.hidden=!r.dataset.name.includes(q));}
 });
 document.addEventListener("keydown",e=>{
-  if(e.isTrusted&&autoOn)stopAuto();
   if(e.key==="Escape"&&!$("#modal").hidden){closeModal();return;}
   if(!$("#modal").hidden)return;
   const typing=e.target.matches&&e.target.matches("input,textarea");
