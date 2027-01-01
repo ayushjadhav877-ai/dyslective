@@ -1352,6 +1352,21 @@ body.dkbody{background:#ffffff}
 @media (max-width:1180px) and (min-width:761px){.app .stat .viz{right:14px}.viz svg{width:62px;height:62px}.viz.days i{width:19px}.viz.segs{grid-template-columns:24px 24px}.viz.segs i{height:24px}}
 @media (max-width:760px){.app .stat .viz{position:relative;right:auto;top:auto;transform:none;margin-top:12px;width:max-content;max-width:100%}.app .g4 .stat .viz{display:none}.viz svg{width:60px;height:60px}.viz>span{font-size:13px}.viz.days{gap:2px}.viz.days i{width:15px;height:32px;font-size:10.5px;border-radius:4px;padding-bottom:3px}.viz.segs{grid-template-columns:26px 26px}.viz.segs i{height:26px}.cols{gap:8px}.c{width:29px}.c b{font-size:12.5px}.cg>span{font-size:12.5px}.app .chart text{font-size:21px}}
 @media (max-width:760px){body:has(.app):has(.tour) .page{padding-bottom:350px}}
+/* reading check in the lesson format */
+.as.dk .ltop{padding-top:36px}.as.dk .ltop .tl{display:block;font:800 16px "Nunito",sans-serif;color:#4f6072;white-space:nowrap;min-width:78px;text-align:right}.as.dk .lprog i{animation:lpw .5s cubic-bezier(.2,.7,.2,1)}@keyframes lpw{from{width:var(--from)}}
+.as.dk .stage{align-items:center;padding:24px 24px 150px}.as.dk .st-card{width:min(640px,100%)}.as.dk .st-card.enter{animation:qin .32s cubic-bezier(.2,.8,.2,1)}
+.as.dk .st-hd{padding-top:0}.as.dk .st-hd h2{font-size:32px;font-weight:800;line-height:1.25;text-wrap:balance}.as.dk .st-hd .ey{font-size:15px}.as.dk .st-bd{padding-top:30px;padding-bottom:0}
+.as.dk .st-ft{padding-top:30px;padding-bottom:34px}.as.dk .st-ft .btn{min-width:170px;height:54px;font-size:17px}
+.v-checkintro .st-card{width:min(900px,100%)!important;text-align:center}.v-checkintro .st-hd h2{font-size:42px!important}.v-checkintro .st-hd p{font-size:20px!important;max-width:600px;margin:12px auto 0}
+.ptiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px}.ptiles>div{border:2px solid #e2e8ee;border-bottom-width:5px;border-radius:18px;padding:22px 8px 18px}.ptiles i{font-style:normal;width:64px;height:64px;border-radius:18px;background:#e1effd;color:#034774;display:grid;place-items:center;margin:0 auto 14px;font-size:32px;font-weight:900}.ptiles svg,.ptiles svg.i{width:38px;height:38px;fill:none;stroke:#034774;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ptiles svg.i{stroke-width:2;width:34px;height:34px}.ptiles b{display:block;font-size:16.5px;font-weight:800;color:#0e1621}.ptiles span{font-size:15px;font-weight:700;color:#4f6072}
+.as.dk .wordcard{font-size:52px;padding:16px 44px;border-radius:20px}.as.dk .wordcard.sent{font-size:27px;padding:22px 26px}
+.as.dk .boxes{gap:14px;justify-content:center}.as.dk .boxes button{width:96px;height:96px;border-radius:20px}.as.dk .opt{font-size:21px;padding:18px 18px;margin-bottom:12px}.as.dk .spell input{height:68px;font-size:24px}
+.dk .qdone svg path,.dk .dweek svg path{stroke:#fff!important}.dk .qdone,.dk .dweek{color:#fff}
+@media(max-width:760px){.as.dk .rd.silent{font-size:18px;line-height:1.65;padding:16px}}
+/* ring sits evenly around the button and its edge */
+.dk .node.cur .nb{width:76px;height:68px}.dk .nring{inset:auto;left:50%;top:50%;width:112px;height:112px;margin:-52px 0 0 -56px}.dk .nring circle:first-child{stroke:#dde5ed}.dk .nring circle:nth-child(2){stroke:#1f5f99}
+.dk .start{bottom:calc(100% + 24px)}.dk .node.cur{margin-top:78px;margin-bottom:16px}.dk .node.lock .nb:not(.cb) svg *{fill:#a9b7c5}
+@media (max-width:760px){.as.dk .ltop{padding:18px 16px 0;gap:12px}.as.dk .stage{align-items:flex-start;padding:30px 16px 320px}.as.dk .st-hd h2{font-size:25px}.v-checkintro .st-hd h2{font-size:29px!important}.v-checkintro .st-hd p{font-size:17px!important}.ptiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ptiles>div{padding:14px 4px 12px}.ptiles i{width:48px;height:48px;font-size:24px;border-radius:14px;margin-bottom:8px}.ptiles svg{width:28px;height:28px}.ptiles b{font-size:14px}.as.dk .boxes{gap:8px}.as.dk .boxes button{width:58px;height:58px;border-radius:14px}.as.dk .wordcard{font-size:38px}.as.dk .wordcard.sent{font-size:21px;padding:16px}}
 /* scheme touch-ups */
 .dbar{background:#fff;color:#2c3a4b;border-bottom:1px solid #d5dee7}.dbar .lg{color:#034774}.dbar .tag{background:#e6f3ff;border-color:#a9d2ff;color:#1f5f99}.dbar .note,.dbar kbd{color:#5d6878}.dbar kbd{border-color:#d5dee7}
 .dbar .views{background:#eef3f8;border-color:#d5dee7}.dbar .views button{color:#4f6072}.dbar .views button:hover{color:#034774}.dbar .views button[aria-pressed="true"]{background:#034774;color:#fff;box-shadow:none}.dbar .db{color:#2c3a4b}.dbar .db:hover{background:#eef3f8;color:#034774}.dbar .db.on{background:#034774;color:#fff}
@@ -1943,7 +1958,7 @@ function pathHtml(){
    <div class="path">${NODES.map((n,i)=>{let st=n[0]; if(d&&i===3)st="done"; const ch=n[1]==="chest"?(S.chest?"open":d?"ready":"shut"):""; if(ch==="ready")st="gift"; else if(ch==="open")st="got"; if(d&&i===5)st="cur2";
      const cur=st==="cur", open=S.pop===i, ps=st==="cur"||st==="done"?st:"lock";
      const icn=st==="done"&&n[1]==="star"?"check":n[1];
-     return `<div class="node ${st} ${open?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!open?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e5e5e5" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#4da3ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
+     return `<div class="node ${st} ${open?"open":""}" style="transform:translateX(${OFF[i]}px)">${cur&&!open?`<div class="start">${S.mins>0?"Continue":"Start"}</div>`:""}${cur?`<svg class="nring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="#4da3ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${289*S.mins/10} 289" transform="rotate(-90 50 50)"/></svg>`:""}
       ${ch==="ready"?`<div class="start gold">Open</div>`:""}<button class="nb ${ch?"cb":""}" data-act="${ch==="ready"?"chest":"npop"}" data-i="${i}" aria-label="${n[2]}">${ch?chestArt(ch,88):di(icn,34)}</button>${open?popHtml(i,n,ps):""}</div>`;}).join("")}</div>
    <div class="usep"><span>Unit 3 · Reading fluency</span></div>
    <div class="path dim">${[["lock","star","Long vowels"],["lock","book","Story: The science of sleep"],["lock","star","Reading with expression"]].map((n,i)=>`<div class="node lock ${S.pop===10+i?"open":""}" style="transform:translateX(${[0,-48,-72][i]}px)"><button class="nb" data-act="npop" data-i="${10+i}">${di(n[1],34)}</button>${S.pop===10+i?popHtml(10+i,n,"lock"):""}</div>`).join("")}</div>`;
@@ -2018,19 +2033,20 @@ function streakHtml(){
 /* ---------- risk check (full-screen) ---------- */
 const rcItem=()=>ITEMS[S.cp][S.ci];
 function rcLeft(){let m=0;for(let i=S.cp;i<PARTS.length;i++)m+=i===S.cp?PARTS[i].min*(1-S.ci/ITEMS[i].length):PARTS[i].min;return Math.max(1,Math.round(m));}
+let rcFrom=0;
 function asTop(){
-  const inCheck=S.sv==="check"||S.sv==="partdone", done=S.sv==="checkdone"||S.sv==="testfb"||S.sv==="testthanks";
-  return `<header class="as-top"><div class="brand">${MARK("sm")}<span class="wm">Dyslective</span><span class="bt">Reading check</span></div>
-   ${S.sv==="testlogin"?'<div style="flex:1"></div>':`<div class="steps">${PARTS.map((p,i)=>{const st=done||(inCheck&&i<S.cp)?"d":inCheck&&i===S.cp?"o":"";return `<div class="${st}"><i><b style="width:${st==="d"?100:st==="o"?Math.max(6,S.ci/ITEMS[i].length*100):0}%"></b></i><span>${p.name}</span></div>`;}).join("")}</div>`}
-   <div class="tl">${inCheck?`${ic("clock","s14")}About ${rcLeft()} min left`:TEST?`Pilot${S.tcode?" · "+esc(S.tcode):""}`:""}</div>
-   ${!TEST&&S.sv!=="checkdone"?`<button class="btn gh sm" data-act="sv" data-t="home">Exit</button>`:""}</header>`;
+  const inCheck=S.sv==="check", done=S.sv==="checkdone"||S.sv==="testfb"||S.sv==="testthanks";
+  const all=ITEMS.reduce((a,x)=>a+x.length,0), at=ITEMS.slice(0,S.cp).reduce((a,x)=>a+x.length,0)+S.ci, pct=done?100:inCheck?Math.max(3,at/all*100):0, from=rcFrom; rcFrom=pct;
+  return `<header class="ltop">${!TEST&&S.sv!=="checkdone"?`<button class="lx" data-act="sv" data-t="home" aria-label="Exit the reading check">${ic("x","s24")}</button>`:""}
+   ${S.sv==="testlogin"?'<div style="flex:1"></div>':`<div class="lprog" role="progressbar" aria-label="Reading check progress" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%;--from:${from}%"></i></div>`}
+   <div class="tl">${inCheck?`${rcLeft()} min left`:TEST?`Pilot${S.tcode?" · "+esc(S.tcode):""}`:S.sv==="checkintro"?"12 min":""}</div></header>`;
 }
 const listenBtn=(t,label,sub)=>SILENT?`<div class="sayrow"><div class="bubble speak quiet"><span class="spk">${ic("head","s24")}</span><span class="lb">“${esc(t)}”<small>Plays in the student’s headphones</small></span></div></div>`:`<div class="sayrow"><button class="bubble speak" data-act="hear" data-t="${esc(t)}"><span class="spk">${ic("vol","s24")}</span><span class="lb">${label}<small>${sub||"Tap to hear it again"}</small></span>${wave(14,"tts")}</button></div>`;
-function ft(ok,label,hint,act){return `<div class="st-ft"><span class="hint">${hint||""}</span><button class="btn lg" id="qnext" data-act="${act||"rcnext"}" ${ok?"":"disabled"}>${label||"Next"} ${ic("arr")}</button></div>`;}
+function ft(ok,label,hint,act){return `<div class="st-ft"><span class="hint">${hint||""}</span><button class="btn lg" id="qnext" data-act="${act||"rcnext"}" ${ok?"":"disabled"}>${label||"Next"}</button></div>`;}
 function rcView(){
   const it=rcItem(), p=PARTS[S.cp], n=ITEMS[S.cp].length, last=S.cp===PARTS.length-1&&S.ci===n-1;
-  const ey=`<div class="ey">Part ${S.cp+1} of 5 · ${p.name}${n>1?` · ${S.ci+1} of ${n}`:""}</div>`;
-  const kh=k=>`${ic("kb","s14")}${k}`;
+  const ey=`<div class="ey">${p.name}${n>1?` · ${S.ci+1} of ${n}`:""}</div>`;
+  const kh=()=>"";
   const hd=(t,sub)=>`<div class="st-hd">${ey}<h2>${t}</h2>${sub?`<p>${sub}</p>`:""}</div>`;
   const pic=(k,sz)=>`<svg viewBox="0 0 64 64" ${sz?`width="${sz}" height="${sz}"`:""} role="img" aria-label="${k}">${PICS[k]}</svg>`;
   if(it.t==="boxes") return hd(it.ins,it.sub)+`<div class="st-bd"><div class="wordcard">ship</div>
@@ -2059,10 +2075,10 @@ function renderCheck(){
   if(S.sv==="checkintro"){
     c=`<div class="st-hd"><div class="ey">${TEST?`Reading check pilot · Tester ${esc(S.tcode||"")}`:"Ms. Lee · Period 3"}</div>
      <h2>${TEST?"Hi there.":"Hey Maya."} This takes about 12 minutes.</h2><p>It shows your teacher the best way to help you read. It isn’t graded, and you won’t see a score.</p></div>
-     <div class="st-bd"><div class="parts">${PARTS.map((p,i)=>`<div><i>${i+1}</i><div><b>${p.name}</b><span>${p.sub}</span></div><em>${p.min} min</em></div>`).join("")}</div>
+     <div class="st-bd"><div class="ptiles">${PARTS.map((p,i)=>`<div><i>${[`<svg viewBox="0 0 64 64">${PICS.fish}</svg>`,"b","Aa",ic("kb"),ic("book")][i]}</i><b>${p.name}</b><span>${p.min} min</span></div>`).join("")}</div>
       ${SILENT?"":`<div class="devs"><div class="dev"><span class="di">${ic("head","s20")}</span><div><b>Headphones</b><span>Every question is read out loud</span></div>${S.snd?`<span class="ok">${ic("check","s14")}Working</span>`:`<button class="btn sec sm" data-act="testsnd">Test sound</button>`}</div>
        <div class="dev"><span class="di">${ic("mic","s20")}</span><div><b>Microphone</b><span>For the two read-out-loud parts</span></div>${S.micOk?(S.micReal?`<span class="meter mic">${"<i></i>".repeat(8)}</span>`:`<span class="ok">${ic("check","s14")}Ready</span>`):`<button class="btn sec sm" data-act="allowmic">Allow</button>`}</div></div>`}</div>
-     <div class="st-ft"><span class="hint">${ic("shield","s14")}No sound needed · only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check ${ic("arr")}</button></div>`;
+     <div class="st-ft"><span class="hint">${ic("shield","s14")}No sound needed · only your teacher sees the results</span><button class="btn lg" data-act="rcbegin">Start the check</button></div>`;
   } else if(S.sv==="check"){ c=rcView(); }
   else if(S.sv==="partdone"){const p=PARTS[S.cp-1],q=PARTS[S.cp];
     c=`<div class="pdone"><div class="pdk">${ic("check")}</div><div class="ey">Part ${S.cp} of 5 complete</div><h2>${["Nice work.","Quick and steady.","Good decoding.","Spelling done."][S.cp-1]||"Nice work."}</h2><p>You finished <b>${p.name}</b>. ${5-S.cp} part${5-S.cp>1?"s":""} to go.</p>
@@ -2088,7 +2104,8 @@ function renderCheck(){
      <div class="st-ft"><span class="hint"><a class="link" href="?results">See results</a></span><button class="btn lg" data-act="tnext">Next student ${ic("arr")}</button></div>`;
   }
   const key=S.sv+S.cp+"."+S.ci;
-  return {html:`<div class="as dk">${asTop()}<div class="stage"><div class="st-card" id="stcard">${c}</div></div></div>`,key:"c"+key};
+  const cut=c.lastIndexOf(`<div class="st-ft">`), foot=cut<0?"":c.slice(cut); if(cut>=0)c=c.slice(0,cut);
+  return {html:`<div class="as dk v-${S.sv}">${asTop()}<div class="stage"><div class="st-card" id="stcard">${c}</div></div>${foot}</div>`,key:"c"+key};
 }
 function rcAfter(){
   if(S.sv==="checkdone"){clearTimeout(S.sentT);S.sentT=setTimeout(()=>{const e=$("#sent");if(e){e.className="sending ok";e.innerHTML=ic("check","s14")+"Results are on Ms. Lee’s dashboard";}},1400);}
@@ -2114,7 +2131,7 @@ function rcNext(){
   tLogItem(); hush(); S.ci++;
   if(S.ci>=ITEMS[S.cp].length){S.ci=0;S.cp++;
     if(S.cp>=PARTS.length){S.sv=TEST?"testfb":"checkdone";S.checkDone=true;rcStop();render();return;}
-    S.sv="partdone";rcStop();render();return;}
+    rcStop();rcReset();render();return;}
   rcReset(); render();
 }
 function clockTick(){rcTimer=setInterval(()=>{if(S.sv!=="check"){rcStop();return;}const c=$("#rcClock");if(c)c.textContent=rcClock();},100);}
@@ -2227,7 +2244,7 @@ const STEPS=[
 ];
 function gstep(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));hush();STEPS[S.step][2]();setHash();render();window.scrollTo(0,0);}
 function tourHtml(){
-  if(!S.tour||TEST||RESULTS)return "";
+  if(!S.tour||TEST||RESULTS||(S.view==="student"&&S.sv==="check"))return "";
   const st=STEPS[S.step];
   const skip=S.step===0&&S.sv==="checkdone"?`<div class="x2"><button class="tb pri" data-act="gnext">Open Maya’s result as Ms. Lee ${ic("arr","s14")}</button></div>`:"";
   return `<div class="tour ${$("#tour")?"":"in"}" id="tour"><div class="th">Guided tour · ${S.step+1} of ${STEPS.length}<button data-act="tclose" aria-label="Close tour">${ic("x","s14")}</button></div><h4>${st[0]}</h4><p>${st[1]}</p>${skip}
