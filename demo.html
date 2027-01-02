@@ -1497,6 +1497,7 @@ body,button,input,textarea{letter-spacing:-.01em}
 .app .ph .sub,.app .disc,.app .disc span{color:var(--R-mut)!important}
 .as.dk .st-hd .ey,.dk .ltag{color:var(--R-blue)!important}
 /* lesson path */
+@media(max-width:760px){.dbar [data-act=reset]{display:none!important}.dbar{gap:6px!important;padding-left:10px!important;padding-right:10px!important}.dbar .db{padding-left:7px!important;padding-right:7px!important}.dbar .views button{padding-left:9px!important;padding-right:9px!important}}
 .bench .you span{background:var(--R-acc)!important;color:var(--R-on)!important}.zt em.amb.amb,.zt em.grn.grn{background:#5f6c78!important}
 .joined i.done,.joined i.ok,.joined i.fin{background:var(--R-prev)!important}.joined i.flag{background:var(--R-acc)!important;color:var(--R-on)!important}
 .dk .btn.red{color:#fff!important;background:#d33b31!important;box-shadow:0 3px 0 #9c251d!important}.cols .c.now b{color:var(--R-ink)!important}
@@ -1564,7 +1565,6 @@ const I={
  type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
  scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
  spread:'<path d="m18 8 4 4-4 4M6 8l-4 4 4 4M2 12h20"/>',
- theme:()=>{const r=document.documentElement,l=r.dataset.theme==="light"?"dark":"light";r.dataset.theme=l;try{localStorage.setItem("dys-theme",l)}catch(e){}},
  reset:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
@@ -2482,6 +2482,7 @@ const A={
  gstep:d=>gstep(+d.i), gnext:()=>gstep(S.step+1), gprev:()=>gstep(S.step-1),
 
  ttoggle:()=>{S.tour=!S.tour;render();}, tclose:()=>{S.tour=false;render();},
+ theme:()=>{const r=document.documentElement,l=r.dataset.theme==="light"?"dark":"light";r.dataset.theme=l;try{localStorage.setItem("dys-theme",l)}catch(e){}},
  reset:()=>{location.href=location.pathname;}
 };
 document.addEventListener("click",e=>{
