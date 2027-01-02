@@ -14,7 +14,7 @@
 :root{
   color-scheme:light;
   --brand:#034774; --brand-600:#023b61; --brand-50:#eef5fb; --brand-100:#dcebf7; --sky:#6faedd; --sky-2:#a9d0ee;
-  --bg:#ffffff; --panel:#fff; --sub:#fafbfc; --line:#e5e8ec; --line-2:#eef0f3;
+  --bg:#dcebfa; --panel:#fff; --sub:#fafbfc; --line:#e5e8ec; --line-2:#eef0f3;
   --ink:#0e1621; --ink-2:#2c3a4b; --mut:#5d6878; --faint:#8b95a3;
   --red:#034774; --red-bg:#dcebfa; --red-ln:#a9d2ff; --red-bar:#034774;
   --amb:#1f5f99; --amb-bg:#e6f3ff; --amb-ln:#b4dfff; --amb-bar:#4da3ff;
@@ -896,9 +896,9 @@ body.nobar .as{min-height:100vh}
 .pban .bubble{background:none;border:0;padding:6px 0 0;box-shadow:none}
 .dk [data-act="ldone"]:hover{background:#94c8f6}
 
-body.dkbody{background:#ffffff}
+body.dkbody{background:#dcebfa}
 .dk{
-  --bg:#ffffff; --panel:#ffffff; --sub:#f6f9fc; --elev:#f6f9fc; --line:#d5dee7; --line-2:#d5dee7;
+  --bg:#dcebfa; --panel:#ffffff; --sub:#f6f9fc; --elev:#f6f9fc; --line:#d5dee7; --line-2:#d5dee7;
   --ink:#0e1621; --ink-2:#0e1621; --mut:#4f6072; --faint:#4f6072; --dim:#4f6072;
   --brand:#1f5f99; --brand-600:#1f5f99; --brand-50:#e1effd; --brand-100:#1f5f99; --sky:#1f5f99;
   --grn:#1f5f99; --grn-bar:#4da3ff; --red:#c93a2e; --red-bar:#ff4b4b; --amb:#1f5f99; --amb-bar:#a9d2ff;
@@ -1389,6 +1389,11 @@ body.dkbody{background:#ffffff}
 .dk .node.cur .nb{width:76px;height:68px}.dk .nring{inset:auto;left:50%;top:50%;width:112px;height:112px;margin:-52px 0 0 -56px}.dk .nring circle:first-child{stroke:#dde5ed}.dk .nring circle:nth-child(2){stroke:#1f5f99}
 .dk .start{bottom:calc(100% + 24px)}.dk .node.cur{margin-top:78px;margin-bottom:16px}.dk .node.lock .nb:not(.cb) svg *{fill:#a9b7c5}
 @media (max-width:760px){.as.dk .ltop{padding:18px 16px 0;gap:12px}.as.dk .stage{align-items:flex-start;padding:30px 16px 320px}.as.dk .st-hd h2{font-size:25px}.v-checkintro .st-hd h2{font-size:29px!important}.v-checkintro .st-hd p{font-size:17px!important}.ptiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ptiles>div{padding:14px 4px 12px}.ptiles i{width:48px;height:48px;font-size:24px;border-radius:14px;margin-bottom:8px}.ptiles svg{width:28px;height:28px}.ptiles b{font-size:14px}.as.dk .boxes{gap:8px}.as.dk .boxes button{width:58px;height:58px;border-radius:14px}.as.dk .wordcard{font-size:38px}.as.dk .wordcard.sent{font-size:21px;padding:16px}}
+/* pale blue page, white cards */
+.dk,.dk .duo,.dk .lesson,.as.dk,.app{background:#dcebfa}.as.dk .as-top,.as.dk .ltop{background:transparent}.dk .dside{background:#fff}
+.app .card,.dk .dcard,.ptiles>div,.dk .opt,.as.dk .opt,.dk .tile,.as.dk .wordcard,.as.dk .boxes button,.as.dk .pic,.dk .bdg{background-color:#fff}
+.dk .lprog{background:#fff}.dk .nring circle:first-child{stroke:#fff}.dk .node.lock .nb:not(.cb){background:#c3d6e8!important;box-shadow:0 8px 0 #a9c0d6!important}.dk .node.lock .nb:not(.cb) svg *{fill:#fff}
+.dk .article,.dk .dtile,.dk .bubble{background-color:#fff}.app .tabs{border-color:#b7cde2}.app .disc{color:#4f6072}.app .ph .sub{color:#4f6072}
 /* scheme touch-ups */
 .dbar{background:#fff;color:#2c3a4b;border-bottom:1px solid #d5dee7}.dbar .lg{color:#034774}.dbar .tag{background:#e6f3ff;border-color:#a9d2ff;color:#1f5f99}.dbar .note,.dbar kbd{color:#5d6878}.dbar kbd{border-color:#d5dee7}
 .dbar .views{background:#eef3f8;border-color:#d5dee7}.dbar .views button{color:#4f6072}.dbar .views button:hover{color:#034774}.dbar .views button[aria-pressed="true"]{background:#034774;color:#fff;box-shadow:none}.dbar .db{color:#2c3a4b}.dbar .db:hover{background:#eef3f8;color:#034774}.dbar .db.on{background:#034774;color:#fff}
@@ -1761,7 +1766,7 @@ function renderTeacher(){
        <div class="tw"><table class="t"><thead><tr><th>Student</th><th>Plan</th><th>Status</th><th></th></tr></thead><tbody>
        ${ACT.filter(s=>s.st==="red"||s.st==="amb").map(s=>`<tr class="go" data-act="tstu" data-id="${s.id}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}<small>Period ${s.per}</small></div></div></td><td>Week ${s.week} of 8</td><td>${stPill(s)}</td><td class="op">${ic("right")}</td></tr>`).join("")}
        </tbody></table></div></div>
-      <div class="card"><div class="hd"><h3>Campus plan</h3><span class="badge">2026–27</span></div><div class="bd">
+      <div class="card"><div class="hd"><h3>Campus plan</h3><span class="badge">2027–28</span></div><div class="bd">
        <div class="big" data-cu>$8,490<small>per year</small></div>
        <div class="stackb" role="img" aria-label="85 percent risk checks, 15 percent practice seats"><i style="flex:7200"></i><i class="b" style="flex:1290"></i></div><div class="stackk"><div class="kv"><span><i></i>900 checks × $8</span><b>$7,200</b></div><div class="kv"><span><i class="b"></i>43 practice seats × $30</span><b>$1,290</b></div></div>
       </div></div>
@@ -1769,7 +1774,7 @@ function renderTeacher(){
   } else if(S.tv==="screening"){
     crumbs=cr([["Screening"]]);
     const rows=STU.slice().sort((a,b)=>(a.id==="maya"?-1:b.id==="maya"?1:0)||detail(b).fl-detail(a).fl);
-    m=`<div class="ph"><div><h1>Screening results</h1><div class="sub">Ms. Lee’s classes · Grade 8 · Fall 2026 window, Oct 6 – Oct 24</div></div>
+    m=`<div class="ph"><div><h1>Screening results</h1><div class="sub">Ms. Lee’s classes · Grade 8 · Fall 2027 window, Oct 6 – Oct 24</div></div>
       <div class="acts"><button class="btn sec" data-act="say" data-msg="Downloaded screening-results.csv">${ic("dl")}Download CSV</button><button class="btn" data-act="launch">${ic("plus")}Start a risk check</button></div></div>
      ${(()=>{const G=[["High risk",x=>x>=2,"h"],["Some risk",x=>x===1,"m"],["Low risk",x=>x<1,"l"]].map(g=>[g[0],rows.filter(x=>g[1](detail(x).fl)),g[2]]).filter(g=>g[1].length),W=SKO.map(k=>[PLAIN[k],STU.filter(x=>x.sk[k][0]<50).length]).sort((a,b)=>b[1]-a[1]);
       return `<div class="grid g2"><div class="card"><div class="bd"><div class="say"><b>${STU.length} of 132</b><span>students flagged</span></div><div class="risks">${G.map(g=>`<div class="${g[2]}"><div class="rk"><b>${g[1].length}</b><span>${g[0]}</span></div><div class="rp">${g[1].map(x=>`<button data-act="tcheck" data-id="${x.id}" title="${x.name}" aria-label="${x.name}, ${g[0]}">${x.ini}</button>`).join("")}</div></div>`).join("")}</div><p class="bignote">Tap a student to see their result.</p></div></div>
@@ -1779,7 +1784,7 @@ function renderTeacher(){
        <div class="push legend"><span><i style="background:#034774"></i>Below level</span><span><i style="background:#a9d2ff"></i>Developing</span><span><i style="background:#e6f3ff"></i>On track</span></div></div>
       <div class="tw"><table class="t" id="scrTable"><thead><tr><th>Student</th><th>Risk</th>${SKO.map(k=>`<th>${SK[k][0]}</th>`).join("")}<th class="r">Letter hunt</th><th class="r">Reading</th><th>Finished</th><th></th></tr></thead><tbody>
       ${rows.map(s=>{const d=detail(s);return `<tr class="go" data-act="tcheck" data-id="${s.id}" data-name="${s.name.toLowerCase()}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}${s.id==="maya"&&S.checkDone&&!S.seenCheck?'<span class="new-dot"></span>':""}<small>Period ${s.per}</small></div></div></td><td>${pill(d.risk[0],d.risk[1])}</td>
-        ${SKO.map(k=>`<td><span class="hc ${heat(s.sk[k][0])}">${s.sk[k][0]}%</span></td>`).join("")}<td class="r num">${d.hunt}s</td><td class="r num">${d.wpm} wpm</td><td class="mut">${s.id==="maya"&&S.checkDone?"Just now":"Oct "+(13+hsh(s.id)%3)}</td><td class="op">${ic("right")}</td></tr>`;}).join("")}
+        ${SKO.map(k=>`<td><span class="hc ${heat(s.sk[k][0])}">${s.sk[k][0]}%</span></td>`).join("")}<td class="r num">${d.hunt}s</td><td class="r num">${d.wpm} wpm</td><td class="mut">${s.id==="maya"&&S.checkDone?"Just now":"Oct 14"}</td><td class="op">${ic("right")}</td></tr>`;}).join("")}
       </tbody></table></div><div class="ft"><span>Showing ${STU.length} flagged of 132 screened</span><span class="pager">1–${STU.length} of ${STU.length}<button class="ib" disabled style="width:26px;height:26px">${ic("left","s14")}</button><button class="ib" disabled style="width:26px;height:26px">${ic("right","s14")}</button></span></div></div>
      ${disc()}`;
   } else if(S.tv==="check"){
@@ -1787,7 +1792,7 @@ function renderTeacher(){
     crumbs=cr([["Screening","tv","screening"],["Period "+s.per,"tv","screening"],[s.name]]);
     
     const low=SKO.filter(k=>s.sk[k][0]<50).sort((a,b)=>s.sk[a][0]-s.sk[b][0]), F=first(s), names=low.map(k=>SK[k][0].toLowerCase()).join(", ").replace(/, ([^,]*)$/,low.length>2?", and $1":" and $1");
-    m=`<div class="hb rhero"><div class="hbt"><div class="rwho">${av(s.ini,s.col,"lg")}<div><b>${s.name}</b><span>Grade 8 · Period ${s.per} · ${s.id==="maya"&&S.checkDone?"Finished just now":"Finished Wed, Oct 14"} · ${dur(s)}</span></div></div>
+    m=`<div class="hb rhero"><div class="hbt"><div class="rwho">${av(s.ini,s.col,"lg")}<div><b>${s.name}</b><span>Grade 8 · Period ${s.per} · ${s.id==="maya"&&S.checkDone?"Finished just now":"Finished Oct 14"} · ${dur(s)}</span></div></div>
        <h1>${low.length?`${F} needs help with ${names}.`:`${F} is close to grade level.`}</h1><p>${d.fl} of 4 reading skills ${d.fl===1?"is":"are"} below grade level.</p>
        <div class="acts"><button class="btn" data-act="say" data-msg="Skill profile shared with ${F}’s parent">${ic("send")}Share with parent</button><button class="btn sec" data-act="say" data-msg="Referred to the campus dyslexia coordinator">Refer to coordinator</button></div></div>
       ${gauge(d.risk[1],d.risk[0])}</div>
@@ -1850,7 +1855,7 @@ function renderTeacher(){
       <div class="card"><div class="hd"><h3>${bad?`${first(s)} kept practicing`:"Weekly practice"}</h3><span class="meta">Minutes per week</span></div><div class="bd">${weekChart(s,290)}</div></div>
       <div class="card"><div class="hd"><h3>${bad?"But the scores stayed flat":"Skills since screening"}</h3></div><div class="bd">${skillCols(s)}</div></div>
      </div>
-     <div class="callout ${bad?"red":""}">${ic(bad?"warn":"spark","s18")}<div><b>Next step.</b> ${bad?`${first(s)} practiced for 8 weeks and the scores did not move. Practice alone is not enough. Send the progress report to the coordinator for an evaluation referral, and the family will see certified tutor matches.`:"Keep practicing. The week 8 progress report will be ready for the school on Dec 11."}</div></div>`;
+     <div class="callout ${bad?"red":""}">${ic(bad?"warn":"spark","s18")}<div><b>Next step.</b> ${bad?`${first(s)} practiced for 8 weeks and the scores did not move. Practice alone is not enough. Send the progress report to the coordinator for an evaluation referral, and the family will see certified tutor matches.`:"Keep practicing. The progress report will be ready for the school after week 8."}</div></div>`;
   } else if(S.tv==="practice"){
     crumbs=cr([["Practice"]]);
     m=`<div class="ph"><div><h1>Practice this week</h1><div class="sub">Goal: 10 minutes a day, 5 school days a week</div></div><div class="acts"><button class="btn sec" data-act="say" data-msg="Reminders sent to 3 students">${ic("bell")}Remind everyone under 40 min</button></div></div>
@@ -1866,11 +1871,11 @@ function renderTeacher(){
     crumbs=cr([["Reports"]]);
     m=`<div class="ph"><div><h1>Reports</h1><div class="sub">A record of screening and practice the school can use for an evaluation referral</div></div></div>
      <div class="card"><div class="tw"><table class="t"><thead><tr><th>Student</th><th>Covers</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>
-     ${ACT.map(s=>`<tr class="go" data-act="report" data-id="${s.id}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}<small>Progress report</small></div></div></td><td>Weeks 1–${s.week}</td><td>${s.week>=8?pill("Ready for referral","red"):pill("In progress","gry")}</td><td class="mut">${s.week>=8?"Dec 11":"Weekly"}</td><td class="op">${ic("right")}</td></tr>`).join("")}
+     ${ACT.map(s=>`<tr class="go" data-act="report" data-id="${s.id}"><td><div class="nm">${av(s.ini,s.col)}<div>${s.name}<small>Progress report</small></div></div></td><td>Weeks 1–${s.week}</td><td>${s.week>=8?pill("Ready for referral","red"):pill("In progress","gry")}</td><td class="mut">${s.week>=8?"Dec 10":"Weekly"}</td><td class="op">${ic("right")}</td></tr>`).join("")}
      </tbody></table></div></div>`;
   }
   const act={check:"screening",student:"students"}[S.tv]||S.tv;
-  return {html:shell({org:tOrg(),nav:TNAV(),extra:tClasses(),act:"tv",active:act,me:["ML","#034774","Ms. Lee","ELA · Grade 8"],crumbs,main:m,chip:`<span class="chipw"><span class="live"></span>Fall 2026 · Grade 8</span>`}),key:"t"+S.tv+S.tid+S.stab};
+  return {html:shell({org:tOrg(),nav:TNAV(),extra:tClasses(),act:"tv",active:act,me:["ML","#034774","Ms. Lee","ELA · Grade 8"],crumbs,main:m,chip:`<span class="chipw"><span class="live"></span>Fall 2027 · Grade 8</span>`}),key:"t"+S.tv+S.tid+S.stab};
 }
 const bp=w=>Math.max(2,Math.min(98,(w-50)/(195-50)*100));
 const bp2=w=>Math.max(2,Math.min(98,(w-105)/(315-105)*100));
@@ -1896,7 +1901,7 @@ function renderParent(){
       <div class="tmore">${TUTORS.slice(1).map((t,i)=>`<button class="card" data-act="tutor" data-i="${i+1}">${av(t.ini,t.col,"lg")}<div><b>${t.n}</b><span>${t.cred}</span><small>${t.d} · ${t.loc.split(" · ")[0]}</small></div>${ic("right")}</button>`).join("")}</div></div>
      <h2 class="step"><i>2</i>Ask the school for a free evaluation</h2>
      <div class="card evalc" id="evalcard"><div class="evt"><div class="costb"><div><span>Private evaluation</span><div><i></i></div><b>$1,500 to $5,000</b></div><div><span>Through ${f}’s school</span><div><i class="z"></i></div><b>Free</b></div></div><p>We already wrote the letter and attached ${f}’s 8-week report. You just review it and send.</p><div class="acts"><button class="btn" data-act="letter" data-id="${s.id}">${ic("file")}Review the letter</button><button class="btn sec" data-act="report" data-id="${s.id}">See ${f}’s report</button></div></div>
-      <button class="paper" data-act="letter" data-id="${s.id}" aria-label="Open the letter"><b>Dear Campus Dyslexia Coordinator,</b><span>I am writing to request a full individual evaluation for my child, ${s.name}, grade 8, for dyslexia and related reading difficulties.</span><span>${f} completed a reading risk check on October 14 and was flagged in decoding and spelling. Since then, ${f} has completed 8 weeks of daily practice.</span></button></div>`
+      <button class="paper" data-act="letter" data-id="${s.id}" aria-label="Open the letter"><b>Dear Campus Dyslexia Coordinator,</b><span>I am writing to request a full individual evaluation for my child, ${s.name}, grade 8, for dyslexia and related reading difficulties.</span><span>${f} completed a reading risk check on October 14 and was flagged in ${SKO.filter(k=>s.sk[k][0]<50).map(k=>SK[k][0].toLowerCase()).join(", ").replace(/, ([^,]*)$/,", and $1")}. Since then, ${f} has completed 8 weeks of daily practice.</span></button></div>`
     :`<div class="ph"><div><h1 style="display:flex;align-items:center;gap:10px">${f}’s reading ${stPill(s)}</h1><div class="sub">Week ${s.week} of 8 · updated today at 4:12 PM · the same data ${f}’s teacher sees</div></div>
       <div class="acts"><button class="btn sec" data-act="report" data-id="${s.id}">${ic("file")}Progress report</button></div></div>
      <div class="sayrow pban ${bad?"bad":""}"><span class="pbi">${ic(bad?"warn":"trend","s20")}</span>${bubble(bad?`<b>${f} has practiced almost every day for 8 weeks,</b> but his scores haven’t moved. He needs a different kind of help. Here are two next steps.`:`<b>${f} practiced 5 days this week!</b> Her decoding is up 24 points since October. Nothing you need to do right now.`)}</div>
@@ -1920,7 +1925,7 @@ function renderParent(){
      </tbody></table></div></div>`;
   } else {
     m=`<div class="ph"><div><h1>Messages</h1></div></div><div class="card"><div class="hd"><h3>${av("ML","#034774")} Ms. Lee <span class="small" style="font-weight:400">ELA · Grade 8</span></h3><span class="meta">Today, 3:40 PM</span></div>
-     <div class="bd"><p style="font-size:14.5px;line-height:1.6;max-width:640px">${bad?`Hi Mr. Kim, I wanted to share ${f}’s week 8 report. He practiced every day, and his scores did not change, so I’m sending the report to our dyslexia coordinator. You’ll see tutor matches on your Overview page. Happy to talk anytime.`:`Hi Ms. Tallent, I shared ${f}’s skill profile with you. She’s practicing every day and her decoding is going up. Nothing you need to do right now!`}</p></div>
+     <div class="bd"><p style="font-size:14.5px;line-height:1.6;max-width:640px">${bad?`Hi Mr. Kim, I wanted to share ${f}’s week 8 report. He practiced almost every day, and his scores barely changed, so I’m sending the report to our dyslexia coordinator. You’ll see tutor matches on your Overview page. Happy to talk anytime.`:`Hi Ms. Tallent, I shared ${f}’s skill profile with you. She’s practicing every day and her decoding is going up. Nothing you need to do right now!`}</p></div>
      <div class="ft" style="gap:10px"><input placeholder="Write a reply…" style="flex:1;height:34px;border:1px solid var(--line);border-radius:7px;padding:0 12px;outline:0;font-size:13.5px"><button class="btn sm" data-act="say" data-msg="Reply sent to Ms. Lee">${ic("send","s14")}Send</button></div></div>`;
   }
   m+=`<div class="disc"><span>${ic("shield","s14")}Family plan $9.99/month. Dyslective does not diagnose dyslexia.</span><span>Every district signs a data-privacy agreement that meets FERPA.</span></div>`;
@@ -1964,7 +1969,7 @@ const di=(n,s)=>`<svg viewBox="0 0 24 24" width="${s||24}" height="${s||24}" ari
 const WM=`${MARK()}<span class="wm">Dyslective</span>`;
 function dside(){
   const on=S.sv==="read"?"library":S.sv;
-  return `<aside class="dside"><div class="wmw">${WM}</div><nav>${[["home","Learn","learn"],["library","Library","library"],["quests","Quests","quests"],["progress","Progress","progress"],["tools","Tools","tools"]].map(n=>`<button class="dnv" data-act="sv" data-t="${n[0]}" aria-current="${n[0]===on}" aria-label="${n[1]}">${di(n[2],30)}<span>${n[1]}</span></button>`).join("")}</nav>
+  return `<aside class="dside"><div class="wmw"><span class="wm">Seen</span></div><nav>${[["home","Learn","learn"],["library","Library","library"],["quests","Quests","quests"],["progress","Progress","progress"],["tools","Tools","tools"]].map(n=>`<button class="dnv" data-act="sv" data-t="${n[0]}" aria-current="${n[0]===on}" aria-label="${n[1]}">${di(n[2],30)}<span>${n[1]}</span></button>`).join("")}</nav>
    <div class="dme">${av("MT","#1f5f99")}<div><b>Maya</b><span>Ms. Lee · Period 3</span></div></div></aside>`;
 }
 function statsRow(){return `<div class="dstats"><span class="ds" title="Day streak">${di("flame",26)}<b style="color:#1f5f99">${S.streak}</b></span><span class="ds" title="XP">${di("bolt",26)}<b style="color:#1f5f99">${S.xp.toLocaleString("en-US")}</b></span><span class="ds" title="Gems">${di("gem",26)}<b style="color:#1f5f99">${S.gems}</b></span></div>`;}
@@ -1984,9 +1989,9 @@ function dright(){
   return `<aside class="dright">${statsRow()}
    ${S.sv==="quests"?"":`<div class="dcard"><div class="dh"><h3>Daily quests</h3><button class="lnk" data-act="sv" data-t="quests">View all</button></div>
     ${questRows()}</div>`}
-   <div class="dcard"><div class="dh"><h3>${S.streak} day streak</h3>${di("flame",26)}</div><div class="dweek">${["M","T","W","T","F"].map((x,i)=>{const did=i<3||(d&&i===3);return `<div><span class="${did?"y":i===(d?4:3)?"t":""} ${d&&i===3?"just":""}">${did?di("check",14):""}</span>${x}</div>`;}).join("")}</div><p class="dsub">${d?"Streak extended. See you tomorrow.":"Practice today to keep your streak going."}</p></div>
+   <div class="dcard"><div class="dh"><h3>${S.streak} day streak</h3>${di("flame",26)}</div><div class="dweek">${["M","T","W","T","F"].map((x,i)=>{const did=i<4||d;return `<div><span class="${did?"y":"t"} ${d&&i===4?"just":""}">${did?di("check",14):""}</span>${x}</div>`;}).join("")}</div><p class="dsub">${d?"Streak extended. See you tomorrow.":"Practice today to keep your streak going."}</p></div>
    <div class="dcard"><div class="dh"><h3>Your skills</h3></div>
-    ${[["Spelling patterns",d?52:46,"#6faedd"],["Decoding",58,"#4da3ff"],["Reading fluency",68,"#4da3ff"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span>${x[1]}%</span></div><div class="gbar sm"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("")}</div>
+    ${[["Spelling patterns",52,"#6faedd"],["Decoding",58,"#4da3ff"],["Reading fluency",68,"#4da3ff"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span>${x[1]}%</span></div><div class="gbar sm"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("")}</div>
   </aside>`;
 }
 function cover(a,size){return `<span class="cv" style="background:${a.bg};${size?`width:${size}px;height:${size}px`:""}"><svg viewBox="0 0 64 64" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round">${a.g}</svg></span>`;}
@@ -2029,7 +2034,7 @@ function renderStudentApp(){
     m=`<h1 class="dh1">Your progress</h1><p class="dp">Week 6 of 8 · you’re on track</p>
      <div class="dtiles">${[["flame",S.streak,"Day streak"],["bolt",S.xp.toLocaleString("en-US"),"Total XP"],["progress","+12%","Reading speed"],["target","3 of 4","Skills improving"]].map(t=>`<div class="dtile">${di(t[0],30)}<div><b>${t[1]}</b><span>${t[2]}</span></div></div>`).join("")}</div>
      <div class="dcard" style="margin-top:16px"><div class="dh"><h3>Minutes per week</h3></div>${weekChart(by("maya"))}</div>
-     <div class="dcard" style="margin-top:16px"><div class="dh"><h3>Skills</h3></div>${[["Decoding",58,24,"#4da3ff"],["Spelling patterns",d?52:46,d?11:5,"#6faedd"],["Reading fluency",68,10,"#4da3ff"],["Hearing sounds",82,0,"#a9d2ff"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span style="color:${x[2]>0?"#1f5f99":"#4f6072"}">${x[2]>0?"+"+x[2]+"%":"Steady"}</span></div><div class="gbar"><i style="width:${x[1]}%;background:${x[3]}"></i><span>${x[1]}%</span></div></div>`).join("")}</div>`;
+     <div class="dcard" style="margin-top:16px"><div class="dh"><h3>Skills</h3></div>${[["Decoding",58,24,"#4da3ff"],["Spelling patterns",52,11,"#6faedd"],["Reading fluency",68,10,"#4da3ff"],["Hearing sounds",82,0,"#a9d2ff"]].map(x=>`<div class="dsk"><div><b>${x[0]}</b><span style="color:${x[2]>0?"#1f5f99":"#4f6072"}">${x[2]>0?"+"+x[2]+"%":"Steady"}</span></div><div class="gbar"><i style="width:${x[1]}%;background:${x[3]}"></i><span>${x[1]}%</span></div></div>`).join("")}</div>`;
   } else {
     m=`<h1 class="dh1">Reading tools</h1><p class="dp">Turn these on once. They work everywhere you read.</p>
      <div class="dcard" style="padding:4px 18px;margin-top:18px">${[["vol","Read aloud","Hear any text out loud, at your speed","aloud",null],["scan","Line focus","Highlights one line at a time","focus",S.focus],["spread","Letter and line spacing","More room between letters and lines","space",S.spaced],["type","Bigger text","Larger letters for long readings","bigtxt",S.big]].map(t=>`<div class="tool"><span class="ti">${ic(t[0],"s20")}</span><div><b>${t[1]}</b><span>${t[2]}</span></div>${t[4]===null?`<button class="btn sec sm" data-act="${t[3]}">Try it</button>`:`<button class="sw" data-act="${t[3]}" aria-pressed="${t[4]}" aria-label="${t[1]}"></button>`}</div>`).join("")}</div>
@@ -2234,7 +2239,7 @@ function launch(){
   let p="Period 3";
   openModal(mh("Start a risk check","Ms. Lee · ELA · Grade 8")+`<div class="mb">
    <div class="seg" role="group" aria-label="Class period" id="perSeg">${["Period 1","Period 3","Period 5"].map(x=>`<button data-act="period" data-p="${x}" aria-pressed="${x===p}">${x}</button>`).join("")}</div>
-   <div class="code" style="margin-top:14px">DYS·4821<small>Students sign in to Dyslective and enter this class code</small></div>
+   <div class="code" style="margin-top:14px">SEEN·4821<small>Students open the Seen app and enter this class code</small></div>
    <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:13px"><b id="lmsg" style="font-weight:550">Waiting for students to join…</b><span class="num mut" id="lnum">0 / 30</span></div>
    <div class="joined" id="joined">${Array.from({length:30},(_,i)=>`<i>${String.fromCharCode(65+(i*7)%26)}${String.fromCharCode(65+(i*11+3)%26)}</i>`).join("")}</div>
    <div class="legend" style="margin-top:12px"><span><i style="background:var(--brand-100)"></i>Taking the check</span><span><i style="background:var(--brand)"></i>Finished</span><span><i style="background:var(--red-bar)"></i>Flagged</span></div></div>
@@ -2262,7 +2267,7 @@ function letter(id){
 
 I am writing to request a full individual evaluation for my child, ${s.name}, grade 8, for dyslexia and related reading difficulties.
 
-${f} completed a reading risk check on October 14 and was flagged in decoding and spelling. Since then, ${f} has completed ${s.week} weeks of daily practice. The attached progress report shows the scores at the start and now.
+${f} completed a reading risk check on October 14 and was flagged in ${SKO.filter(k=>s.sk[k][0]<50).map(k=>SK[k][0].toLowerCase()).join(", ").replace(/, ([^,]*)$/,", and $1")}. Since then, ${f} has completed ${s.week} weeks of daily practice. The attached progress report shows the scores at the start and now.
 
 Please send me the consent form and let me know the next steps.
 
