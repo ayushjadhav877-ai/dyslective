@@ -1403,7 +1403,7 @@ body.dkbody{background:#1f5f99}
 .as.dk .st-hd .ey,.as.dk .st-hd p,.dk .dp,.dk .qh>span,.dk .qnote,.dk .ltag,.dk .usep span,.dk .bcount,.dk .lbody.done>p,.v-checkdone .st-card>p{color:#dcebfa!important}
 .dk .rd,.dk .recbar,.dk .sending{background-color:#fff!important}.dk .done-hero>p{color:#dcebfa!important}.as.dk .spell input{background:#fff}
 .dk .dmain>.lnk,.dk .dmain .enter>.lnk,.dk .dmain.enterw>.lnk,.dk .snum .new,.dk .snum{color:#fff!important}.dk .snum .old{color:#a9d2ff!important}.dk .gemline{background:#fff}.dk .bigflame svg path{fill:#a9d2ff}.dk .lbody.done .dp{color:#dcebfa!important}
-.app .ph .who .av{box-shadow:0 0 0 2px rgba(255,255,255,.7)}.lk i{box-shadow:0 0 0 1.5px #fff}
+.app .ph .who .av{box-shadow:0 0 0 2px rgba(255,255,255,.7)}.dk .sweek{background:#fff}.dk .sweek>div{color:#2c3a4b!important}.dk .sweek svg path{stroke:#fff!important}.lk i{box-shadow:0 0 0 1.5px #fff}
 .dk .ltop .lx,.dk .lx{color:#fff!important}.dk .lx:hover{background:rgba(255,255,255,.14)}.dk .usep::before,.dk .usep::after{background:rgba(255,255,255,.3)}
 .dk .ds svg path,.dk .lstreak svg path{fill:#a9d2ff}.cols .c.was b{color:var(--ink-2)!important}
 .dk .lprog{background:rgba(255,255,255,.28)}.dk .lprog i{background:#a9d2ff}
@@ -2089,7 +2089,7 @@ function lessonHtml(){
 function streakHtml(){
   const days=["M","T","W","T","F"];
   return `<div class="lesson dk"><div class="lbody done streakscr"><div class="bigflame">${di("flame",150)}</div><div class="snum"><span class="old">${S.streak-1}</span><span class="new">${S.streak}</span></div><h1 class="lc orange">day streak!</h1>
-    <div class="sweek">${days.map((x,i)=>`<div class="${i<4?"y":""} ${i===3?"just":""}"><span>${i<4?di("check",16):""}</span>${x}</div>`).join("")}</div>
+    <div class="sweek">${days.map((x,i)=>`<div class="y ${i===4?"just":""}"><span>${di("check",16)}</span>${x}</div>`).join("")}</div>
     <p class="dp">Practice every school day to build your streak.<br>Your teacher sees your minutes, not your mistakes.</p></div>
    <div class="lfoot"><div class="lfi"><span></span><button class="btn lg" data-act="sdone">Continue</button></div></div></div>`;
 }
